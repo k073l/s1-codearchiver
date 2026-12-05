@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.Effects;
 using ScheduleOne.Levelling;
 using ScheduleOne.NPCs.Framework;
@@ -18,17 +19,13 @@ public class SpecialCustomerData : ScriptableObject
 
     [Header("General")]
     [SerializeField]
-    protected string _groupName;
+    protected LocalizableString _localizedGroupName;
     [SerializeField]
     protected string _groupId;
-    [TextArea]
-    public string GroupDescription;
-    [TextArea]
     [SerializeField]
-    private string ArrivalMessage;
-    [TextArea]
+    protected LocalizableString _localizedArrivalMessage;
     [SerializeField]
-    private string IncomingMessage;
+    protected LocalizableString _localizedIncomingMessage;
     public Color GroupUIColor;
     [Header("Buy Quantity")]
     [Tooltip("Buy quantity at the lowest player level")]
@@ -58,7 +55,7 @@ public class SpecialCustomerData : ScriptableObject
     [Tooltip("How many seconds to delay playing the deal complete clip after the deal completion popup is shown.")]
     [Range(0f, 1f)]
     public float DealCompleteClipDelay;
-    public string GroupName => _groupName;
+    public string GroupName => _localizedGroupName.Value;
     public string GroupId => _groupId;
     public int BaseBuyQuantity => _baseBuyQuantity;
 

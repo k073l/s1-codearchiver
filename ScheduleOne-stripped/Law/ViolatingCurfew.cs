@@ -5,4 +5,5 @@ namespace ScheduleOne.Law;
 public class ViolatingCurfew : Crime
 {
     public override string CrimeName { get; protected set; } = "Violating curfew";
+    public override string CrimeId => "violating_curfew";
 }

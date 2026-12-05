@@ -10,26 +10,39 @@ using FishNet.Serializing;
 using FishNet.Serializing.Generated;
 using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Networking;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.UI.Phone.Messages;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Messaging;
 public class MessagingManager : NetworkSingleton<MessagingManager>
 {
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EPlayerText> _playerTexts;
+    [SerializeField]
+    private LocalizedString[] _playerAcceptOfferVariants;
+    [SerializeField]
+    private LocalizedString[] _playerRejectOfferVariants;
+    [SerializeField]
+    private LocalizedString _unknownContactLocalized;
     protected Dictionary<string, MSGConversation> _senderIdConversationMap;
     private bool NetworkInitialize___EarlyScheduleOne_002EMessaging_002EMessagingManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EMessaging_002EMessagingManagerAssembly_002DCSharp_002Edll_Excuted;
+    public string UnknownContactLocalized => _unknownContactLocalized.GetLocalizedString();
+
     public override void Awake();
     public override void OnSpawnServer(NetworkConnection connection);
     public void Register(MSGConversation conversation);
     public bool TryGetConversation(string senderId, out MSGConversation conversation);
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
-    public void SendMessage_Server(Message m, bool notify, string id);
+    public void SendMessage_Server(Message m, float delay, bool notify, string id);
     [ObserversRpc(RunLocally = true)]
-    private void SendMessage_Client(Message m, bool notify, string id);
+    private void SendMessage_Client(Message m, float delay, bool notify, string id);
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public void SendMessageChain_Server(MessageChain m, string id, float initialDelay, bool notify);
     [ObserversRpc(RunLocally = true)]
@@ -52,15 +65,16 @@ public class MessagingManager : NetworkSingleton<MessagingManager>
     private void ShowResponses_Client(string id, List<Response> responses, float delay);
     [TargetRpc]
     private void ReceiveMSGConversationData(NetworkConnection conn, string id, MSGConversationData data);
+    public string GetPlayerText(EPlayerText text, int variantIndex = -1);
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();
     public override void NetworkInitializeIfDisabled();
-    private void RpcWriter___Server_SendMessage_Server_2134336246(Message m, bool notify, string id);
-    public void RpcLogic___SendMessage_Server_2134336246(Message m, bool notify, string id);
-    private void RpcReader___Server_SendMessage_Server_2134336246(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
-    private void RpcWriter___Observers_SendMessage_Client_2134336246(Message m, bool notify, string id);
-    private void RpcLogic___SendMessage_Client_2134336246(Message m, bool notify, string id);
-    private void RpcReader___Observers_SendMessage_Client_2134336246(PooledReader PooledReader0, Channel channel);
+    private void RpcWriter___Server_SendMessage_Server_1992018813(Message m, float delay, bool notify, string id);
+    public void RpcLogic___SendMessage_Server_1992018813(Message m, float delay, bool notify, string id);
+    private void RpcReader___Server_SendMessage_Server_1992018813(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
+    private void RpcWriter___Observers_SendMessage_Client_1992018813(Message m, float delay, bool notify, string id);
+    private void RpcLogic___SendMessage_Client_1992018813(Message m, float delay, bool notify, string id);
+    private void RpcReader___Observers_SendMessage_Client_1992018813(PooledReader PooledReader0, Channel channel);
     private void RpcWriter___Server_SendMessageChain_Server_3949292778(MessageChain m, string id, float initialDelay, bool notify);
     public void RpcLogic___SendMessageChain_Server_3949292778(MessageChain m, string id, float initialDelay, bool notify);
     private void RpcReader___Server_SendMessageChain_Server_3949292778(PooledReader PooledReader0, Channel channel, NetworkConnection conn);

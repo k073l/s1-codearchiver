@@ -12,6 +12,7 @@ public class UnconsciousBehaviour : Behaviour
     private bool _shouldPlaySnoreSounds;
     private bool NetworkInitialize___EarlyScheduleOne_002ENPCs_002EBehaviour_002EUnconsciousBehaviourAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002EBehaviour_002EUnconsciousBehaviourAssembly_002DCSharp_002Edll_Excuted;
+    public override void Enable();
     public override void Activate();
     public override void Deactivate();
     public override void OnActiveTick();

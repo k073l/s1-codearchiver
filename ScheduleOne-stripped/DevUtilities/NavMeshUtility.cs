@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using ScheduleOne.EntityFramework;
 using ScheduleOne.Management;
 using ScheduleOne.NPCs;
@@ -17,6 +18,7 @@ public static class NavMeshUtility
     public static List<Vector3> sampleCacheKeys;
     public static float GetPathLength(NavMeshPath path);
     public static Transform GetReachableAccessPoint(ITransitEntity entity, NPC npc);
+    public static Transform GetClosestReachableAccessPoint(ITransitEntity entity, NPC npc);
     public static bool IsAtTransitEntity(ITransitEntity entity, NPC npc, float distanceThreshold = 0.4f);
     public static int GetNavMeshAgentID(string name);
     public static bool SamplePosition(Vector3 sourcePosition, out NavMeshHit hit, float maxDistance, int areaMask, bool useCache = true);

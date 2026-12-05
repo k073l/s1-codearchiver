@@ -44,14 +44,6 @@ public class EnvironmentFX : Singleton<EnvironmentFX>
     protected AnimationCurve saturationCurve;
     [SerializeField]
     protected float saturationMultiplier;
-    [Header("Grass")]
-    [SerializeField]
-    protected Material grassMat;
-    [SerializeField]
-    protected Gradient grassColorGradient;
-    [Header("Trees")]
-    public Material distanceTreeMat;
-    public AnimationCurve distanceTreeColorCurve;
     [Header("Stealth settings")]
     public AnimationCurve environmentalBrightnessCurve;
     [Header("Bloom")]
@@ -72,7 +64,6 @@ public class EnvironmentFX : Singleton<EnvironmentFX>
 
     protected override void Awake();
     protected override void Start();
-    protected override void OnDestroy();
     private void Update();
     private void UpdateVisuals();
     public void SetEnvironmentScrollingActive(bool active);

@@ -11,6 +11,7 @@ using FishNet.Serializing.Generated;
 using FishNet.Transporting;
 using ScheduleOne.Audio;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Gamepad;
 using ScheduleOne.GameTime;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.ObjectScripts;
@@ -58,6 +59,7 @@ public class ShroomColony : NetworkBehaviour
 
     public override void OnSpawnServer(NetworkConnection connection);
     public override void OnStartClient();
+    public void Destroy();
     private void OnDestroy();
     private void OnMinPass();
     private void OnTick();
@@ -85,7 +87,7 @@ public class ShroomColony : NetworkBehaviour
     private void RemoveShoom_Client(int alignmentIndex);
     private void RemoveShroom(int alignmentIndex);
     private void RemoveShroom(GrowingMushroom shroom);
-    public void SetFullyHarvested();
+    private void SetFullyHarvested();
     private int GetRandomAvailableAlignmentIndex();
     public ShroomInstance GetHarvestedShroom(int quantity = 1);
     public void AdditiveApplied(AdditiveDefinition additive, bool isInitialApplication);
@@ -93,6 +95,8 @@ public class ShroomColony : NetworkBehaviour
     public void SetColonyState(NetworkConnection conn, int[] _activeMushroomIndices, float growthProgress, float quality);
     public ShroomColonyData GetSaveData();
     public void Load(ShroomColonyData data);
+    public void ActivateAllLures();
+    public void DeactivateAllLures();
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();
     public override void NetworkInitializeIfDisabled();

@@ -17,4 +17,5 @@ public class SettingsDropdown : MonoBehaviour
     protected void AddOption(string option);
     protected void AddOptions(List<string> options);
     protected void ClearOptions();
+    protected void ReplaceOptions(List<string> options, bool keepSelection = true);
 }

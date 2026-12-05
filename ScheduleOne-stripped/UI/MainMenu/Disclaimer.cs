@@ -5,11 +5,16 @@ using UnityEngine.Events;
 namespace ScheduleOne.UI.MainMenu;
 public class Disclaimer : MonoBehaviour
 {
-    public static bool Shown;
-    public CanvasGroup Group;
-    public CanvasGroup TextGroup;
+    private const float Duration;
+    [SerializeField]
+    private CanvasGroup _mainCanvasGroup;
+    [SerializeField]
+    private CanvasGroup _textCanvasGroup;
+    [SerializeField]
+    private GameObject _xboxDisclaimer;
     public UnityEvent OnClose;
-    public float Duration;
+    public static bool Shown { get; private set; }
+
     private void Awake();
     private void Fade();
 }

@@ -2,6 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.GameTime;
+using ScheduleOne.Law;
+using ScheduleOne.Localization;
 using ScheduleOne.PlayerScripts;
 using TMPro;
 using UnityEngine;
@@ -12,7 +15,6 @@ public class CompassManager : Singleton<CompassManager>
     public class Notch
     {
         public RectTransform Rect;
-        public CanvasGroup Group;
     }
 
     public class Element
@@ -21,7 +23,6 @@ public class CompassManager : Singleton<CompassManager>
         private GameObject go;
         public bool Visible { get; set; }
         public RectTransform Rect { get; private set; }
-        public CanvasGroup Group { get; private set; }
         public TextMeshProUGUI DistanceLabel { get; private set; }
         public Transform TargetTransform { get; private set; }
 
@@ -36,6 +37,16 @@ public class CompassManager : Singleton<CompassManager>
     public RectTransform NotchUIContainer;
     public RectTransform ElementUIContainer;
     public Canvas Canvas;
+    [SerializeField]
+    private GameObject _sleepHint;
+    [SerializeField]
+    private SmartLocalizeStringEvent _sleepHintLabel;
+    [SerializeField]
+    private GameObject _curfewSoonWarning;
+    [SerializeField]
+    private GameObject _curfewActiveWarning;
+    [SerializeField]
+    private CanvasGroup _messagesCanvasGroup;
     [Header("Prefabs")]
     public GameObject DirectionIndicatorPrefab;
     public GameObject NotchPrefab;
@@ -55,8 +66,11 @@ public class CompassManager : Singleton<CompassManager>
     private Transform cam => ((Component)PlayerSingleton<PlayerCamera>.Instance).transform;
 
     protected override void Awake();
+    protected override void Start();
     private void LateUpdate();
+    private bool ShouldMessageBeVisible();
     private void Update();
+    private void UpdateCompassMessages();
     public void SetCompassEnabled(bool enabled);
     public void SetVisible(bool visible);
     private void UpdateNotches();

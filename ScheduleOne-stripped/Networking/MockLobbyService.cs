@@ -4,22 +4,28 @@ using System.Collections.Generic;
 namespace ScheduleOne.Networking;
 public class MockLobbyService : ILobbyService
 {
-    public bool IsHost => true;
     public bool IsInLobby => false;
+    public bool IsHost => true;
+    public int Version => 1;
     public int PlayerCount => 1;
+    public ELobbyState CurrentLobbyState { get; private set; }
 
-    public event Action OnLobbyChanged;
-    public event Action<string> OnLobbyMessage;
+    public event Action OnLobbyCreateStart;
+    public event Action OnLobbyCreated;
+    public event Action<string> OnLobbyCreateFail;
+    public event Action OnLobbyJoinStart;
+    public event Action OnLobbyJoined;
+    public event Action<string> OnLobbyJoinFail;
+    public event Action OnLobbyLeft;
+    public event Action<string> OnLobbyDisconnected;
+    public event Action<ELobbyState> OnLobbyStateChanged;
+    public event Action OnLobbyMembersChanged;
     public void Initialize();
     public void CreateLobby(int maxPlayers);
-    public void JoinLobby(string lobbyID);
+    public void JoinLobby(string lobbyId);
     public void LeaveLobby();
-    public void SetLobbyData(string key, string value);
-    public string GetLobbyData(string key);
-    public List<string> GetPlayerIds();
-    public void SendMessage(string message);
+    public void SetLobbyState(ELobbyState newState);
     public void OpenInviteUI();
-    public void CloseInviteUI();
-    public void OnLobbyMessageReceived(string message);
-    public string GetSessionConnectionIdentifier();
+    public List<string> GetPlayerIds();
+    public string GetJoinCode();
 }

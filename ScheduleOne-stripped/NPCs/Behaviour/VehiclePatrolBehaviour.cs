@@ -7,32 +7,32 @@ using UnityEngine;
 namespace ScheduleOne.NPCs.Behaviour;
 public class VehiclePatrolBehaviour : Behaviour
 {
-    public new const float MAX_CONSECUTIVE_PATHING_FAILURES;
-    public const float PROGRESSION_THRESHOLD;
-    public int CurrentWaypoint;
-    [Header("Settings")]
-    public VehiclePatrolRoute Route;
-    public LandVehicle Vehicle;
-    private bool aggressiveDrivingEnabled;
-    private new int consecutivePathingFailures;
+    private const float MaxConsecutiveVehiclePathingFailures;
+    private const float DistanceToEnterVehicle;
+    private const float ProgressionThreshold;
+    private LandVehicle _vehicle;
+    private VehiclePatrolRoute _route;
+    private int _currentWaypoint;
+    private int _consecutiveVehiclePathingFailures;
     private bool NetworkInitialize___EarlyScheduleOne_002ENPCs_002EBehaviour_002EVehiclePatrolBehaviourAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002EBehaviour_002EVehiclePatrolBehaviourAssembly_002DCSharp_002Edll_Excuted;
-    private bool isDriving => (Object)(object)Vehicle.OccupantNPCs[0] == (Object)(object)base.Npc;
-    private VehicleAgent Agent => Vehicle.Agent;
+    private bool _isDriving => (Object)(object)_vehicle.OccupantNPCs[0] == (Object)(object)base.Npc;
+    private VehicleAgent _agent => _vehicle.Agent;
 
-    public override void Awake();
+    public void AssignVehicle(LandVehicle vehicle);
+    public void SetRoute(VehiclePatrolRoute route);
     public override void Activate();
     public override void Resume();
     public override void Pause();
     public override void Deactivate();
-    public void SetRoute(VehiclePatrolRoute route);
     private void StartPatrol();
     public override void OnActiveTick();
+    private Vector3 GetVehicleEntryPoint();
     private void DriveTo(Vector3 location);
+    protected override void WalkCallback(NPCMovement.WalkResult result);
     private void NavigationCallback(VehicleAgent.ENavigationResult status);
-    private bool IsAsCloseAsPossible(Vector3 pos, out Vector3 closestPosition);
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();
     public override void NetworkInitializeIfDisabled();
-    protected override void Awake_UserLogic_ScheduleOne_002ENPCs_002EBehaviour_002EVehiclePatrolBehaviour_Assembly_002DCSharp_002Edll();
+    public override void Awake();
 }

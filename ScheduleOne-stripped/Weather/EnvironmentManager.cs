@@ -85,10 +85,14 @@ public class EnvironmentManager : NetworkSingleton<EnvironmentManager>, IEnviron
     [SerializeField]
     [Range(0f, 1f)]
     private float _debugWeatherSliderValue;
+    private static readonly int WeatherBlendAmountId;
+    private static readonly int WeatherVolumeSizeId;
+    private static readonly int WeatherBoundsId;
     private List<WeatherEnclosure> _weatherEnclosures;
     private List<SkyOverrideEnclosure> _overrideEnclosures;
     [SyncObject]
     private readonly SyncList<WeatherVolume> _activeWeatherVolumes;
+    private List<WeatherVolume> _cachedActiveWeatherVolumes;
     private WeatherSequence _currentWeatherSequence;
     private WeatherVolume _targetWeatherVolume;
     private Vector3 _weatherVolumeBounds;
@@ -108,15 +112,32 @@ public class EnvironmentManager : NetworkSingleton<EnvironmentManager>, IEnviron
     private Vector2 _closestPointInNeighbourVolume;
     private int _sequenceVolumeStartIndex;
     private Vector3[] _weatherVolumePositions;
-    private Vector3 _windVelocity;
+    private Coroutine _weatherEntityUpdateRoutine;
+    private static readonly int WindDirectionId;
+    private static readonly int WindOffsetId;
+    private static readonly int WindIntensityId;
     private Vector3 _targetWindDirection;
     private Vector3 _currentWindDirection;
     private float _windChangeTime;
     private float _windShiftTime;
     private float _windShiftTimer;
     private float _windChangeTimer;
+    private float _windHeading;
+    private float _windHeadingVelocity;
+    private Vector2 _windOffset;
+    private static readonly int SkyUpperColorId;
+    private static readonly int SkyMiddleColorId;
+    private static readonly int SkyLowerColorId;
+    private static readonly int SunColorId;
+    private static readonly int MoonColorId;
+    private static readonly int SunSizeId;
+    private static readonly int MoonSizeId;
     private WeatherConditions _currentWeatherConditions;
     private SkyState _currentSkyState;
+    private static readonly int StartFogHeightFadeId;
+    private static readonly int EndFogHeightFadeId;
+    private static readonly int FogColorId;
+    private static readonly int FogDensityId;
     protected ScheduleOneFogFeature _fogFeature;
     private List<IWeatherEntity> _registeredWeatherEntities;
     private bool NetworkInitialize___EarlyScheduleOne_002EWeather_002EEnvironmentManagerAssembly_002DCSharp_002Edll_Excuted;
@@ -141,16 +162,17 @@ public class EnvironmentManager : NetworkSingleton<EnvironmentManager>, IEnviron
     private void Update();
     private void CreateWeatherVolumesAtStartIndex(int sequenceVolumeIndex);
     private void CreateVolume(WeatherProfile profile, Vector3 position, int insertIndex = -1);
-    private void DetermineWeatherVolumeWithTarget();
-    private void CalculateWeatherBlendsFromVolumes();
+    private void DetermineWeatherVolumeWithTarget(Vector3 playerPosition);
+    private void CalculateWeatherBlendsFromVolumes(Vector3 playerPosition);
     private void BlendWeatherProfiles();
     private void CreateWeatherVolumes();
+    private void DespawnActiveWeatherVolumes();
     private void MoveWeatherVolumes();
     private void UpdateWind();
     private void ChangeWindDirection();
     private void ShiftWindDirection();
     public Vector3 GetNewWindDirection(float changeAngle, Vector3 currentDirection);
-    private void UpdateVolumes();
+    private void UpdateVolumes(Vector3 playerPosition, Vector3 playerRight);
     private void UpdateWeather();
     private void UpdateWeatherEntities();
     private void SetLensFlare(LensFlareDataSRP flare, float intensity);
@@ -175,6 +197,7 @@ public class EnvironmentManager : NetworkSingleton<EnvironmentManager>, IEnviron
     private void OnTick();
     private void OnTimeSet();
     private void OnSleepEnd();
+    private void OnActiveWeatherVolumesChanged(SyncListOperation op, int index, WeatherVolume oldItem, WeatherVolume newItem, bool asServer);
     public void SetWeather(string type);
     public void OnWeatherEntityRegistered(IWeatherEntity entity);
     public void OnWeatherEntityUnregistered(IWeatherEntity entity);

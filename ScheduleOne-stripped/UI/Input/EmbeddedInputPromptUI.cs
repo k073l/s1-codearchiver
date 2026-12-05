@@ -28,6 +28,7 @@ public class EmbeddedInputPromptUI : MonoBehaviour
     public void Start();
     public void OnEnable();
     public void OnDisable();
+    public void OnDestroy();
     public void SetActive(bool isActive);
     private void ShowPrompt();
     public void UpdatePrompt(InputPromptsBindingData bindingData);

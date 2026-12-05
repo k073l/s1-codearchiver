@@ -22,11 +22,12 @@ public class UseChemistryStationTask : Task
     private float stirProgress;
     private float timeInTemperatureRange;
     private ItemInstance[] RemovedIngredients;
+    public override string TaskId => "use_chemistry_station";
     public ChemistryStation.EStep CurrentStep { get; private set; }
     public ChemistryStation Station { get; private set; }
     public StationRecipe Recipe { get; private set; }
 
-    public static string GetStepDescription(ChemistryStation.EStep step);
+    public string GetStepDescription(ChemistryStation.EStep step);
     public UseChemistryStationTask(ChemistryStation station, StationRecipe recipe);
     public override void Update();
     private void UpdateInstruction();

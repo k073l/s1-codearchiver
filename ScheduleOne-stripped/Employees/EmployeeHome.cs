@@ -1,29 +1,35 @@
+using System;
 using ScheduleOne.EntityFramework;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Money;
 using ScheduleOne.Storage;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Employees;
 public class EmployeeHome : MonoBehaviour
 {
-    public string HomeType;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _wageExplanationLocalized;
+    [SerializeField]
+    private LocalizedString _homeTypeLocalized;
     [Header("References")]
     public GameObject Clipboard;
     public SpriteRenderer MugshotSprite;
     public TextMeshPro NameLabel;
     public StorageEntity Storage;
+    [Header("Per-Employee Materials")]
     public MeshRenderer[] EmployeeSpecificMeshes;
     public Material SpecificMat_Default;
     public Material SpecificMat_Botanist;
     public Material SpecificMat_Chemist;
     public Material SpecificMat_Packager;
     public Material SpecificMat_Cleaner;
-    public UnityEvent onAssignedEmployeeChanged;
     public Employee AssignedEmployee { get; protected set; }
 
+    public event Action<Employee> OnAssignedEmployeeChanged;
     private void Awake();
     private void Start();
     public void SetAssignedEmployee(Employee employee);

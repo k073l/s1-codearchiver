@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using ScheduleOne.Variables;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,4 +18,5 @@ public class SystemTrigger
     public QuestStateSetter[] onEvaluateFalseQuestSetters;
     public UnityEvent onEvaluateFalse;
     public bool Trigger();
+    public bool Validate();
 }

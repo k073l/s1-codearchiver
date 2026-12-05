@@ -43,7 +43,7 @@ public class JukeboxInterface : MonoBehaviour
     public bool IsOpen { get; private set; }
 
     private void Awake();
-    private void FixedUpdate();
+    private void Update();
     private void UpdateAmbientDisplay();
     private void SetupSongEntries();
     public void Start();

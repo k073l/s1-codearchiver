@@ -13,4 +13,5 @@ public class QuestStateSetter
     public int QuestEntryIndex;
     public EQuestState QuestEntryState;
     public void Execute();
+    public bool Validate();
 }

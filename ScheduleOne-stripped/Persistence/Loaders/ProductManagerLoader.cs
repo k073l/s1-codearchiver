@@ -6,7 +6,6 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Product;
-using ScheduleOne.UI;
 using UnityEngine;
 
 namespace ScheduleOne.Persistence.Loaders;

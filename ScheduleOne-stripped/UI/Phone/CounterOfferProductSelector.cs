@@ -5,6 +5,7 @@ using System.Linq;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Product;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -15,16 +16,20 @@ public class CounterOfferProductSelector : MonoBehaviour
 {
     public const int ENTRIES_PER_PAGE;
     public RectTransform Container;
-    public InputField SearchBar;
+    public TMP_InputField SearchBar;
     public RectTransform ProductContainer;
-    public Text PageLabel;
+    public TextMeshProUGUI PageLabel;
     public GameObject ProductEntryPrefab;
     public Action<ProductDefinition> onProductPreviewed;
     public Action<ProductDefinition> onProductSelected;
-    [Header("Custom UI")]
+    [Header("References")]
     public UIScreen uiSelectionScreen;
     public UIPanel uiSearchPanel;
     public UIPanel uiWindowPanel;
+    [SerializeField]
+    private Button _nextPageButton;
+    [SerializeField]
+    private Button _previousPageButton;
     private List<RectTransform> productEntries;
     private Dictionary<ProductDefinition, RectTransform> productEntriesDict;
     private string searchTerm;

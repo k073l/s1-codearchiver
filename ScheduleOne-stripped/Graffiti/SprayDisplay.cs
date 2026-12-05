@@ -11,4 +11,5 @@ public class SprayDisplay : MonoBehaviour
     private Material cachedMaterial;
     private void Awake();
     private void Redraw();
+    private void OnDestroy();
 }

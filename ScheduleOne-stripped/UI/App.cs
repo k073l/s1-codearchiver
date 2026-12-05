@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.UI.Phone;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -18,25 +20,28 @@ public abstract class App<T> : PlayerSingleton<T> where T : PlayerSingleton<T>
 
     public static List<App<T>> Apps;
     [Header("Settings")]
-    public string AppName;
-    public string IconLabel;
+    [SerializeField]
+    private LocalizableString _appName;
     public Sprite AppIcon;
     public EOrientation Orientation;
     public bool AvailableInTutorial;
+    public string IconLabel;
     [Header("References")]
     [SerializeField]
     protected RectTransform appContainer;
     protected RectTransform notificationContainer;
-    protected Text notificationText;
+    protected TextMeshProUGUI notificationText;
     [SerializeField]
     protected UIScreen _screen;
     protected Button appIconButton;
+    public string AppName => _appName.Value;
     public bool isOpen { get; protected set; }
 
     public static App<T> GetApp(int index);
     public override void OnStartClient(bool IsOwner);
     public bool AvailableInCurrentScene();
     protected override void Start();
+    protected override void OnDestroy();
     private void Close();
     protected virtual void Update();
     private bool IsHoveringButton();

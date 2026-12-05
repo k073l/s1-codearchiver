@@ -1,7 +1,6 @@
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Temperature;
-using ScheduleOne.UI;
 using ScheduleOne.Variables;
 using UnityEngine;
 

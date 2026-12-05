@@ -20,4 +20,5 @@ public class Condition
     public EConditionType Operator;
     public string Value;
     public bool Evaluate();
+    public bool Validate();
 }

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Employees;
 using ScheduleOne.Property;
+using ScheduleOne.UI;
 using UnityEngine;
 
 namespace ScheduleOne.Dialogue;

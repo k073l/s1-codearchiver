@@ -41,8 +41,6 @@ public class AvatarAnimation : MonoBehaviour
     private static readonly Vector3 SittingOffset;
     private const string StandUpFromBackClipName;
     private const string StandUpFromFrontClipName;
-    public Action OnStandupStart;
-    public Action OnStandupDone;
     [Header("References")]
     [SerializeField]
     private Animator _animator;
@@ -81,6 +79,9 @@ public class AvatarAnimation : MonoBehaviour
     public AvatarSeat CurrentSeat { get; protected set; }
     public bool StandUpAnimationPlaying { get; protected set; }
 
+    public event Action OnStandupStart;
+    public event Action OnStandupDone;
+    public event Action<EFlinchDirection, EFlinchType> OnFlinch;
     protected virtual void Awake();
     private void Start();
     private void Update();

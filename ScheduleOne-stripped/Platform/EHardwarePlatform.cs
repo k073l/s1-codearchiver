@@ -1,6 +1,11 @@
 namespace ScheduleOne.Platform;
 public enum EHardwarePlatform
 {
-    Desktop,
-    SteamDeck
+    WindowsDesktop,
+    SteamDeck,
+    UWP,
+    XboxSeriesX,
+    XboxSeriesS,
+    ROGAlly,
+    ROGAllyX
 }

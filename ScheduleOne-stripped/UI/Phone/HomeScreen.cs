@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -14,7 +15,7 @@ public class HomeScreen : PlayerSingleton<HomeScreen>
     [SerializeField]
     protected Canvas canvas;
     [SerializeField]
-    protected Text timeText;
+    protected TextMeshProUGUI timeText;
     [SerializeField]
     protected RectTransform appIconContainer;
     [Header("Prefabs")]

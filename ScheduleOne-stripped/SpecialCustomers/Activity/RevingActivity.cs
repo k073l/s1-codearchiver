@@ -20,10 +20,10 @@ public class RevingActivity : SpecialCustomerActivity
     protected override void Awake();
     protected override void OnRun(List<SpecialCustomer> addedNpcs);
     private Motorbike GetRandomFreeMotorbike(out int index);
-    private void AssignSeat(string name, int index);
+    private void AssignSeat(string npcId, int index);
     public Motorbike GetMotorBike(int index);
     public int GetFreeBikeCount();
-    public override void OnActivityEnd(string npcName, string activityName);
+    public override void OnActivityEnd(string npcId, string activityName);
     public override Vector2Int GetMinMaxParticipants();
     public override bool CanStart();
     public void OnKnockOverBike(int motorbikeIndex);

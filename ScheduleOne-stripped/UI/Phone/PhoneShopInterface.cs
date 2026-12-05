@@ -4,8 +4,10 @@ using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Levelling;
+using ScheduleOne.Localization;
 using ScheduleOne.Messaging;
 using ScheduleOne.Money;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -35,15 +37,13 @@ public class PhoneShopInterface : MonoBehaviour
     public Color InvalidAmountColor;
     [Header("References")]
     public GameObject Container;
-    public Text TitleLabel;
-    public Text SubtitleLabel;
     public RectTransform EntryContainer;
-    public Text OrderTotalLabel;
-    public Text OrderLimitLabel;
-    public Text DebtLabel;
+    public TextMeshProUGUI OrderTotalLabel;
+    public TextMeshProUGUI OrderLimitLabel;
+    public TextMeshProUGUI DebtLabel;
     public Button ConfirmButton;
-    public GameObject ItemLimitContainer;
-    public Text ItemLimitLabel;
+    [SerializeReference]
+    private TextMeshProUGUI _subtitle;
     [Header("Custom UI")]
     public UIScreen uiScreen;
     public UIPanel uiPanel;
@@ -56,7 +56,7 @@ public class PhoneShopInterface : MonoBehaviour
     public bool IsOpen { get; private set; }
 
     private void Start();
-    public void Open(string title, string subtitle, MSGConversation _conversation, List<Listing> listings, float _orderLimit, float debt, Action<List<CartEntry>, float> _orderConfirmedCallback);
+    public void Open(MSGConversation _conversation, string subtitle, List<Listing> listings, float _orderLimit, float debt, Action<List<CartEntry>, float> _orderConfirmedCallback);
     private IEnumerator DelaySelectPanel();
     public void Close();
     public void Exit(ExitAction action);

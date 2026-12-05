@@ -9,6 +9,7 @@ namespace ScheduleOne.PlayerTasks.Tasks;
 public class PourWaterTask : PourOntoTargetTask
 {
     private const float NormalizedFillPerTargetHit;
+    public override string TaskId => "pour_water";
     protected override bool UseCoverage => true;
     protected override bool FailOnEmpty => false;
     protected override GrowContainerCameraHandler.ECameraPosition CameraPosition => GrowContainerCameraHandler.ECameraPosition.BirdsEye;

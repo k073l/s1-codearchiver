@@ -7,7 +7,6 @@ using FishNet.Serializing;
 using FishNet.Transporting;
 using ScheduleOne.Core.Items.Framework;
 using ScheduleOne.DevUtilities;
-using ScheduleOne.Dialogue;
 using ScheduleOne.Law;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Police;
@@ -47,7 +46,6 @@ public class BodySearchBehaviour : Behaviour
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002EBehaviour_002EBodySearchBehaviourAssembly_002DCSharp_002Edll_Excuted;
     public static float BODY_SEARCH_TIME { get; }
     public Player TargetPlayer { get; protected set; }
-    private DialogueDatabase dialogueDatabase => officer.DialogueHandler.Database;
 
     public override void Awake();
     public override void Activate();

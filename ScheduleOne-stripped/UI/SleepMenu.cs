@@ -1,10 +1,12 @@
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
+using ScheduleOne.Localization;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.State;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI;
@@ -16,13 +18,16 @@ public class SleepMenu : Singleton<SleepMenu>
     public UIScreen UIScreen;
     public RectTransform MenuContainer;
     public TextMeshProUGUI CurrentTimeLabel;
-    public TextMeshProUGUI EndTimeLabel;
     public Button SleepButton;
     public TextMeshProUGUI SleepButtonLabel;
-    public TextMeshProUGUI TimeLabel;
-    public TextMeshProUGUI WakeLabel;
-    public TextMeshProUGUI WaitingForHostLabel;
     public MonoState MenuState;
+    [SerializeField]
+    private SmartLocalizeStringEvent _wakeTimeLocalizer;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _waitingForOthersLocalized;
+    [SerializeField]
+    private LocalizedString _sleepLocalized;
     public bool IsMenuOpen { get; protected set; }
 
     protected override void Awake();

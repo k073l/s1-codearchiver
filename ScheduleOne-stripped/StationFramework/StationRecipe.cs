@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Storage;
 using UnityEngine;
@@ -32,7 +33,8 @@ public class StationRecipe : ScriptableObject
 
     [HideInInspector]
     public bool IsDiscovered;
-    public string RecipeTitle;
+    [SerializeField]
+    private LocalizableString _recipeTitle;
     public bool Unlocked;
     public List<IngredientQuantity> Ingredients;
     public ItemQuantity Product;
@@ -45,10 +47,12 @@ public class StationRecipe : ScriptableObject
     [Range(0f, 100f)]
     public float CookTemperatureTolerance;
     public EQualityCalculationMethod QualityCalculationMethod;
+    public string RecipeTitle { get; set; }
     public float CookTemperatureLowerBound => CookTemperature - CookTemperatureTolerance;
     public float CookTemperatureUpperBound => CookTemperature + CookTemperatureTolerance;
     public string RecipeID => Product.Quantity + "x" + Product.Item.ID;
 
+    private void OnValidate();
     public StorableItemInstance GetProductInstance(List<ItemInstance> ingredients);
     public StorableItemInstance GetProductInstance(EQuality quality);
     public bool DoIngredientsSuffice(List<ItemInstance> ingredients);

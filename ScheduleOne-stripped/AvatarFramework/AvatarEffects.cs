@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using ScheduleOne.Audio;
 using ScheduleOne.Core.Avatar;
@@ -25,6 +26,8 @@ public class AvatarEffects : MonoBehaviour
     public ParticleSystem ZapParticles;
     public CountdownExplosion CountdownExplosion;
     public GameObject[] ObjectsToCull;
+    [SerializeField]
+    private OptimizedLight _glowieLight;
     [Header("Settings")]
     public bool DisableHead;
     [Header("Sounds")]

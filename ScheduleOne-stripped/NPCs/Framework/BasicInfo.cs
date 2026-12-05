@@ -1,14 +1,15 @@
 using System;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.NPCs.Framework;
 [Serializable]
 public class BasicInfo
 {
-    public string FirstName;
-    public bool HasLastName;
-    public string LastName;
+    public LocalizedString LocalizedFirstName;
+    public LocalizedString LocalizedLastName;
     public string ID;
-    public string FullName { get; }
+    public bool HasFirstName { get; }
+    public bool HasLastName { get; }
 
     public BasicInfo GetCopy();
 }

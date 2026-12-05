@@ -4,9 +4,11 @@ using System.Linq;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
+using ScheduleOne.Map;
 using ScheduleOne.Money;
 using ScheduleOne.Product;
-using ScheduleOne.UI.Tooltips;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -23,34 +25,33 @@ public class DealerManagementApp : App<DealerManagementApp>
     }
 
     [Header("References")]
-    public Text NoDealersLabel;
+    public TextMeshProUGUI NoDealersLabel;
     public RectTransform Content;
     public CustomerSelector CustomerSelector;
     [Header("Selector")]
     public Image SelectorImage;
-    public Text SelectorTitle;
     public Button BackButton;
     public Button NextButton;
     [SerializeField]
-    private DropdownUI _dropdown;
+    private TMP_Dropdown _dropdown;
     [SerializeField]
     private Image _dropdownBackground;
     [SerializeField]
     private Image _dropdownCaptionImage;
     [SerializeField]
-    private Text _dropDownCaptionText;
+    private TextMeshProUGUI _dropDownCaptionText;
     [Header("Basic Info")]
-    public Text CashLabel;
-    public Text CutLabel;
-    public Text HomeLabel;
+    public TextMeshProUGUI CashLabel;
+    public TextMeshProUGUI CutLabel;
     [Header("Inventory")]
     [SerializeField]
-    private Text _inventoryTextLabel;
+    private TextMeshProUGUI _inventoryTextLabel;
     [SerializeField]
     private RectTransform _inventoryEntryContainer;
     public RectTransform[] InventoryEntries;
     [Header("Customers")]
-    public Text CustomerTitleLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _assignedCustomers;
     public RectTransform[] CustomerEntries;
     public Button AssignCustomerButton;
     [Header("Fonts")]

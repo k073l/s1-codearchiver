@@ -20,10 +20,11 @@ public class CauldronTask : Task
     private StationItem[] CocaLeaves;
     private StationItem Gasoline;
     private Draggable Tub;
+    public override string TaskId => "use_cauldron";
     public Cauldron Cauldron { get; private set; }
     public EStep CurrentStep { get; private set; }
 
-    public static string GetStepDescription(EStep step);
+    private string GetStepDescription(EStep step);
     public CauldronTask(Cauldron caudron);
     public override void Success();
     public override void StopTask();

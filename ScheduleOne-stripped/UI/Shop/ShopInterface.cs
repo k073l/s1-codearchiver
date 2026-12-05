@@ -5,14 +5,13 @@ using System.Linq;
 using FishNet;
 using ScheduleOne.Audio;
 using ScheduleOne.Core;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.Delivery;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Levelling;
-using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
-using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.State;
 using ScheduleOne.Storage;
@@ -22,10 +21,11 @@ using ScheduleOne.Vehicles;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Shop;
-public class ShopInterface : MonoBehaviour, ISaveable
+public class ShopInterface : MonoBehaviour
 {
     public enum EPaymentType
     {
@@ -38,11 +38,14 @@ public class ShopInterface : MonoBehaviour, ISaveable
     public static List<ShopInterface> AllShops;
     public const int MAX_ITEM_QUANTITY;
     [Header("Settings")]
-    public string ShopName;
-    public string ShopCode;
-    public string ShopDescription;
+    [SerializeField]
+    private LocalizableString _name;
+    [SerializeField]
+    private LocalizableString _description;
+    [FormerlySerializedAs("ShopCode")]
+    [SerializeField]
+    private string _code;
     public EPaymentType PaymentType;
-    public bool ShowCurrencyHint;
     [Header("Listings")]
     public List<ShopListing> Listings;
     [Header("References")]
@@ -97,21 +100,14 @@ public class ShopInterface : MonoBehaviour, ISaveable
     private List<ListingUI> listingUI;
     private ListingUI selectedListing;
     private bool amountSelectorMouseUp;
-    private ShopLoader loader;
     public bool IsOpen { get; protected set; }
-    public string SaveFolderName => SaveManager.MakeFileSafe(ShopCode);
-    public string SaveFileName => SaveManager.MakeFileSafe(ShopCode);
-    public Loader Loader => loader;
-    public bool ShouldSaveUnderFolder => false;
-    public List<string> LocalExtraFiles { get; set; } = new List<string>();
-    public List<string> LocalExtraFolders { get; set; } = new List<string>();
-    public bool HasChanged { get; set; } = true;
+    public string ShopName { get; set; }
+    public string ShopCode => _code;
+    public string ShopDescription => _description.Value;
 
     protected virtual void Awake();
     protected virtual void Start();
-    public virtual void InitializeSaveable();
     private void OnDestroy();
-    private void OnValidate();
     protected virtual void Update();
     protected void OnDayPass();
     protected void OnWeekPass();
@@ -120,7 +116,6 @@ public class ShopInterface : MonoBehaviour, ISaveable
     public void Open();
     public void Close();
     private void OnClose();
-    private void Hint();
     protected virtual void Exit(ExitAction action);
     private void CreateListingUI(ShopListing listing);
     public void SelectCategory(EShopCategory category);
@@ -143,14 +138,11 @@ public class ShopInterface : MonoBehaviour, ISaveable
     public LandVehicle GetLoadingBayVehicle();
     public void PlaceItemInDeliveryBay(ItemInstance item);
     public void QuantitySelected(int amount);
-    public void OpenAmountSelector(ListingUI listing);
-    private void DropdownClicked(ListingUI listing);
-    private void QuantitySelectedNew(int amount);
     private void EntryHovered(ListingUI listingUI);
     private void EntryUnhovered();
     public void Load(ShopData data);
     public bool ShouldSave();
     public ShopListing GetListing(string itemID);
     public virtual ShopData GetSaveData();
-    public string GetSaveString();
+    public static string ApplyShopCodeCorrections(string shop);
 }

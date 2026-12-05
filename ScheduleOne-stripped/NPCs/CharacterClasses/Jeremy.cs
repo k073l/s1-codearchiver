@@ -16,8 +16,8 @@ public class Jeremy : NPC
     public class DealershipListing
     {
         public string vehicleCode;
-        public string vehicleName => NetworkSingleton<VehicleManager>.Instance.GetVehiclePrefab(vehicleCode).VehicleName;
-        public float price => NetworkSingleton<VehicleManager>.Instance.GetVehiclePrefab(vehicleCode).VehiclePrice;
+        public string VehicleName => NetworkSingleton<VehicleManager>.Instance.GetVehiclePrefab(vehicleCode).VehicleName;
+        public float Price => NetworkSingleton<VehicleManager>.Instance.GetVehiclePrefab(vehicleCode).VehiclePrice;
     }
 
     public Dealership Dealership;

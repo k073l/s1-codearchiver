@@ -1,15 +1,26 @@
 using System;
 using FishNet.Serializing.Helping;
+using ScheduleOne.Persistence.Datas;
+using UnityEngine;
 
 namespace ScheduleOne.Messaging;
 [Serializable]
 public class Response
 {
-    public string text;
-    public string label;
+    public bool DisableDefaultResponseBehaviour;
+    [SerializeField]
+    internal ResolvableText _text;
+    [SerializeField]
+    internal string _label;
+    public ResolvableText ResolvableText => _text;
+    public string Label => _label;
+
     [CodegenExclude]
-    public Action callback;
-    public bool disableDefaultResponseBehaviour;
-    public Response(string _text, string _label, Action _callback = null, bool _disableDefaultResponseBehaviour = false);
+    public event Action OnResponseChosen;
+    public Response(ResolvableText text, string label, Action onChosenCallback = null);
+    public Response(TextResponseData data);
     public Response();
+    public string GetText(ResolverContext context);
+    public void Chosen();
+    public TextResponseData GetSaveData();
 }

@@ -10,7 +10,6 @@ using FishNet.Serializing.Generated;
 using FishNet.Transporting;
 using ScheduleOne.Core.Items.Framework;
 using ScheduleOne.DevUtilities;
-using ScheduleOne.Dialogue;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Law;
 using ScheduleOne.PlayerScripts;
@@ -34,7 +33,6 @@ public class CheckpointBehaviour : Behaviour
     public LandVehicle CurrentSearchedVehicle { get; protected set; }
     public Player Initiator { get; protected set; }
     private Transform standPoint => Checkpoint.StandPoints[Mathf.Clamp(Checkpoint.AssignedNPCs.IndexOf(base.Npc), 0, Checkpoint.StandPoints.Length - 1)];
-    private DialogueDatabase dialogueDatabase => base.Npc.DialogueHandler.Database;
 
     public override void Activate();
     public override void Resume();

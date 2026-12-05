@@ -9,6 +9,7 @@ using FishNet.Object;
 using FishNet.Object.Delegating;
 using FishNet.Serializing;
 using FishNet.Transporting;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.Delivery;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Employees;
@@ -31,7 +32,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScheduleOne.Property;
-public class Property : NetworkBehaviour, ISaveable
+public class Property : NetworkBehaviour, ISaveable, INetworthSource
 {
     public delegate void PropertyChange(Property property);
     protected const int IdealCullsPerSecond;
@@ -45,8 +46,7 @@ public class Property : NetworkBehaviour, ISaveable
     public UnityEvent onThisPropertyAcquired;
     [Header("Settings")]
     [SerializeField]
-    protected string propertyName;
-    public bool AvailableInDemo;
+    protected LocalizableString _localizedName;
     [SerializeField]
     protected string propertyCode;
     public float Price;
@@ -79,41 +79,39 @@ public class Property : NetworkBehaviour, ISaveable
     private Coroutine cullingRoutine;
     protected bool _hasBeenLoaded;
     private PropertyLoader loader;
-    private List<string> savedObjectPaths;
-    private List<string> savedEmployeePaths;
     private bool NetworkInitialize___EarlyScheduleOne_002EProperty_002EPropertyAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EProperty_002EPropertyAssembly_002DCSharp_002Edll_Excuted;
     public bool IsOwned { get; protected set; }
     public List<Employee> Employees { get; protected set; } = new List<Employee>();
     public RectTransform WorldspaceUIContainer { get; protected set; }
     public bool IsContentCulled { get; set; }
-    public string PropertyName => propertyName;
+    public string PropertyName => _localizedName.Value;
     public string PropertyCode => propertyCode;
 
     [field: SerializeField]
     public float AmbientTemperature { get; private set; } = 20f;
     public int LoadingDockCount => LoadingDocks.Length;
     public PropertyContentsContainer Container { get; private set; }
-    public string SaveFolderName => propertyName;
-    public string SaveFileName => SaveManager.MakeFileSafe(propertyName);
+    public string SaveFolderName => propertyCode;
+    public string SaveFileName => SaveManager.MakeFileSafe(propertyCode);
     public Loader Loader => loader;
     public bool ShouldSaveUnderFolder => false;
     public List<string> LocalExtraFiles { get; set; } = new List<string>();
     public List<string> LocalExtraFolders { get; set; } = new List<string>();
-    public bool HasChanged { get; set; } = true;
 
     public event Action<BuildableItem> onBuildableItemAdded;
     public event Action<BuildableItem> onBuildableItemRemoved;
     public override void Awake();
+    protected override void OnValidate();
     public virtual void InitializeSaveable();
     protected virtual void Start();
-    protected virtual void FixedUpdate();
+    protected virtual void Update();
     public void AddConfigurable(IConfigurable configurable);
     public void RemoveConfigurable(IConfigurable configurable);
     private void UpdateCulling();
     public override void OnSpawnServer(NetworkConnection connection);
     protected virtual void OnDestroy();
-    protected virtual void GetNetworth(MoneyManager.FloatContainer container);
+    public virtual float GetNetworth();
     public override void OnStartServer();
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     protected void SetOwned_Server();

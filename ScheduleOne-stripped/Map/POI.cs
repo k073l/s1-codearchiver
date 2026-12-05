@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.UI.Phone.Map;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -17,17 +18,22 @@ public class POI : MonoBehaviour
         OnHover
     }
 
-    public TextShowMode MainTextVisibility;
-    public string DefaultMainText;
-    public bool AutoUpdatePosition;
-    public bool Rotate;
+    public UnityEvent OnUICreated;
+    [Header("Settings")]
     [SerializeField]
-    protected GameObject UIPrefab;
-    protected Text mainLabel;
-    protected Button button;
-    protected EventTrigger eventTrigger;
+    private TextShowMode MainTextVisibility;
+    [SerializeField]
+    private string DefaultMainText;
+    [SerializeField]
+    private bool AutoUpdatePosition;
+    [SerializeField]
+    private bool Rotate;
+    [SerializeField]
+    private GameObject UIPrefab;
+    private TextMeshProUGUI mainLabel;
+    private Button button;
+    private EventTrigger eventTrigger;
     private bool mainTextSet;
-    public UnityEvent onUICreated;
     public bool UISetup { get; protected set; }
     public string MainText { get; protected set; } = string.Empty;
     public RectTransform UI { get; protected set; }

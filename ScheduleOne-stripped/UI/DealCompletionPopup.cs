@@ -5,6 +5,7 @@ using ScheduleOne.Audio;
 using ScheduleOne.Core;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.NPCs.Relation;
 using ScheduleOne.Quests;
@@ -24,7 +25,8 @@ public class DealCompletionPopup : Singleton<DealCompletionPopup>
     private Canvas _canvas;
     [Header("Standard Deal")]
     public Animation StandardDealAnimation;
-    public TextMeshProUGUI Title;
+    [SerializeField]
+    private SmartLocalizeStringEvent _titleLocalizer;
     public TextMeshProUGUI PaymentLabel;
     public TextMeshProUGUI SatisfactionValueLabel;
     public RelationCircle RelationCircle;
@@ -36,13 +38,16 @@ public class DealCompletionPopup : Singleton<DealCompletionPopup>
     [SerializeField]
     private Animation _specialCustomerDealAnimation;
     [SerializeField]
-    private TextMeshProUGUI _specialCustomerDealTitle;
+    private SmartLocalizeStringEvent _specialCustomerDealTitleLocalizer;
     [SerializeField]
     private TextMeshProUGUI _specialCustomerDealPaymentLabel;
     [SerializeField]
     private AudioSourceController _specialCustomerCashSound;
     [SerializeField]
     private AudioSourceController _specialCustomerDealSoundEffectSource;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<Contract.BonusPayment.EType> _bonusPaymentNames;
     private Coroutine _activePopupRoutine;
     public bool IsPlaying { get; protected set; }
 

@@ -13,15 +13,16 @@ using UnityEngine;
 namespace ScheduleOne.NPCs;
 public class Billy : NPC
 {
-    public const int REQUESTED_PRODUCT_AMOUNT;
-    public const string REQUESTED_PRODUCT_ID;
+    public const int RequestedProductAmount;
+    public const string RequestedProductID;
     [Header("References")]
     public Contract TradeContract;
     public ItemDefinition RDXDefinition;
-    private Customer customerComp;
+    private Customer _customer;
     private bool NetworkInitialize___EarlyScheduleOne_002ENPCs_002EBillyAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002EBillyAssembly_002DCSharp_002Edll_Excuted;
     public override void Awake();
+    protected override void Start();
     public void OpenRDXTradeHandover();
     private void HandoverCancelled();
     private void HandoverSubmitted(List<ItemInstance> givenItems);

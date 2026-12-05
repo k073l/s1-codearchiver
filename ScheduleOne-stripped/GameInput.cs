@@ -59,8 +59,8 @@ public class GameInput : PersistentSingleton<GameInput>
     private sealed class _003C_003Ec
     {
         public static readonly _003C_003Ec _003C_003E9;
-        public static UnityAction _003C_003E9__86_0;
-        internal void _003CStart_003Eb__86_0();
+        public static UnityAction _003C_003E9__98_0;
+        internal void _003CStart_003Eb__98_0();
     }
 
     public static Action<InputDeviceType> OnInputDeviceChanged;
@@ -69,8 +69,7 @@ public class GameInput : PersistentSingleton<GameInput>
     public InputActionReference PrimaryExitAction;
     public InputActionReference SecondaryExitAction;
     private static bool _isTyping;
-    public static Vector2 MotionAxis;
-    public static Vector2 CameraAxis;
+    private static Vector2 _cameraAxisRaw;
     private static Mouse systemMouse;
     private static Vector2 MouseWheelAxis;
     public static bool ControllerComboActive;
@@ -82,6 +81,8 @@ public class GameInput : PersistentSingleton<GameInput>
     public static InputDeviceType CurrentInputDevice { get; private set; }
     public static EPlatformType CurrentPlatformType { get; private set; }
     public static bool IsTyping { get; set; }
+    public static Vector2 MotionAxis { get; private set; } = Vector2.zero;
+    public static Vector2 CameraAxis { get; }
     public static Vector2 MouseDelta => CameraAxis;
     public unsafe static Vector3 MousePosition { get; }
     public static float MouseScrollDelta => MouseWheelAxis.y;
@@ -98,9 +99,13 @@ public class GameInput : PersistentSingleton<GameInput>
     public static float UIModifyAmountIncrementTierTwoAxis { get; private set; }
     public static float UIModifyAmountIncrementTierThreeAxis { get; private set; }
 
-    protected override void OnDestroy();
+    public static event Action OnControllerDisconnected;
+    public static event Action OnControllerConnected;
+    protected void OnEnable();
+    protected void OnDisable();
     protected override void Awake();
     protected override void Start();
+    protected override void OnDestroy();
     private void OnApplicationFocus(bool focus);
     public static bool GetButton(ButtonCode buttonCode);
     public static bool GetButtonDown(ButtonCode buttonCode);
@@ -115,6 +120,7 @@ public class GameInput : PersistentSingleton<GameInput>
     public void ExitAll();
     public static Vector3 GetPointerPosition();
     private void OnControlsChanged(PlayerInput input);
+    private void OnDeviceChange(InputDevice device, InputDeviceChange change);
     public bool TryGetAction(string actionName, out InputAction action);
     private void SetCurrentPlatformType();
     private void OnMotion(InputValue value);

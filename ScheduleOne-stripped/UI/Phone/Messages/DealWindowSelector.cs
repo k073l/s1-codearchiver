@@ -5,9 +5,10 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
 using ScheduleOne.GameTime;
 using ScheduleOne.Messaging;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UI;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.UI.Phone.Messages;
 public class DealWindowSelector : MonoBehaviour
@@ -23,10 +24,13 @@ public class DealWindowSelector : MonoBehaviour
     public WindowSelectorButton NightButton;
     public WindowSelectorButton LateNightButton;
     public RectTransform CurrentTimeArm;
-    public Text CurrentTimeLabel;
+    public TextMeshProUGUI CurrentTimeLabel;
     [Header("Custom UI")]
     public UIScreen uiScreen;
     public UIPanel uiPanel;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _dealWindowHintLocalized;
     private Action<EDealWindow> callback;
     private WindowSelectorButton[] buttons;
     private bool hintShown;

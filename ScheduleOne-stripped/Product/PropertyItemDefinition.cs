@@ -11,6 +11,7 @@ public class PropertyItemDefinition : StorableItemDefinition
 {
     [Header("Properties")]
     public List<Effect> Properties;
+    public override void ValidateDefinition();
     public virtual void Initialize(List<Effect> properties);
     public bool HasProperty(Effect property);
 }

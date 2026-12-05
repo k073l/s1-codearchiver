@@ -35,6 +35,8 @@ public class HeatmapManager : Singleton<HeatmapManager>
     [SerializeField]
     private RenderTexture _heatmaps;
     [SerializeField]
+    private RenderTexture _maskMap;
+    [SerializeField]
     private HeatmapRegion _heatmapRegionPrefab;
     [SerializeField]
     private Material _heatmapMat;

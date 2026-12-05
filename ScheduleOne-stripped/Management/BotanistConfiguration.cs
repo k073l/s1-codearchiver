@@ -14,6 +14,7 @@ namespace ScheduleOne.Management;
 public class BotanistConfiguration : EntityConfiguration
 {
     public static readonly Type[] AssignableTypes;
+    public static readonly EConfigurableType[] AssignableConfigurableTypes;
     public ObjectField Home;
     public ObjectField Supplies;
     public ObjectListField Assigns;

@@ -24,5 +24,6 @@ public class MainMenuRig : MonoBehaviour
     public BasicAvatarSettings DefaultSettings;
     public CashPile[] CashPiles;
     public void Awake();
+    public void OnDestroy();
     private void LoadStuff();
 }

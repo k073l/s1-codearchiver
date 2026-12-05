@@ -10,6 +10,7 @@ using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.PlayerScripts;
 using TMPro;
@@ -24,11 +25,13 @@ public class DailySummary : NetworkSingleton<DailySummary>, ISleepEvent
     public Canvas Canvas;
     public RectTransform Container;
     public Animation Anim;
-    public TextMeshProUGUI TitleLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _titleLocalizer;
     public RectTransform[] ProductEntries;
     public TextMeshProUGUI PlayerEarningsLabel;
     public TextMeshProUGUI DealerEarningsLabel;
-    public TextMeshProUGUI XPGainedLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _xpGainedLocalizer;
     public UIScreenMonoState State;
     public UnityEvent onClosed;
     private Dictionary<string, int> itemsSoldByPlayer;

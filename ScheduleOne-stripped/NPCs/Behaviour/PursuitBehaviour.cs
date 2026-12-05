@@ -3,6 +3,7 @@ using FishNet;
 using FishNet.Object;
 using ScheduleOne.AvatarFramework.Equipping;
 using ScheduleOne.Combat;
+using ScheduleOne.Law;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Police;
 using ScheduleOne.Vision;

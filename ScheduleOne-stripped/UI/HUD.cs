@@ -2,8 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using ScheduleOne.Combat;
 using ScheduleOne.DevUtilities;
-using ScheduleOne.GameTime;
-using ScheduleOne.Law;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.UI.Items;
 using TMPro;
@@ -18,19 +16,16 @@ public class HUD : Singleton<HUD>
     public RectTransform canvasRect;
     public Image crosshair;
     [SerializeField]
-    protected Image blackOverlay;
+    private Image blackOverlay;
     [SerializeField]
-    protected Image radialIndicator;
+    private Image radialIndicator;
     [SerializeField]
-    protected GraphicRaycaster raycaster;
+    private TextMeshProUGUI _topScreenText;
     [SerializeField]
-    protected TextMeshProUGUI topScreenText;
-    [SerializeField]
-    protected RectTransform topScreenText_Background;
+    private RectTransform _topScreenTextBackground;
     public Text fpsLabel;
     public RectTransform cashSlotContainer;
     public RectTransform cashSlotUI;
-    public RectTransform onlineBalanceContainer;
     public RectTransform onlineBalanceSlotUI;
     public RectTransform managementSlotContainer;
     public ItemSlotUI managementSlotUI;
@@ -45,9 +40,6 @@ public class HUD : Singleton<HUD>
     public BalanceDisplay OnlineBalanceDisplay;
     public CrosshairText CrosshairText;
     public RectTransform UnreadMessagesPrompt;
-    public TextMeshProUGUI SleepPrompt;
-    public TextMeshProUGUI CurfewPrompt;
-    public CanvasGroup NotificationsCanvasGroup;
     public Animation CashSlotHintAnim;
     public CanvasGroup CashSlotHintAnimCanvasGroup;
     [SerializeField]
@@ -55,10 +47,12 @@ public class HUD : Singleton<HUD>
     public StackSplitTutorial StackSplitTutorial;
     [Header("Settings")]
     public Gradient RedGreenGradient;
-    private int SampleSize;
+    private int _sampleSize;
     private List<float> _previousFPS;
     private Coroutine blackOverlayFade;
     private bool radialIndicatorSetThisFrame;
+    public bool IsTopScreenTextActive => ((Component)_topScreenTextBackground).gameObject.activeSelf;
+
     protected override void Awake();
     protected override void Start();
     public void SetCrosshairVisible(bool vis);

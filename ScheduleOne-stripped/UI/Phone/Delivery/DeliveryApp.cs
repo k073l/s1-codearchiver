@@ -9,6 +9,7 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
 using ScheduleOne.Money;
 using ScheduleOne.UI.Shop;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -83,7 +84,7 @@ public class DeliveryApp : App<DeliveryApp>
     private void SortStatusDisplays();
     private void RefreshNoDeliveriesIndicator();
     public static void RefreshLayoutGroupsImmediateAndRecursive(GameObject root);
-    public DeliveryShop GetShop(string shopName);
+    public DeliveryShop GetShop(string shopCode);
     public void SetIsAvailable(ShopInterface matchingShop, bool available);
     private void OnTabChange(int index);
     private void UpdateActiveDeliveries();

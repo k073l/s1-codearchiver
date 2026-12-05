@@ -8,6 +8,7 @@ using ScheduleOne.EntityFramework;
 using ScheduleOne.Reporting;
 using ScheduleOne.Tools;
 using ScheduleOne.UI;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -25,6 +26,11 @@ public class PlayerCamera : PlayerSingleton<PlayerCamera>
 
     private const float CameraShakeMultiplier;
     private const float MinFov;
+    private const float TrashCullDistance;
+    private const float NPCCullDistance;
+    private const float StoredItemCullDistance;
+    private const float TileCullDistance;
+    private const float GlassCullDistance;
     [Header("Settings")]
     public float cameraOffsetFromTop;
     public float SprintFoVBoost;
@@ -63,6 +69,7 @@ public class PlayerCamera : PlayerSingleton<PlayerCamera>
     private Coroutine focusRoutine;
     private float focusMouseX;
     private float focusMouseY;
+    private static readonly ProfilerMarker UpdateMovementEventsMarker;
     private Dictionary<int, MotionEvent> movementEvents;
     private List<int> movementEventKeys;
     private float freeCamSpeed;
@@ -79,7 +86,7 @@ public class PlayerCamera : PlayerSingleton<PlayerCamera>
     private Coroutine lookRoutine;
     private Coroutine DoFCoroutine;
     private Coroutine ILerpCameraFOV_Coroutine;
-    public static GraphicsSettings.EAntiAliasingMode AntiAliasingMode { get; private set; }
+    public static GraphicsSettings.EAntiAliasingMode AntiAliasingMode { get; private set; } = GraphicsSettings.EAntiAliasingMode.Off;
     public bool CanLook { get; protected set; } = true;
     public int ActiveUIElementCount => activeUIElements.Count;
     public List<string> ActiveUIElements => activeUIElements;
@@ -89,6 +96,7 @@ public class PlayerCamera : PlayerSingleton<PlayerCamera>
     public bool MethVisuals { get; set; }
     public bool CocaineVisuals { get; set; }
     public float FovJitter { get; private set; }
+    public Transform Transform { get; private set; }
     public Vector3 Position { get; private set; } = Vector3.zero;
     private List<string> activeUIElements { get; set; } = new List<string>();
     private bool transformOverriden { get; set; }
@@ -103,6 +111,8 @@ public class PlayerCamera : PlayerSingleton<PlayerCamera>
     private void CleanupScreenshot();
     public static void SetAntialiasingMode(GraphicsSettings.EAntiAliasingMode mode);
     public void ApplyAASettings();
+    private void ApplyLayerCullDistances();
+    private static void SetLayerCullDistance(float[] distances, string layerName, float distance);
     protected virtual void Update();
     private void Screenshot();
     protected virtual void LateUpdate();
@@ -133,7 +143,7 @@ public class PlayerCamera : PlayerSingleton<PlayerCamera>
     public void RemoveActiveUIElement(string name);
     public void RegisterMovementEvent(int threshold, Action action);
     public void DeregisterMovementEvent(Action action);
-    private void UpdateMovementEvents();
+    private unsafe void UpdateMovementEvents();
     private void ViewAvatar();
     private void StopViewingAvatar();
     public void JoltCamera();

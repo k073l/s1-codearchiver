@@ -6,6 +6,7 @@ using FishNet.Object.Delegating;
 using FishNet.Serializing;
 using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Interaction;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.UI;
 using TMPro;
@@ -17,10 +18,13 @@ public class LabelledSurfaceItem : SurfaceItem
     public int MaxCharacters;
     [Header("References")]
     public TextMeshPro Label;
+    [SerializeField]
+    private InteractableObject _interactable;
     private bool NetworkInitialize___EarlyScheduleOne_002EEntityFramework_002ELabelledSurfaceItemAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EEntityFramework_002ELabelledSurfaceItemAssembly_002DCSharp_002Edll_Excuted;
     public string Message { get; private set; } = "Your Message Here";
 
+    protected override void Start();
     public override void OnSpawnServer(NetworkConnection connection);
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public void SendMessageToServer(string message);

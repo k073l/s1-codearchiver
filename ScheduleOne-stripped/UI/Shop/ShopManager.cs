@@ -7,15 +7,21 @@ using FishNet.Object.Delegating;
 using FishNet.Serializing;
 using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.UI.Shop;
 public class ShopManager : NetworkSingleton<ShopManager>, IBaseSaveable, ISaveable
 {
     private ShopManagerLoader loader;
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EShopCategory> _categoryNames;
+    [SerializeField]
+    private LocalizedString _outOfStockLocalized;
     private bool NetworkInitialize___EarlyScheduleOne_002EUI_002EShop_002EShopManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EUI_002EShop_002EShopManagerAssembly_002DCSharp_002Edll_Excuted;
     public string SaveFolderName => "Shops";
@@ -26,6 +32,7 @@ public class ShopManager : NetworkSingleton<ShopManager>, IBaseSaveable, ISaveab
     public List<string> LocalExtraFolders { get; set; } = new List<string>();
     public bool HasChanged { get; set; } = true;
     public int LoadOrder { get; }
+    public string OutOfStockLocalized => _outOfStockLocalized.GetLocalizedString();
 
     protected override void Start();
     public virtual void InitializeSaveable();
@@ -35,6 +42,7 @@ public class ShopManager : NetworkSingleton<ShopManager>, IBaseSaveable, ISaveab
     [ObserversRpc(RunLocally = true)]
     [TargetRpc]
     public void SetStock(NetworkConnection conn, string shopCode, string itemID, int stock);
+    public string GetCategoryName(EShopCategory category);
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();
     public override void NetworkInitializeIfDisabled();

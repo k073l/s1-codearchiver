@@ -3,6 +3,7 @@ using System.Linq;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
 using ScheduleOne.GameTime;
+using ScheduleOne.Localization;
 using ScheduleOne.Map;
 using ScheduleOne.NPCs;
 using TMPro;
@@ -14,7 +15,14 @@ public class RegionUnlockedCanvas : Singleton<RegionUnlockedCanvas>, ISleepEvent
 {
     public Animation OpenCloseAnim;
     public TextMeshProUGUI RegionLabel;
-    public TextMeshProUGUI RegionDescription;
+    [SerializeField]
+    private GameObject _potentialCustomers;
+    [SerializeField]
+    private SmartLocalizeStringEvent _potenialCustomersLocalizer;
+    [SerializeField]
+    private GameObject _newDealer;
+    [SerializeField]
+    private GameObject _newSupplier;
     public Image RegionImage;
     public UIScreen UIScreen;
     private EMapRegion region;

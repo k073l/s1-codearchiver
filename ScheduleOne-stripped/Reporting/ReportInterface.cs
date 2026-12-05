@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Networking;
 using ScheduleOne.Platform;
 using Steamworks;
@@ -9,6 +10,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace ScheduleOne.Reporting;
@@ -46,7 +49,15 @@ public class ReportInterface : MonoBehaviour
     private RectTransform _errorContainer;
     [SerializeField]
     private TextMeshProUGUI _errorText;
+    [Header("Localizaiton")]
+    [SerializeField]
+    private LocalizedString _bugReportLocalized;
+    [SerializeField]
+    private LocalizedString _feedbackLocalized;
+    [SerializeField]
+    private EnumLocalizedStringReferencer<ReportManager.ESubmissionStage> _submissionStageLocalized;
     private void Awake();
+    private void SetupDropTypeDropdown();
     private void OnEnable();
     private void Update();
     private void UpdateInProgressDisplay();

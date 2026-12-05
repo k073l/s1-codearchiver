@@ -18,7 +18,6 @@ public class RecipeSelector : ClipboardScreen
     public GameObject OptionPrefab;
     [Header("Settings")]
     public Sprite EmptyOptionSprite;
-    private Coroutine lerpRoutine;
     private List<StationRecipe> options;
     private StationRecipe selectedOption;
     private List<RectTransform> optionButtons;

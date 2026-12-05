@@ -16,7 +16,6 @@ public class DryingRackInterface : StationInterface<DryingRackInterface>
     public UIPanel ProgressContainerPanel;
     public ItemSlotUI InputSlotUI;
     public ItemSlotUI OutputSlotUI;
-    public TextMeshProUGUI InstructionLabel;
     public TextMeshProUGUI CapacityLabel;
     public Button InsertButton;
     public RectTransform IndicatorContainer;

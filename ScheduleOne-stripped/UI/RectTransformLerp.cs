@@ -14,6 +14,7 @@ public class RectTransformLerp : MonoBehaviour
     private Coroutine _positionRoutine;
     private Coroutine _scaleRoutine;
     protected virtual void Awake();
+    private void OnDestroy();
     public void LerpLocalPosition(Vector3 endLocalPosition, float duration = -1f);
     public void LerpLocalScale(Vector3 endLocalscale, float duration = -1f);
 }

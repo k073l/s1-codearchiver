@@ -23,5 +23,5 @@ public class DigitalAlarm : MonoBehaviour
     public void DisplayText(string text);
     public void DisplayMinutes(int mins);
     private void MinPass();
-    private void FixedUpdate();
+    private void Update();
 }

@@ -4,11 +4,13 @@ using System.Collections.Generic;
 using ScheduleOne.Core.Items.Framework;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.State;
 using ScheduleOne.UI.Tooltips;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Items;
@@ -65,6 +67,13 @@ public class FilterConfigPanel : MonoBehaviour
     [Header("Gamepad Support")]
     [SerializeField]
     private List<PanelData> _uiScreenData;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<SlotFilter.EType> _filterTypeNames;
+    [SerializeField]
+    private LocalizedString _allowedItemsLocalized;
+    [SerializeField]
+    private LocalizedString _unallowedItemsLocalized;
     private bool mouseUp;
     private List<SearchCategory> searchCategories;
     private List<RectTransform> itemEntries;

@@ -70,7 +70,7 @@ public class Jukebox : GridItem
     private AudioClip currentClip => GetTrack(CurrentTrackOrderIndex).Clip;
 
     public override void Awake();
-    private void FixedUpdate();
+    private void Update();
     public override void OnSpawnServer(NetworkConnection connection);
     public void ChangeVolume(int change);
     public void SetVolume(int volume, bool replicate);

@@ -29,6 +29,7 @@ public class TrashItem : MonoBehaviour, IGUIDRegisterable
     private TrashItemDraggable _draggable;
     public Guid GUID { get; protected set; }
     public string ID => Id;
+    public Transform Transform { get; private set; }
     public Vector3 Velocity => _rigidbody.velocity;
 
     public event Action<TrashItem> onDestroyed;

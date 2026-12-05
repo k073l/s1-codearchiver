@@ -3,28 +3,40 @@ using System.Collections.Generic;
 using System.Linq;
 using ScheduleOne.Audio;
 using ScheduleOne.Core;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Doors;
 using ScheduleOne.NPCs;
 using ScheduleOne.PlayerScripts;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ScheduleOne.Map;
 [DisallowMultipleComponent]
 public class NPCEnterableBuilding : MonoBehaviour, IGUIDRegisterable
 {
-    public const float DOOR_SOUND_DISTANCE_LIMIT;
+    private const float MaximumDistanceToPlayDoorSound;
     [Header("Settings")]
-    public string BuildingName;
+    [SerializeField]
+    protected LocalizableString _localizedName;
     [SerializeField]
     protected string BakedGUID;
+    [SerializeField]
+    protected bool _visibleOnMapApp;
+    [Conditional("_visibleOnMapApp", false)]
+    [SerializeField]
+    protected Transform _optionalMapLabelLocation;
     [Header("References")]
     public StaticDoor[] Doors;
-    [Header("Readonly")]
+    private List<NPC> _occupants;
+    [Obsolete]
+    [HideInInspector]
     [SerializeField]
-    private List<NPC> Occupants;
+    [FormerlySerializedAs("BuildingName")]
+    protected string _legacyName;
     public Guid GUID { get; protected set; }
-    public int OccupantCount => Occupants.Count;
+    public int OccupantCount => _occupants.Count;
+    public string Name => _localizedName?.Value;
 
     public event Action<NPC> OnNPCEnteredBuilding;
     public event Action<NPC> OnNPCExitedBuilding;

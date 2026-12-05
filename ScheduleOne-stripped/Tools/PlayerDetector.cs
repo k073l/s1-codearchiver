@@ -12,7 +12,7 @@ namespace ScheduleOne.Tools;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerDetector : MonoBehaviour
 {
-    public const float ACTIVATION_DISTANCE_SQ;
+    private const float ActivationDistanceSqr;
     public bool DetectPlayerInVehicle;
     public UnityEvent<Player> onPlayerEnter;
     public UnityEvent<Player> onPlayerExit;

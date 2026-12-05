@@ -54,10 +54,11 @@ using ScheduleOne.Vehicles;
 using ScheduleOne.Vision;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 
 namespace ScheduleOne.PlayerScripts;
-public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageable, ISightable, INetworkedEquippableUser, IEquippableUser, IEquippablePlayerUser
+public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageable, ISightable, INetworkedEquippableUser, IEquippableUser, IEquippablePlayerUser, INetworthSource
 {
     private const float CapColDefaultHeight;
     private const int LightningStrikeBoostDuration;
@@ -103,6 +104,9 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     [Header("Appearance")]
     [SerializeField]
     private PlayerAppearanceObject _defaultPlayerAppearance;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _youLocalized;
     [CompilerGenerated]
     [SyncVar( /*Could not decode attribute arguments.*/)]
     [HideInInspector]
@@ -183,6 +187,7 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     public LandVehicle LastDrivenVehicle { get; private set; }
     public float TimeSinceVehicleExit { get; protected set; } = 1000f;
     public bool Crouched { get; private set; }
+    public bool IsGrounded { get; private set; } = true;
     public bool IsReadyToSleep {[CompilerGenerated]
         get; [CompilerGenerated]
         private set; }
@@ -253,6 +258,7 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     public event Action onTased;
     public event Action onTasedEnd;
     public event Action onStruckByLightning;
+    public static void WhenLocalPlayerExists(Action callback);
     public void RecordLastKnownPosition(bool resetTimeSinceLastSeen);
     public float GetSearchTime();
     public bool IsCurrentlySightable();
@@ -289,8 +295,10 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     private void SetFlashlightOn_Client(bool on);
     public override void OnStopClient();
     public override void OnStartServer();
+    public override void OnStopServer();
     protected virtual void Update();
     protected virtual void OnUncappedMinutePass();
+    private void FixedUpdate();
     protected virtual void LateUpdate();
     private void RecalculateCurrentProperty();
     private void RecalculateCurrentRegion();
@@ -298,15 +306,17 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     public void SetVisible(bool vis, bool network = false);
     [ObserversRpc]
     public void PlayJumpAnimation();
-    public bool GetIsGrounded();
+    private bool GetIsGrounded();
     [ServerRpc(RunLocally = true, RequireOwnership = false)]
     public void SendCrouched(bool crouched);
     public void SetCrouchedLocal(bool crouched);
     [TargetRpc]
     [ObserversRpc(RunLocally = true)]
     private void ReceiveCrouched(NetworkConnection conn, bool crouched);
+    [ServerRpc(RequireOwnership = false)]
+    private void SetVisible_Server(bool vis);
     [ObserversRpc]
-    private void SetVisible_Networked(bool vis);
+    private void SetVisible_Client(bool vis);
     public void EnterVehicle(LandVehicle vehicle, VehicleSeat seat);
     public void ExitVehicle(Transform exitPoint);
     private void PreDestroyClientObjects(NetworkConnection conn);
@@ -322,7 +332,6 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     private void Punch();
     [ServerRpc(RunLocally = true)]
     public void MarkIntroCompleted_Server();
-    public bool IsPointVisibleToPlayer(Vector3 point, float maxDistance_Visible = 30f, float minDistance_Invisible = 5f);
     private void SetCapsuleColliderHeight(float normalizedHeight);
     public void SetScale(float scale);
     public void SetScale(float scale, float lerpTime);
@@ -398,7 +407,7 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     public ItemInstance GetEquippedItem();
     [ObserversRpc]
     public void RemoveEquippedItemFromInventory(string id, int amount);
-    private void GetNetworth(MoneyManager.FloatContainer container);
+    public float GetNetworth();
     [ServerRpc(RunLocally = true)]
     public void SetAppearance_Server(PlayerAppearance appearance);
     [ObserversRpc(RunLocally = true)]
@@ -427,10 +436,6 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     private void ReceiveValue(NetworkConnection conn, string variableName, string value);
     private void ReceiveValue(string variableName, string value);
     public void LoadVariable(VariableData data);
-    [ServerRpc(RequireOwnership = false)]
-    public void SendWorldSpaceDialogue(string text, float duration);
-    [ObserversRpc(RunLocally = true)]
-    private void ShowWorldSpaceDialogue(string text, float duration);
     NetworkObject ICombatTargetable.get_NetworkObject();
     GameObject IDamageable.get_gameObject();
     NetworkObject ISightable.get_NetworkObject();
@@ -500,9 +505,12 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     private void RpcReader___Target_ReceiveCrouched_214505783(PooledReader PooledReader0, Channel channel);
     private void RpcWriter___Observers_ReceiveCrouched_214505783(NetworkConnection conn, bool crouched);
     private void RpcReader___Observers_ReceiveCrouched_214505783(PooledReader PooledReader0, Channel channel);
-    private void RpcWriter___Observers_SetVisible_Networked_1140765316(bool vis);
-    private void RpcLogic___SetVisible_Networked_1140765316(bool vis);
-    private void RpcReader___Observers_SetVisible_Networked_1140765316(PooledReader PooledReader0, Channel channel);
+    private void RpcWriter___Server_SetVisible_Server_1140765316(bool vis);
+    private void RpcLogic___SetVisible_Server_1140765316(bool vis);
+    private void RpcReader___Server_SetVisible_Server_1140765316(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
+    private void RpcWriter___Observers_SetVisible_Client_1140765316(bool vis);
+    private void RpcLogic___SetVisible_Client_1140765316(bool vis);
+    private void RpcReader___Observers_SetVisible_Client_1140765316(PooledReader PooledReader0, Channel channel);
     private void RpcWriter___Server_SetReadyToSleep_1140765316(bool ready);
     public void RpcLogic___SetReadyToSleep_1140765316(bool ready);
     private void RpcReader___Server_SetReadyToSleep_1140765316(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
@@ -606,12 +614,6 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     private void RpcWriter___Target_ReceiveValue_3895153758(NetworkConnection conn, string variableName, string value);
     private void RpcLogic___ReceiveValue_3895153758(NetworkConnection conn, string variableName, string value);
     private void RpcReader___Target_ReceiveValue_3895153758(PooledReader PooledReader0, Channel channel);
-    private void RpcWriter___Server_SendWorldSpaceDialogue_606697822(string text, float duration);
-    public void RpcLogic___SendWorldSpaceDialogue_606697822(string text, float duration);
-    private void RpcReader___Server_SendWorldSpaceDialogue_606697822(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
-    private void RpcWriter___Observers_ShowWorldSpaceDialogue_606697822(string text, float duration);
-    private void RpcLogic___ShowWorldSpaceDialogue_606697822(string text, float duration);
-    private void RpcReader___Observers_ShowWorldSpaceDialogue_606697822(PooledReader PooledReader0, Channel channel);
     public override bool ReadSyncVar___ScheduleOne_002EPlayerScripts_002EPlayer(PooledReader PooledReader0, uint UInt321, bool Boolean2);
     protected virtual void Awake_UserLogic_ScheduleOne_002EPlayerScripts_002EPlayer_Assembly_002DCSharp_002Edll();
 }

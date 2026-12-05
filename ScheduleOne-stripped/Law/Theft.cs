@@ -5,4 +5,5 @@ namespace ScheduleOne.Law;
 public class Theft : Crime
 {
     public override string CrimeName { get; protected set; } = "Theft";
+    public override string CrimeId => "theft";
 }

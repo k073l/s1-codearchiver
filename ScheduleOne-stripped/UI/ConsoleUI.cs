@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using FishNet;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Platform;
 using ScheduleOne.PlayerScripts;
 using TMPro;
 using UnityEngine;
@@ -23,6 +24,7 @@ public class ConsoleUI : MonoBehaviour
 
     private void Awake();
     private void Update();
+    private bool ConsoleAvailableForCurrentPlatform();
     private void Deselected(string _);
     private void UpdateCommandHistory();
     private void Exit(ExitAction exitAction);

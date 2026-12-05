@@ -25,6 +25,8 @@ public class HandoverScreenSpecialCustomerPanel : MonoBehaviour
     private LabelValueUI _basePriceVL;
     [SerializeField]
     private LabelValueUI _bonusPriceVL;
+    [SerializeField]
+    private GameObject _customerInfoPanel;
     public void SetInfo(string groupName, List<EDrugType> acceptedDrugs, List<Effect> favouriteEffects);
     public void SetProgressBar(float currentProgress, float newProgress, string label);
     public void SetBasePrice(float basePrice);

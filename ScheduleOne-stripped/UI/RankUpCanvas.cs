@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using ScheduleOne.Audio;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
+using ScheduleOne.ItemFramework;
 using ScheduleOne.Levelling;
+using ScheduleOne.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,11 +25,18 @@ public class RankUpCanvas : MonoBehaviour, ISleepEvent
     public CanvasGroup UnlockedItemsCanvasGroup;
     public RectTransform[] UnlockedItems;
     public TextMeshProUGUI ExtraUnlocksLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _extraUnlocksLocalizer;
     public AudioSourceController SoundEffect;
     public Slider ProgressSlider;
-    public TextMeshProUGUI ProgressLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _progressLocalizer;
     public AudioSourceController BlipSound;
     public AudioSourceController ClickSound;
+    [SerializeField]
+    private SmartLocalizeStringEvent _sprayPaintLocalizer;
+    [SerializeField]
+    private ItemDefinition _sprayPaintItemDefinition;
     private Coroutine coroutine;
     private List<Tuple<FullRank, FullRank>> queuedRankUps;
     public bool IsInProgress { get; private set; }

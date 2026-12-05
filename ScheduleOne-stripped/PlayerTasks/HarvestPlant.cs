@@ -1,3 +1,4 @@
+using System;
 using FishNet.Object;
 using ScheduleOne.Audio;
 using ScheduleOne.DevUtilities;
@@ -17,6 +18,7 @@ public class HarvestPlant : Task
     private float rotation;
     private static bool CanDrag;
     private AudioSourceController SoundLoop;
+    public override string TaskId => "harvest_plant";
     public override string TaskName { get; protected set; } = "Harvest plant";
 
     public HarvestPlant(Pot _pot, bool canDrag, AudioSourceController soundLoopPrefab);

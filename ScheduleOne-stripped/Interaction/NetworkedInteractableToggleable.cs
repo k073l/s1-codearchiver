@@ -5,15 +5,21 @@ using FishNet.Object;
 using FishNet.Object.Delegating;
 using FishNet.Serializing;
 using FishNet.Transporting;
+using ScheduleOne.Localization;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Interaction;
 public class NetworkedInteractableToggleable : NetworkBehaviour
 {
-    public string ActivateMessage;
-    public string DeactivateMessage;
-    public float CoolDown;
+    [Header("Settings")]
+    [SerializeField]
+    private LocalizedString _activateMessage;
+    [SerializeField]
+    private LocalizedString _deactivateMessage;
+    [SerializeField]
+    private float CoolDown;
     [Header("References")]
     public InteractableObject IntObj;
     public UnityEvent onToggle;

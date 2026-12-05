@@ -1,7 +1,6 @@
 using System;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
-using ScheduleOne.Persistence;
 using ScheduleOne.Variables;
 using UnityEngine;
 using UnityEngine.Events;
@@ -40,8 +39,6 @@ public class ShopListing
     public bool TrackPurchases;
     public string PurchasedQuantityVariableName;
     [Header("Settings")]
-    public bool EnforceMinimumGameCreationVersion;
-    public float MinimumGameCreationVersion;
     public bool CanBeDelivered;
     [Header("Color")]
     public bool UseIconTint;

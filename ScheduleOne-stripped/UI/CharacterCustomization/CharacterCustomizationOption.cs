@@ -5,6 +5,7 @@ using ScheduleOne.Money;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.CharacterCustomization;
@@ -27,6 +28,11 @@ public class CharacterCustomizationOption : MonoBehaviour
     public UnityEvent onSelect;
     public UnityEvent onDeselect;
     public UnityEvent onPurchase;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _noneLocalized;
+    [SerializeField]
+    private LocalizedString _freeLocalized;
     private bool selected;
     private CharacterCustomizationCategory _parentCategory;
     public string Name { get; }
@@ -35,7 +41,6 @@ public class CharacterCustomizationOption : MonoBehaviour
     private bool purchaseable { get; }
 
     private void Awake();
-    private void OnValidate();
     private void Update();
     private void Start();
     private void Selected();

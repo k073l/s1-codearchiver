@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using ScheduleOne.Economy;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.Product;
-using TMPro;
 using UnityEngine;
 
 namespace ScheduleOne.UI.Handover;
@@ -16,7 +16,7 @@ public class HandoverScreenOfferMode : HandoverScreenMode
     [SerializeField]
     private AmountSelector _priceSelector;
     [SerializeField]
-    private TextMeshProUGUI _fairPriceLabel;
+    private SmartLocalizeStringEvent _fairPriceLocalizer;
     private Customer _customer;
     private event Action<List<ItemInstance>, float> _onSubmitCallback;
     private event Action _onCancelCallback;
@@ -26,9 +26,10 @@ public class HandoverScreenOfferMode : HandoverScreenMode
     protected override void OnClose();
     private void OnPriceChanged(float newPrice);
     protected override void OnHandoverItemsChanged(List<ItemInstance> items);
+    private void UpdateFairPrice();
     private void Refresh();
-    private bool GetError(out string errorMessage);
-    private bool GetWarning(out string warningMessage);
+    private bool GetError(out EHandoverProblem error);
+    private bool GetWarning(out EHandoverProblem warning);
     private float GetSuccessChance();
     public override void Submit();
     public override void Cancel();

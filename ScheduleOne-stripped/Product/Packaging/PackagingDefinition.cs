@@ -15,4 +15,5 @@ public class PackagingDefinition : StorableItemDefinition
     public FunctionalPackaging FunctionalPackaging;
     public Equippable Equippable_Filled;
     public StoredItem StoredItem_Filled;
+    public override void ValidateDefinition();
 }

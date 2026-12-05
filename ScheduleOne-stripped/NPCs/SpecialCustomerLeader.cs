@@ -16,6 +16,7 @@ using ScheduleOne.Dialogue;
 using ScheduleOne.Effects;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Levelling;
+using ScheduleOne.Localization;
 using ScheduleOne.NPCs.Behaviour;
 using ScheduleOne.NPCs.Schedules;
 using ScheduleOne.PlayerScripts;
@@ -26,6 +27,7 @@ using ScheduleOne.UI.Handover;
 using ScheduleOne.VoiceOver;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.NPCs;
 public class SpecialCustomerLeader : SpecialCustomer
@@ -45,6 +47,9 @@ public class SpecialCustomerLeader : SpecialCustomer
     private NPCEvent_LocationDialogue _leaderIdleEvent;
     [SerializeField]
     private GameObject _leaderIndicator;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _buyLimitExceededLocalized;
     private DialogueController _dialogueController;
     private SpecialCustomerData _customerData;
     private List<Effect> _desiredEffects;

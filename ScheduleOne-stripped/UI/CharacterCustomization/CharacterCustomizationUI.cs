@@ -13,7 +13,6 @@ namespace ScheduleOne.UI.CharacterCustomization;
 public class CharacterCustomizationUI : MonoBehaviour
 {
     [Header("Settings")]
-    public string Title;
     public CharacterCustomizationCategory[] Categories;
     [Header("References")]
     public Canvas Canvas;

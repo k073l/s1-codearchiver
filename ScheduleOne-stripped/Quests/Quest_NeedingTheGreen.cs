@@ -5,8 +5,10 @@ using ScheduleOne.Money;
 namespace ScheduleOne.Quests;
 public class Quest_NeedingTheGreen : Quest
 {
+    private const float LifetimeEarningsRequirement;
     public Quest[] PrerequisiteQuests;
     public QuestEntry EarnEntry;
-    public float LifetimeEarningsRequirement;
+    public override void Begin(bool network = true);
     protected override void OnUncappedMinPass();
+    private void UpdateCounter();
 }

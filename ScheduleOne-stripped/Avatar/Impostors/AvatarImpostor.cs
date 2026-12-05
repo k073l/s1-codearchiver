@@ -10,6 +10,7 @@ public class AvatarImpostor : MonoBehaviour
     [SerializeField]
     private Transform _hipBone;
     private bool _impostorSet;
+    private Transform _transform;
     private void Awake();
     public void SetTexture(Texture2D impostorTexture);
     private void LateUpdate();

@@ -1,4 +1,5 @@
 using System;
+using ScheduleOne.Localization;
 using ScheduleOne.ObjectScripts;
 using ScheduleOne.PlayerTasks;
 using ScheduleOne.Product;
@@ -10,11 +11,22 @@ using UnityEngine.UI;
 namespace ScheduleOne.UI.Stations;
 public class BrickPressCanvas : StationInterface<BrickPressCanvas>
 {
+    private enum EBrickPressString
+    {
+        InsertProduct,
+        OutputSlotIsFull,
+        ItemWontFitInOutputSlot
+    }
+
+    private const int BrickQuantity;
     [Header("References")]
     public ItemSlotUI[] ProductSlotUIs;
     public ItemSlotUI OutputSlotUI;
     public TextMeshProUGUI InstructionLabel;
     public Button BeginButton;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EBrickPressString> _localizedStrings;
     public BrickPress Press { get; protected set; }
 
     protected override void Awake();

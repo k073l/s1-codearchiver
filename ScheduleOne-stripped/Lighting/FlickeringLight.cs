@@ -1,3 +1,4 @@
+using ScheduleOne.DevUtilities;
 using UnityEngine;
 
 namespace ScheduleOne.Lighting;
@@ -25,6 +26,7 @@ public class FlickeringLight : MonoBehaviour
     [Tooltip("How quickly the light flickers (lower is faster).")]
     public float flickerSpeed;
     private Light lightSource;
+    private OptimizedLight optimizedLight;
     private float targetIntensity;
     private Vector3 _targetMovement;
     private Vector3 _originalPosition;

@@ -23,7 +23,7 @@ public class QuestHUDUI : MonoBehaviour
     public void Initialize(Quest quest);
     public void Destroy();
     public void UpdateUI();
-    public void UpdateMainLabel();
+    public void UpdateMainLabel(string newTitle);
     public void UpdateShade();
     public void BopIcon();
     private void FadeIn();

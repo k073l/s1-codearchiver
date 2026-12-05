@@ -15,9 +15,11 @@ public class CocaineDefinition : ProductDefinition
     public CocaineAppearanceSettings AppearanceSettings { get; private set; }
 
     public override ItemInstance GetDefaultInstance(int quantity = 1);
-    public void Initialize(List<Effect> properties, List<EDrugType> drugTypes, CocaineAppearanceSettings _appearance);
+    public override void ValidateDefinition();
+    public void Initialize(string name, string id, List<Effect> properties, List<EDrugType> drugTypes, CocaineAppearanceSettings _appearance);
     public override ProductData GetSaveData();
     public override void GenerateAppearanceSettings();
     private void ApplyAppearanceSettings();
+    public override void DestroyRuntimeAssets();
     public static CocaineAppearanceSettings GetAppearanceSettings(List<Effect> properties);
 }

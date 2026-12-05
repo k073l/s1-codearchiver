@@ -53,7 +53,7 @@ public abstract class SpecialCustomerActivity : MonoBehaviour
     public virtual void UpdateActivity();
     public virtual Vector2Int GetMinMaxParticipants();
     public virtual bool CanStart();
-    public virtual void OnActivityEnd(string npcName, string activityName);
+    public virtual void OnActivityEnd(string npcId, string activityName);
     public List<SpecialCustomer> GetAndRemoveNPCWithActivityProgress(float progressThreshold);
     public void StopAndRemoveNPC(SpecialCustomer npc);
     public virtual bool IsValidParticipant(SpecialCustomer npc);

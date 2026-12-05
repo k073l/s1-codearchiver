@@ -12,7 +12,6 @@ using ScheduleOne.Product;
 using ScheduleOne.State;
 using ScheduleOne.UI.Items;
 using ScheduleOne.Vision;
-using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -51,7 +50,8 @@ public class PickpocketScreen : Singleton<PickpocketScreen>
     public UIPanel Panel;
     public GameObject ActionButtonContainer;
     public Button ActionButton;
-    public TextMeshProUGUI ActionButtonLabel;
+    public GameObject StopArrowLabel;
+    public GameObject ContinueLabel;
     [Header("Input")]
     public InputActionReference StopPickpocketAction;
     public UnityEvent onFail;

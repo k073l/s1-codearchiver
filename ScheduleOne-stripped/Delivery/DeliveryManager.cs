@@ -14,6 +14,7 @@ using FishNet.Transporting;
 using ScheduleOne.Configuration;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
+using ScheduleOne.Localization;
 using ScheduleOne.Networking;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
@@ -23,6 +24,7 @@ using ScheduleOne.UI;
 using ScheduleOne.UI.Phone.Delivery;
 using ScheduleOne.UI.Shop;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Delivery;
 public class DeliveryManager : NetworkSingleton<DeliveryManager>, IBaseSaveable, ISaveable
@@ -30,6 +32,13 @@ public class DeliveryManager : NetworkSingleton<DeliveryManager>, IBaseSaveable,
     public List<DeliveryInstance> Deliveries;
     private DeliveriesLoader loader;
     private List<string> writtenVehicles;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EDeliveryStatus> _deliveryStatusNames;
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EDeliveryStatus> _deliveryStatusDescriptions;
+    [SerializeField]
+    private LocalizedString _deliveryArrivedLocalized;
     [SyncObject]
     private readonly SyncList<DeliveryReceipt> _deliveryHistory;
     [SyncObject]
@@ -67,7 +76,9 @@ public class DeliveryManager : NetworkSingleton<DeliveryManager>, IBaseSaveable,
     private DeliveryInstance GetDelivery(string deliveryID);
     public DeliveryInstance GetDelivery(ScheduleOne.Property.Property destination);
     public DeliveryInstance GetActiveShopDelivery(DeliveryShop shop);
-    public ShopInterface GetShopInterface(string shopName);
+    public ShopInterface GetShopInterface(string shopCode);
+    public string GetDeliveryStatusName(EDeliveryStatus status);
+    public string GetDeliveryStatusDescription(EDeliveryStatus status);
     public virtual string GetSaveString();
     public void Load(DeliveriesData data);
     public override void NetworkInitialize___Early();

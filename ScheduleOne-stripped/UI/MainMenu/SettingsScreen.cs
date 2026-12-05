@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using FishNet;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Persistence;
 using ScheduleOne.UI.Settings;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.MainMenu;
@@ -23,7 +25,13 @@ public class SettingsScreen : MenuScreen
     public GameObject ActiveDisplaySelection;
     public GameObject[] HostOnlyGameObjects;
     public UITab Tab;
+    [SerializeField]
+    private LocalizedString _pressKeyLocalized;
+    [SerializeField]
+    private GameObject[] _enabledOnlyInMainMenu;
     private bool _initialized;
+    public string PressKeyLocalized => _pressKeyLocalized.GetLocalizedString();
+
     private void OnEnable();
     protected override void Awake();
     protected override void OnOpen();

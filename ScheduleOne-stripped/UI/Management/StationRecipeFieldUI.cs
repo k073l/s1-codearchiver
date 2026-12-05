@@ -4,6 +4,7 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.Management;
 using ScheduleOne.StationFramework;
 using ScheduleOne.UI.Stations;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,6 +12,7 @@ namespace ScheduleOne.UI.Management;
 public class StationRecipeFieldUI : MonoBehaviour
 {
     [Header("References")]
+    public TextMeshProUGUI FieldLabel;
     public StationRecipeEntry RecipeEntry;
     public GameObject None;
     public GameObject Mixed;

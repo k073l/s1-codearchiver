@@ -9,6 +9,5 @@ public class PongBall : MonoBehaviour
     public Rigidbody RB;
     public float RandomForce;
     public UnityEvent onHit;
-    private void FixedUpdate();
     private void OnCollisionEnter(Collision collision);
 }

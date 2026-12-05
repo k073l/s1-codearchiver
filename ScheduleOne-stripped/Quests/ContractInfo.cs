@@ -1,9 +1,6 @@
 using System;
-using System.Collections.Generic;
-using ScheduleOne.Dialogue;
 using ScheduleOne.Economy;
-using ScheduleOne.GameTime;
-using ScheduleOne.Money;
+using ScheduleOne.Messaging;
 using ScheduleOne.Product;
 using UnityEngine;
 
@@ -23,5 +20,6 @@ public class ContractInfo
 
     public ContractInfo(float payment, ProductList products, string deliveryLocationGUID, QuestWindowConfig deliveryWindow, bool expires, int expiresAfter, int pickupScheduleIndex, bool isCounterOffer);
     public ContractInfo();
-    public DialogueChain ProcessMessage(DialogueChain messageChain);
+    public void ApplyOfferMessageReplacements(ResolvableText dealRequestDialogue);
+    public void ApplyConfirmationMessageReplacements(ResolvableText dealConfirmationDialogue);
 }

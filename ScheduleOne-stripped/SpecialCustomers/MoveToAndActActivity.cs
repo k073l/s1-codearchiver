@@ -28,7 +28,7 @@ public class MoveToAndActActivity : SpecialCustomerActivity
     public override void ValidateActivity();
     private void OnDrawGizmos();
     protected override void OnRun(List<SpecialCustomer> addedNpcs);
-    public override void OnActivityEnd(string npcName, string activityName);
+    public override void OnActivityEnd(string npcId, string activityName);
     public override Vector2Int GetMinMaxParticipants();
     public override bool CanStart();
     public override void OnClientJoin(NetworkConnection connection);

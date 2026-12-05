@@ -25,7 +25,6 @@ using ScheduleOne.ItemFramework;
 using ScheduleOne.Map;
 using ScheduleOne.Money;
 using ScheduleOne.NPCs;
-using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.PlayerScripts;
@@ -38,29 +37,34 @@ using ScheduleOne.Vehicles.Modification;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Vehicles;
 [RequireComponent(typeof(NetworkTransform))]
 [RequireComponent(typeof(PredictedOwner))]
 [RequireComponent(typeof(PhysicsDamageable))]
-public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeatherEntity
+public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, IWeatherEntity, INetworthSource
 {
     public const float KINEMATIC_THRESHOLD_DISTANCE;
+    private const float KINEMATIC_THRESHOLD_DISTANCE_SQR;
     public const float MAX_TURNOVER_SPEED;
     public const float TURNOVER_FORCE;
     public const bool USE_WHEEL;
     public const float SPEED_DISPLAY_MULTIPLIER;
     public const float MaxImpactDamage;
     public const float MaxImpactDamageSpeed;
+    private const float SIMULATION_CHECK_INTERVAL;
+    private const float OBSTACLE_CARVE_ENABLE_SPEED;
+    private const float OBSTACLE_CARVE_DISABLE_SPEED;
+    private const float DOWNFORCE_MIN_SPEED;
     public bool DEBUG;
     [Header("Settings")]
     [SerializeField]
-    protected string vehicleName;
+    private LocalizedString _localizedName;
     [SerializeField]
     protected string vehicleCode;
     [SerializeField]
     protected float vehiclePrice;
-    public bool UseHumanoidCollider;
     public bool SpawnAsPlayerOwned;
     [Header("References")]
     [SerializeField]
@@ -82,15 +86,14 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     public VehicleSeat[] Seats;
     public BoxCollider boundingBox;
     public VehicleAgent Agent;
-    public SmoothedVelocityCalculator VelocityCalculator;
+    [SerializeField]
+    private SmoothedVelocityCalculator VelocityCalculator;
     public StorageDoorAnimation Trunk;
     public NavMeshObstacle NavMeshObstacle;
     public NavmeshCut NavmeshCut;
-    public VehicleHumanoidCollider HumanoidColliderContainer;
     public POI POI;
     [SerializeField]
     private SpraySurface[] _spraySurfaces;
-    private List<PlayerPusher> pushers;
     [SerializeField]
     protected Transform centerOfMass;
     [SerializeField]
@@ -159,9 +162,12 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     private float timeOnSpawn;
     private float timeOnLastOccupied;
     private MonoState _state;
+    private List<VehiclePusher> _pushers;
+    private float _nextSimulationCheckTime;
+    private bool _speedCalculationPaused;
+    private bool _obstacleCarvingActive;
     [HideInInspector]
     public ParkData CurrentParkData;
-    private VehicleLoader loader;
     public Action onVehicleStart;
     public Action onVehicleStop;
     public Action onHandbrakeApplied;
@@ -171,13 +177,16 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     public SyncVar<bool> syncVar____003CIsReversing_003Ek__BackingField;
     private bool NetworkInitialize___EarlyScheduleOne_002EVehicles_002ELandVehicleAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EVehicles_002ELandVehicleAssembly_002DCSharp_002Edll_Excuted;
-    public string VehicleName => vehicleName;
+    public string VehicleName => _localizedName.GetLocalizedString();
     public string VehicleCode => vehicleCode;
     public float VehiclePrice => vehiclePrice;
     public bool IsPlayerOwned { get; protected set; }
     public bool IsVisible { get; protected set; } = true;
+    public float LocalPlayerSquareDistance { get; protected set; }
     public Guid GUID { get; protected set; }
     public MonoState State => _state;
+    public Transform Transform { get; private set; }
+    public Vector3 Velocity { get; }
     public Vector3 BoundingBoxDimensions => new Vector3(boundingBox.size.x * ((Component)boundingBox).transform.localScale.x, boundingBox.size.y * ((Component)boundingBox).transform.localScale.y, boundingBox.size.z * ((Component)boundingBox).transform.localScale.z);
     public Transform driverEntryPoint => exitPoints[0];
     public float ActualMaxSteeringAngle { get; }
@@ -195,6 +204,7 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
         select s.Occupant).ToList();
     public NPC[] OccupantNPCs { get; protected set; } = new NPC[0];
     public float Speed_Kmh { get; protected set; }
+    public float AbsoluteSpeed_Kmh => Mathf.Abs(Speed_Kmh);
     public bool IsPhysicallySimulated { get; protected set; }
     public float currentThrottle { get; protected set; }
     public float CurrentSteerAngle {[CompilerGenerated]
@@ -214,13 +224,6 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     public bool isParked => (Object)(object)CurrentParkingLot != (Object)null;
     public ParkingLot CurrentParkingLot { get; protected set; }
     public ParkingSpot CurrentParkingSpot { get; protected set; }
-    public string SaveFolderName => vehicleCode + "_" + GUID.ToString().Substring(0, 6);
-    public string SaveFileName => "Vehicle";
-    public Loader Loader => loader;
-    public bool ShouldSaveUnderFolder => false;
-    public List<string> LocalExtraFiles { get; set; } = new List<string>();
-    public List<string> LocalExtraFolders { get; set; } = new List<string>();
-    public bool HasChanged { get; set; } = true;
 
     Transform IWeatherEntity.Transform => ((Component)this).transform;
 
@@ -230,8 +233,8 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     public bool SyncAccessor__003CBrakesApplied_003Ek__BackingField { get; set; }
     public bool SyncAccessor__003CIsReversing_003Ek__BackingField { get; set; }
 
+    protected override void OnValidate();
     public override void Awake();
-    public virtual void InitializeSaveable();
     public override void OnStartServer();
     public override void OnSpawnServer(NetworkConnection connection);
     public override void OnStartClient();
@@ -243,7 +246,7 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     protected virtual void Start();
     private void Exit(ExitAction action);
     protected virtual void OnDestroy();
-    private void GetNetworth(MoneyManager.FloatContainer container);
+    public float GetNetworth();
     protected virtual void Update();
     protected virtual void FixedUpdate();
     private void LateUpdate();
@@ -279,8 +282,10 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     public void OverrideMaxSteerAngle(float maxAngle);
     public void ResetMaxSteerAngle();
     public void SetObstaclesActive(bool active);
+    private void UpdateObstacleCarving();
     private void UpdatePhysicallySimulated(bool forceApply = false);
     private bool ShouldBePhysicallySimulated();
+    private void UpdateLocalPlayerDistance();
     public VehicleSeat GetFirstFreeSeat();
     [ObserversRpc(RunLocally = true)]
     [TargetRpc]
@@ -320,8 +325,8 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, ISaveable, IWeat
     public void ExitPark_Networked(NetworkConnection conn, bool moveToExitPoint = true);
     public void ExitPark(bool moveToExitPoint = true);
     public void SetVisible(bool vis);
-    public void RegisterPusher(PlayerPusher pusher);
-    public void DeregisterPusher(PlayerPusher pusher);
+    public void RegisterPusher(VehiclePusher pusher);
+    public void DeregisterPusher(VehiclePusher pusher);
     public List<ItemInstance> GetContents();
     public virtual VehicleData GetVehicleData();
     protected List<SpraySurfaceData> GetSpraySurfaceData();

@@ -142,6 +142,7 @@ public class MixingStation : GridItem, IUsable, IItemSlotOwner, ITransitEntity, 
     public override string GetManagementName();
     public override string GetDefaultManagementName();
     public override void OnSpawnServer(NetworkConnection connection);
+    protected override void SendDataToClient(NetworkConnection conn);
     public void SendConfigurationToClient(NetworkConnection conn);
     public override bool CanBeDestroyed(out string reason);
     protected override void Destroy();

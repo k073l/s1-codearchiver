@@ -12,4 +12,5 @@ public class NavMeshBakeTool : MonoBehaviour
     [SerializeField]
     private NavMeshCleaner _navMeshCleaner;
     private List<DisableGameObjectDuringNavMeshBake> _disabledObjects;
+    private List<EnableGameObjectDuringNavMeshBake> _enabledObjects;
 }

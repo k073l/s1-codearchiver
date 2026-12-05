@@ -1,9 +1,11 @@
 using System;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.Casino.UI;
@@ -31,6 +33,17 @@ public class BlackjackInterface : Singleton<BlackjackInterface>
     public TextMeshProUGUI PayoutLabel;
     public CasinoGameBetPanel BetPanel;
     public UIScreen UIScreen;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _yourTurnLocalized;
+    [SerializeField]
+    private LocalizedString _waitingForPlayerLocalized;
+    [SerializeField]
+    private LocalizedString _dealerTurnLocalized;
+    [SerializeField]
+    private LocalizedString _blackjackLocalized;
+    [SerializeField]
+    private LocalizedString _winLocalized;
     public UnityEvent onBust;
     public UnityEvent onBlackjack;
     public UnityEvent onWin;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using ScheduleOne.AvatarFramework.Animation;
 using ScheduleOne.Core.Avatar;
 using ScheduleOne.DevUtilities;
 using UnityEngine;
@@ -54,10 +55,12 @@ public class EyeController : MonoBehaviour
     public void SetEyeLight(EAvatarSide side, Color color, float intensity);
     public void ResetEyeLight();
     public void ResetEyeLight(EAvatarSide side);
+    private void OnFlinch(AvatarAnimation.EFlinchDirection arg1, AvatarAnimation.EFlinchType arg2);
     private void OnRagdollChange(bool ragdoll);
     public void SetEyeballMaterial(Material material);
     public void ResetEyeballMaterial();
     public void Blink();
+    public void Blink(float duration);
     private void ResetBlinkCounter();
     private IEnumerator BlinkControlRoutine();
 }

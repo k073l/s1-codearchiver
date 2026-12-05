@@ -9,4 +9,5 @@ public class SeedDefinition : StorableItemDefinition
 {
     public FunctionalSeed FunctionSeedPrefab;
     public Plant PlantPrefab;
+    public override void ValidateDefinition();
 }

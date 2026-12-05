@@ -9,6 +9,7 @@ using ScheduleOne.Vehicles.Modification;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI;
@@ -27,17 +28,22 @@ public class VehicleModMenu : Singleton<VehicleModMenu>
     [SerializeField]
     protected Button confirmButton_Online;
     [SerializeField]
-    protected TextMeshProUGUI confirmText_Online;
+    private TextMeshProUGUI _buyButtonLabel;
     [SerializeField]
     protected MonoState state;
     [SerializeField]
     protected UIPanel panel;
+    [SerializeField]
+    private RectTransform _insufficientBalanceIndicator;
     [Header("References")]
     public Transform CameraPosition;
     public Transform VehiclePosition;
     [Header("Prefabs")]
     [SerializeField]
     protected GameObject buttonPrefab;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _buyLocalized;
     public UnityEvent onPaintPurchased;
     protected LandVehicle currentVehicle;
     protected List<RectTransform> colorButtons;

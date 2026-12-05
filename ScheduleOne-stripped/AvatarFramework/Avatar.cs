@@ -14,6 +14,7 @@ using UnityEngine;
 namespace ScheduleOne.AvatarFramework;
 public class Avatar : MonoBehaviour, IThirdPersonReferencesProvider, IAvatar
 {
+    public static bool DisableAvatarUpdates;
     private const float FrustrumCullMinDist;
     public Action<bool> OnAvatarCullingChange;
     public Action<bool> OnRagdollChange;
@@ -56,6 +57,8 @@ public class Avatar : MonoBehaviour, IThirdPersonReferencesProvider, IAvatar
     private Transform _ragdollRoot;
     [SerializeField]
     private Collider[] _avatarColliders;
+    [SerializeField]
+    private Collider _headCollider;
     [Header("Outlining")]
     [SerializeField]
     protected GameObject[] _renderersToOutline;
@@ -78,6 +81,7 @@ public class Avatar : MonoBehaviour, IThirdPersonReferencesProvider, IAvatar
     public Vector3 CenterPoint => ((Component)CenterPointTransform).transform.position;
 
     protected virtual void Awake();
+    protected virtual void OnDestroy();
     protected virtual void Update();
     public Vector3 GetRagdollRootVelocity();
     public void SetVisible(bool vis);
@@ -87,6 +91,7 @@ public class Avatar : MonoBehaviour, IThirdPersonReferencesProvider, IAvatar
     public void SetIgnoreCollision(Collider collider, bool ignore);
     public void SetIgnoreCollision(Collider[] colliders, bool ignore);
     public void SetAvatarCollidersEnabled(bool enabled);
+    public void SetAvatarCollidersEnabled(bool enabled, bool excludeHead);
     public void SetImpostorTexture(Texture2D impostorTexture);
     private void RecalculateVisibilityRangeSqr(int a, int b);
     private void UpdateAnimationActive();

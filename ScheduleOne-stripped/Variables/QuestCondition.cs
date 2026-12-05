@@ -13,4 +13,5 @@ public class QuestCondition
     public int QuestEntryIndex;
     public EQuestState QuestEntryState;
     public bool Evaluate();
+    public bool Validate();
 }

@@ -1,9 +1,11 @@
 using ScheduleOne.Delivery;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.UI.Items;
 using ScheduleOne.UI.Shop;
 using ScheduleOne.UI.Tooltips;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,18 +16,20 @@ public class DeliveryStatusDisplay : MonoBehaviour
     [SerializeField]
     private ItemEntryUI ItemEntryPrefab;
     [Header("References")]
-    public Text DestinationLabel;
+    public TextMeshProUGUI DestinationLabel;
     [SerializeField]
-    private Text _loadingDockLabel;
-    public Text ShopLabel;
+    private SmartLocalizeStringEvent _loadingDockLocalizer;
+    public TextMeshProUGUI ShopLabel;
     [SerializeField]
-    private Text _shopDescriptionLabel;
+    private TextMeshProUGUI _shopDescriptionLabel;
     public Image StatusImage;
-    public Text StatusLabel;
+    public TextMeshProUGUI StatusLabel;
     public Tooltip StatusTooltip;
     public RectTransform ItemEntryContainer;
     public Animation FlashAnimation;
     public GameObject FlashObject;
+    [SerializeField]
+    private SmartLocalizeStringEvent _excessItemsLabel;
     [Header("Settings")]
     [SerializeField]
     private int _maxItemsShown;

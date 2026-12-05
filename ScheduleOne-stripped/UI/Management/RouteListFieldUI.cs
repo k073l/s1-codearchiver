@@ -10,7 +10,6 @@ namespace ScheduleOne.UI.Management;
 public class RouteListFieldUI : MonoBehaviour
 {
     [Header("References")]
-    public string FieldText;
     public TextMeshProUGUI FieldLabel;
     public RouteEntryUI[] RouteEntries;
     public RectTransform MultiEditBlocker;

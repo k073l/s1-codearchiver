@@ -24,45 +24,52 @@ using ScheduleOne.Variables;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.Money;
 public class MoneyManager : NetworkSingleton<MoneyManager>, IBaseSaveable, ISaveable
 {
-    public class FloatContainer
-    {
-        public float value { get; private set; }
-
-        public void ChangeValue(float value);
-    }
-
     public const string MONEY_TEXT_COLOR;
     public const string MONEY_TEXT_COLOR_DARKER;
     public const string ONLINE_BALANCE_COLOR;
     private static CultureInfo cultureInfo;
-    public List<Transaction> ledger;
-    [SyncVar( /*Could not decode attribute arguments.*/)]
-    public float onlineBalance;
-    [SyncVar( /*Could not decode attribute arguments.*/)]
-    public float lifetimeEarnings;
+    private readonly List<INetworthSource> _networthSources;
+    [Header("References")]
     [SerializeField]
-    protected AudioSourceController CashSound;
+    private AudioSourceController CashSound;
+    [SerializeField]
+    private Sprite _launderingNotificationIcon;
     [Header("Prefabs")]
     [SerializeField]
-    protected GameObject moneyChangePrefab;
+    private GameObject moneyChangePrefab;
     [SerializeField]
-    protected GameObject cashChangePrefab;
-    public Sprite LaunderingNotificationIcon;
-    public Action<FloatContainer> onNetworthCalculation;
+    private GameObject cashChangePrefab;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _insufficientCashLocalized;
+    [SerializeField]
+    private LocalizedString _insufficientOnlineBalanceLocalized;
+    private List<Transaction> _ledger;
+    [SyncVar( /*Could not decode attribute arguments.*/)]
+    [HideInInspector]
+    public float _onlineBalance;
+    [SyncVar( /*Could not decode attribute arguments.*/)]
+    [HideInInspector]
+    public float _lifetimeEarnings;
     private MoneyLoader loader;
-    public SyncVar<float> syncVar___onlineBalance;
-    public SyncVar<float> syncVar___lifetimeEarnings;
+    public SyncVar<float> syncVar____onlineBalance;
+    public SyncVar<float> syncVar____lifetimeEarnings;
     private bool NetworkInitialize___EarlyScheduleOne_002EMoney_002EMoneyManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EMoney_002EMoneyManagerAssembly_002DCSharp_002Edll_Excuted;
-    public float LifetimeEarnings => SyncAccessor_lifetimeEarnings;
+    public float onlineBalance => SyncAccessor__onlineBalance;
+    public float LifetimeEarnings => SyncAccessor__lifetimeEarnings;
     public float LastCalculatedNetworth { get; protected set; }
-    public float cashBalance => cashInstance.Balance;
-    protected CashInstance cashInstance => PlayerSingleton<PlayerInventory>.Instance.cashInstance;
+    public float cashBalance => _cashInstance.Balance;
+    public Sprite LaunderingNotificationIcon => _launderingNotificationIcon;
+    public string InsufficientCashLocalized => _insufficientCashLocalized.GetLocalizedString();
+    public string InsufficientOnlineBalanceLocalized => _insufficientOnlineBalanceLocalized.GetLocalizedString();
+    private CashInstance _cashInstance => PlayerSingleton<PlayerInventory>.Instance.cashInstance;
     public string SaveFolderName => "Money";
     public string SaveFileName => "Money";
     public Loader Loader => loader;
@@ -71,13 +78,9 @@ public class MoneyManager : NetworkSingleton<MoneyManager>, IBaseSaveable, ISave
     public List<string> LocalExtraFolders { get; set; } = new List<string>();
     public bool HasChanged { get; set; }
     public int LoadOrder { get; }
-    public float SyncAccessor_onlineBalance { get; set; }
-    public float SyncAccessor_lifetimeEarnings { get; set; }
+    public float SyncAccessor__onlineBalance { get; set; }
+    public float SyncAccessor__lifetimeEarnings { get; set; }
 
-    public static string ApplyMoneyTextColor(string text);
-    public static string ApplyMoneyTextColorDarker(string text);
-    public static string ApplyOnlineBalanceColor(string text);
-    public static string ApplyCurrencyColorRichText(string text, ECurrencyType currencyType);
     public override void Awake();
     public virtual void InitializeSaveable();
     protected override void Start();
@@ -102,7 +105,13 @@ public class MoneyManager : NetworkSingleton<MoneyManager>, IBaseSaveable, ISave
     public virtual string GetSaveString();
     public void Load(MoneyData data);
     public void CheckNetworthAchievements();
+    public void RegisterNetworthSource(INetworthSource source);
+    public void UnregisterNetworthSource(INetworthSource source);
     public float GetNetWorth();
+    public static string ApplyMoneyTextColor(string text);
+    public static string ApplyMoneyTextColorDarker(string text);
+    public static string ApplyOnlineBalanceColor(string text);
+    public static string ApplyCurrencyColorRichText(string text, ECurrencyType currencyType);
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();
     public override void NetworkInitializeIfDisabled();

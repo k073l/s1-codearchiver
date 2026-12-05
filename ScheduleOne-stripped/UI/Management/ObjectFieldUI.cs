@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ScheduleOne.DevUtilities;
@@ -12,14 +13,18 @@ namespace ScheduleOne.UI.Management;
 public class ObjectFieldUI : MonoBehaviour
 {
     [Header("References")]
-    public string InstructionText;
-    public string ExtendedInstructionText;
     public TextMeshProUGUI FieldLabel;
     public Image IconImg;
     public TextMeshProUGUI SelectionLabel;
     public GameObject NoneSelected;
     public GameObject MultipleSelected;
     public RectTransform ClearButton;
+    [Obsolete]
+    [SerializeField]
+    private string InstructionText;
+    [Obsolete]
+    [SerializeField]
+    private string ExtendedInstructionText;
     public List<ObjectField> Fields { get; protected set; } = new List<ObjectField>();
 
     public void Bind(List<ObjectField> field);

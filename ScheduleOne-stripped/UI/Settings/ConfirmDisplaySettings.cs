@@ -1,12 +1,13 @@
 using ScheduleOne.DevUtilities;
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Settings;
 public class ConfirmDisplaySettings : MonoBehaviour
 {
     public const float RevertTime;
-    public TextMeshProUGUI SubtitleLabel;
+    [SerializeField]
+    private Slider _revertProgressSlider;
     private float timeUntilRevert;
     private DisplaySettings oldSettings;
     private DisplaySettings newSettings;

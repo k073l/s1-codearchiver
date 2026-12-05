@@ -20,6 +20,7 @@ public class LabOvenSolidTask : Task
     private int ingredientQuantity;
     private StationItem[] stationItems;
     private Draggable[] stationDraggables;
+    public override string TaskId => "lab_oven_solid";
     public LabOven Oven { get; private set; }
     public EStep CurrentStep { get; protected set; }
 
@@ -33,5 +34,5 @@ public class LabOvenSolidTask : Task
     private void CheckStep_PlaceItems();
     private void CheckStep_CloseDoor();
     private void CheckStep_PressButton();
-    public static string GetStepInstruction(EStep step);
+    public string GetStepInstruction(EStep step);
 }

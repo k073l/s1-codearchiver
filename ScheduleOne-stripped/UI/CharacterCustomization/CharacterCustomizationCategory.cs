@@ -1,12 +1,15 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.CharacterCustomization;
 public class CharacterCustomizationCategory : MonoBehaviour
 {
-    public string CategoryName;
+    [Header("Settings")]
+    [SerializeField]
+    private LocalizedString _localizedName;
     [Header("References")]
     public TextMeshProUGUI TitleText;
     public Button BackButton;
@@ -16,6 +19,7 @@ public class CharacterCustomizationCategory : MonoBehaviour
     private CharacterCustomizationOption[] options;
     public UnityEvent onOpen;
     public UnityEvent onClose;
+    public string CategoryName => _localizedName.GetLocalizedString();
     public bool IsOpen { get; private set; }
 
     private void Awake();

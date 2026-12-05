@@ -8,6 +8,7 @@ using ScheduleOne.Tools;
 using ScheduleOne.UI.Management;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.Management;
@@ -20,7 +21,6 @@ public class ManagementInterface : Singleton<ManagementInterface>
         public ConfigPanel Panel;
     }
 
-    public const float PANEL_SLIDE_TIME;
     [Header("References")]
     public Canvas Canvas;
     public TextMeshProUGUI NothingSelectedLabel;
@@ -35,6 +35,9 @@ public class ManagementInterface : Singleton<ManagementInterface>
     public Button RenameButton;
     [Header("Screen")]
     public UIScreen UIScreen;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _renameLocalized;
     [SerializeField]
     protected ConfigurableTypePanel[] ConfigPanelPrefabs;
     public List<IConfigurable> Configurables;

@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Text.RegularExpressions;
+using System.Linq;
 using FishNet;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Persistence.Datas;
@@ -23,32 +23,32 @@ public class SaveManager : PersistentSingleton<SaveManager>
     public const string SAVE_GAME_PREFIX;
     public const bool DEBUG;
     public const bool PRETTY_PRINT;
-    public static bool SaveError;
+    private const float SteamworksInitTimeout;
+    private static bool SaveError;
     public List<ISaveable> Saveables;
     public List<IBaseSaveable> BaseSaveables;
-    [HideInInspector]
-    public List<string> ApprovedBaseLevelPaths;
-    protected List<ISaveable> CompletedSaveables;
-    protected List<SaveRequest> QueuedSaveRequests;
     [Header("References")]
     public RectTransform WriteIssueDisplay;
     [Header("Events")]
     public UnityEvent onSaveStart;
     public UnityEvent onSaveComplete;
-    private bool saveFolderInitialized;
-    public bool AccessPermissionIssueDetected { get; protected set; }
+    private List<ISaveable> CompletedSaveables;
+    private List<SaveRequest> QueuedSaveRequests;
+    private List<string> _approvedBaseLevelPaths;
     public bool IsSaving { get; protected set; }
     public float SecondsSinceLastSave { get; protected set; }
-    public string PlayersSavePath { get; protected set; } = string.Empty;
-    public string IndividualSavesContainerPath { get; protected set; } = string.Empty;
-    public string BackupFolderPath => Path.Combine(IndividualSavesContainerPath, "Backups");
-    public string SaveName { get; protected set; } = "DevSave";
+    public string UserSavePath { get; private set; } = string.Empty;
+    public string SaveGamesFolderPath => UserSavePath;
+    public bool IsUserSavePathInitialized => !string.IsNullOrEmpty(UserSavePath);
+    private string _backupFolderPath => Path.Combine(UserSavePath, "Backups");
 
+    public event Action OnUserSavePathInitialized;
     public static void ReportSaveError();
     protected override void Awake();
+    private void SetupUserSavePath();
+    private void SetUserSavePath(string path);
     protected override void Start();
-    public void CheckSaveFolderInitialized();
-    public static bool HasWritePermissionOnDir(string path);
+    public static bool HasWritePermissionOnDirectory(string path);
     private void Update();
     public void Save();
     public void Save(string saveFolderPath);
@@ -61,7 +61,6 @@ public class SaveManager : PersistentSingleton<SaveManager>
     public void DequeueSaveRequest(SaveRequest request);
     public static string StripExtensions(string filePath);
     public static string MakeFileSafe(string fileName);
-    public static float GetVersionNumber(string version);
     private void Clean();
     public void DisablePlayTutorial(SaveInfo info);
     public static string SanitizeFileName(string fileName);

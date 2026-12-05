@@ -9,8 +9,10 @@ using ScheduleOne.Money;
 using ScheduleOne.Property;
 using ScheduleOne.UI.Shop;
 using ScheduleOne.Variables;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Phone.Delivery;
@@ -19,19 +21,37 @@ public class DeliveryShop : MonoBehaviour
     [Header("References")]
     public Button BackButton;
     public RectTransform ListingContainer;
-    public Text DeliveryFeeLabel;
-    public Text ItemTotalLabel;
-    public Text OrderTotalLabel;
-    public Text DeliveryTimeLabel;
+    public TextMeshProUGUI DeliveryFeeLabel;
+    public TextMeshProUGUI ItemTotalLabel;
+    public TextMeshProUGUI OrderTotalLabel;
+    public TextMeshProUGUI DeliveryTimeLabel;
     public Button OrderButton;
-    public Text OrderButtonNote;
-    public Dropdown DestinationDropdown;
-    public Dropdown LoadingDockDropdown;
+    public TextMeshProUGUI OrderButtonNote;
+    [SerializeField]
+    private TMP_Dropdown _destinationDropdown;
+    [SerializeField]
+    private TMP_Dropdown _loadingDockDropdown;
+    [SerializeField]
+    private TextMeshProUGUI _titleLabel;
+    [SerializeField]
+    private TextMeshProUGUI _descriptionLabel;
     [Header("Settings")]
-    public string MatchingShopInterfaceName;
-    public Color ShopColor;
+    public string MatchingShopInterfaceCode;
     public bool AvailableByDefault;
     public ListingEntry ListingEntryPrefab;
+    [Header("Localized Strings")]
+    [SerializeField]
+    private LocalizedString _deliveryAlreadyInProgress;
+    [SerializeField]
+    private LocalizedString _insufficientFunds;
+    [SerializeField]
+    private LocalizedString _selectDestination;
+    [SerializeField]
+    private LocalizedString _selectLoadingDock;
+    [SerializeField]
+    private LocalizedString _noLoadingDocks;
+    [SerializeField]
+    private LocalizedString _orderTooLarge;
     [Header("Screens")]
     [SerializeField]
     private List<UIPanel> _panels;
@@ -47,7 +67,7 @@ public class DeliveryShop : MonoBehaviour
     public List<UIPanel> Panels => _panels;
 
     public void Initialize();
-    private void FixedUpdate();
+    private void Update();
     public void Open();
     public void Close();
     public void SubmitOrder(string originalDeliveryID);

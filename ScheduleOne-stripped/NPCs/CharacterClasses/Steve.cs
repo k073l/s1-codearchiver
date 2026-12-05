@@ -1,14 +1,11 @@
 using ScheduleOne.UI.Shop;
 using ScheduleOne.VoiceOver;
-using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScheduleOne.NPCs.CharacterClasses;
 public class Steve : NPC
 {
     public ShopInterface ShopInterface;
-    [Header("Settings")]
-    public string[] OrderCompletedLines;
     private bool NetworkInitialize___EarlyScheduleOne_002ENPCs_002ECharacterClasses_002ESteveAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002ECharacterClasses_002ESteveAssembly_002DCSharp_002Edll_Excuted;
     protected override void Start();

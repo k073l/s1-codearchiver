@@ -32,6 +32,7 @@ public class VehicleSound : MonoBehaviour
     public LandVehicle Vehicle { get; private set; }
 
     protected virtual void Awake();
+    private void OnDestroy();
     private void EngineStart();
     private void HandbrakeApplied();
     private void StartUpdateVolume();

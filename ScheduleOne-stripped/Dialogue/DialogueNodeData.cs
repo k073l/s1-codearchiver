@@ -1,6 +1,7 @@
 using System;
 using ScheduleOne.VoiceOver;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Dialogue;
 [Serializable]
@@ -12,5 +13,7 @@ public class DialogueNodeData
     public Vector2 Position;
     public DialogueChoiceData[] choices;
     public EVOLineType VoiceLine;
+    public LocalizedString LocalizedText;
     public DialogueNodeData GetCopy();
+    public string GetDisplayText();
 }

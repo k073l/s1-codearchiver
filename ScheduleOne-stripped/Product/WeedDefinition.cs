@@ -17,10 +17,12 @@ public class WeedDefinition : ProductDefinition
     public Material StemMat;
     private WeedAppearanceSettings appearance;
     public override ItemInstance GetDefaultInstance(int quantity = 1);
-    public void Initialize(List<Effect> properties, List<EDrugType> drugTypes, WeedAppearanceSettings _appearance);
+    public override void ValidateDefinition();
+    public void Initialize(string name, string id, List<Effect> properties, List<EDrugType> drugTypes, WeedAppearanceSettings _appearance);
     public override ProductData GetSaveData();
     public override void GenerateAppearanceSettings();
     private void ApplyAppearanceSettings();
+    public override void DestroyRuntimeAssets();
     public static WeedAppearanceSettings GetAppearanceSettings(List<Effect> properties);
     public Material GetMaterial(WeedAppearanceSettings.EWeedAppearanceType type);
 }

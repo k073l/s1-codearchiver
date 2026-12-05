@@ -4,6 +4,7 @@ using System.Linq;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.NPCs;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Product;
@@ -49,17 +50,15 @@ public class HandoverScreen : Singleton<HandoverScreen>
     [SerializeField]
     private RectTransform _customerSlotContainer;
     [SerializeField]
-    private TextMeshProUGUI _vehicleSubtitle;
-    [SerializeField]
     private TextMeshProUGUI _successLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _successChanceLocalized;
     [SerializeField]
     private TextMeshProUGUI _errorLabel;
     [SerializeField]
     private TextMeshProUGUI _warningLabel;
     [SerializeField]
     private Button _doneButton;
-    [SerializeField]
-    private TextMeshProUGUI _doneLabel;
     [SerializeField]
     private HandoverScreenCustomerInfoPanel _customerInfoPanel;
     [SerializeField]
@@ -73,6 +72,9 @@ public class HandoverScreen : Singleton<HandoverScreen>
     private HandoverScreenOfferMode _offerMode;
     [SerializeField]
     private HandoverScreenSpecialCustomerMode _specialCustomerMode;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EHandoverProblem> _handoverProblems;
     private HandoverScreenMode _activeMode;
     private ItemSlotUI[] _vehicleSlotUIs;
     private ItemSlotUI[] _customerSlotUIs;
@@ -102,11 +104,10 @@ public class HandoverScreen : Singleton<HandoverScreen>
     public void SetInstruction(string instruction);
     public void OpenCustomerInfoPanel(Customer customer);
     public void CloseCustomerInfoPanel();
-    public void SetDoneButtonLabel(string label);
     public void SetDoneButtonInteractable(bool interactable);
-    public void SetError(string error);
+    public void SetError(EHandoverProblem error);
     public void ClearError();
-    public void SetWarning(string warning);
+    public void SetWarning(EHandoverProblem warning);
     public void ClearWarning();
     private void DoneButtonPressed();
     public void ShowSuccessChance(float chance);

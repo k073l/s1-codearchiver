@@ -39,7 +39,7 @@ public class Business : Property, ISaveable
     public override void Awake();
     protected override void Start();
     protected override void OnDestroy();
-    protected override void GetNetworth(MoneyManager.FloatContainer container);
+    public override float GetNetworth();
     public override void OnSpawnServer(NetworkConnection connection);
     protected virtual void MinPass();
     protected virtual void MinsPass(int mins);

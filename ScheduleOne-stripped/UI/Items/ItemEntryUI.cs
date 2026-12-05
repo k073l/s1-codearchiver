@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,9 +7,9 @@ public class ItemEntryUI : MonoBehaviour
 {
     [Header("Components")]
     [SerializeField]
-    private Text _nameLabel;
+    private TextMeshProUGUI _nameLabel;
     [SerializeField]
-    private Text _quantityLabel;
+    private TextMeshProUGUI _quantityLabel;
     [SerializeField]
     private Image _icon;
     public void Set(string name, int quantity, Sprite icon);

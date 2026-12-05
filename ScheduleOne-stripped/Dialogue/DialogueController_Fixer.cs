@@ -4,12 +4,15 @@ using ScheduleOne.Employees;
 using ScheduleOne.Money;
 using ScheduleOne.NPCs.CharacterClasses;
 using ScheduleOne.Property;
+using ScheduleOne.UI;
 using ScheduleOne.Variables;
 using UnityEngine;
 
 namespace ScheduleOne.Dialogue;
 public class DialogueController_Fixer : DialogueController
 {
+    [Header("Localizatiom")]
+    [SerializeField]
     private EEmployeeType selectedEmployeeType;
     private ScheduleOne.Property.Property selectedProperty;
     private bool lastConfirmationWasInitial;

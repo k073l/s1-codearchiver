@@ -1,4 +1,5 @@
 using System;
+using ScheduleOne.DevUtilities;
 using ScheduleOne.GamepadInput;
 using ScheduleOne.Money;
 using TMPro;
@@ -22,11 +23,8 @@ public class ListingUI : MonoBehaviour
     public TextMeshProUGUI StockLabel;
     public GameObject LockedContainer;
     public Button BuyButton;
-    public Button DropdownButton;
     public EventTrigger Trigger;
     public RectTransform DetailPanelAnchor;
-    public RectTransform DropdownAnchor;
-    public RectTransform TopDropdownAnchor;
     public Button AddItemButton;
     public Button RemoveItemButton;
     public TMP_InputField ItemAmountInput;
@@ -51,8 +49,6 @@ public class ListingUI : MonoBehaviour
     private void RemoveItem();
     private void SetAmount(string amount);
     private void AdjustAmount(int amount);
-    private void SetAmount(int amount);
-    private void DropdownClicked();
     private void HoverStart();
     private void HoverEnd();
     private void StockChanged();

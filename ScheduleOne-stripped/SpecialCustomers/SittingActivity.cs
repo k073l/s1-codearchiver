@@ -19,9 +19,9 @@ public class SittingActivity : SpecialCustomerActivity
     public override void ValidateActivity();
     protected override void OnRun(List<SpecialCustomer> addedNpcs);
     private AvatarSeat GetNextFreeSeat(int startIndex, out int index);
-    private void AssignSeat(string name, int index);
+    private void AssignSeat(string npcId, int index);
     public AvatarSeat GetSeat(int index);
-    public override void OnActivityEnd(string npcName, string activityName);
+    public override void OnActivityEnd(string npcId, string activityName);
     public override Vector2Int GetMinMaxParticipants();
     public override bool CanStart();
     public override void OnClientJoin(NetworkConnection connection);

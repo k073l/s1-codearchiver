@@ -11,39 +11,43 @@ using ScheduleOne.Money;
 using ScheduleOne.NPCs;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Product;
-using ScheduleOne.UI;
-using ScheduleOne.UI.Phone;
 using ScheduleOne.Variables;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace ScheduleOne.Quests;
 public class Contract : Quest
 {
     public class BonusPayment
     {
-        public string Title;
+        public enum EType
+        {
+            Curfew,
+            Generosity,
+            ExceededQuality,
+            QuickDelivery,
+            Rainy
+        }
+
+        public EType Type;
         public float Amount;
-        public BonusPayment(string title, float amount);
+        public BonusPayment(EType type, float amount);
     }
 
     public const int DefaultExpiryTime;
     public const float ExcessProductsMatchSumMultiplier;
     public static List<Contract> Contracts;
-    [Header("Contract Settings")]
-    public ProductList ProductList;
-    public DeliveryLocation DeliveryLocation;
-    public QuestWindowConfig DeliveryWindow;
-    private bool completedContractsIncremented;
+    private bool _completedContractsIncremented;
     public NetworkObject Customer { get; protected set; }
     public Dealer Dealer { get; protected set; }
     public float Payment { get; protected set; }
-    public int PickupScheduleIndex { get; protected set; }
+    public ProductList ProductList { get; private set; }
+    public DeliveryLocation DeliveryLocation { get; private set; }
+    public QuestWindowConfig DeliveryWindow { get; private set; }
     public GameDateTime AcceptTime { get; protected set; }
 
     protected override void Start();
-    public virtual void InitializeContract(string title, string description, QuestEntryData[] entries, string guid, Customer customer, float payment, ProductList products, string deliveryLocationGUID, QuestWindowConfig deliveryWindow, int pickupScheduleIndex, GameDateTime acceptTime);
-    public virtual void SilentlyInitializeContract(string title, string description, QuestEntryData[] entries, string guid, Customer customer, float payment, ProductList products, string deliveryLocationGUID, QuestWindowConfig deliveryWindow, int pickupScheduleIndex, GameDateTime acceptTime);
+    public virtual void InitializeContract(QuestEntryData[] entries, string guid, Customer customer, float payment, ProductList products, string deliveryLocationGUID, QuestWindowConfig deliveryWindow, int pickupScheduleIndex, GameDateTime acceptTime);
+    public virtual void SilentlyInitializeContract(QuestEntryData[] entries, string guid, Customer customer, float payment, ProductList products, string deliveryLocationGUID, QuestWindowConfig deliveryWindow, int pickupScheduleIndex, GameDateTime acceptTime);
     protected override void OnUncappedMinPass();
     private void OnDestroy();
     protected override bool ShouldQuestShowUI();
@@ -55,8 +59,6 @@ public class Contract : Quest
     public override void Fail(bool network = true);
     public void SetDealer(Dealer dealer);
     public virtual void SubmitPayment(float bonusTotal);
-    protected override void SendExpiryReminder();
-    protected override void SendExpiredNotification();
     protected override bool ShouldShowJournalEntry();
     protected override bool CanExpire();
     public bool DoesProductListMatchSpecified(List<ItemInstance> items, bool enforceQuality);
@@ -64,5 +66,4 @@ public class Contract : Quest
     public float GetProductListMatch(List<ItemInstance> items, out int matchedProductCount);
     private Dictionary<ProductItemInstance, float> GetDescendingMatchRatings(ProductList.Entry requestedItem, List<ItemInstance> providedItems);
     public override SaveData GetSaveData();
-    public new bool ShouldSave();
 }

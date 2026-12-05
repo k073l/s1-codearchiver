@@ -1,10 +1,14 @@
 using System;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.UI;
 using ScheduleOne.UI.Input;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
+using UnityEngine.Serialization;
 
 namespace ScheduleOne.Interaction;
 public class InteractableObject : MonoBehaviour
@@ -25,7 +29,11 @@ public class InteractableObject : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField]
-    protected string message;
+    protected LocalizableString _defaultMessage;
+    [SerializeField]
+    [FormerlySerializedAs("message")]
+    [Obsolete]
+    private string _legacyDefaultMessage;
     [SerializeField]
     protected EInteractionType interactionType;
     [SerializeField]
@@ -43,16 +51,23 @@ public class InteractableObject : MonoBehaviour
     public UnityEvent onHovered;
     public UnityEvent onInteractStart;
     public UnityEvent onInteractEnd;
+    private string _currentMessage;
     private bool _isMessageActive;
     private InputPromptsBindingData _currentBindingData;
     private InputPromptsDescriptorData _descriptorData;
     public EInteractionType _interactionType => interactionType;
     public EInteractableState _interactionState => interactionState;
 
-    public void Start();
-    public void SetInteractionType(EInteractionType type);
+    protected virtual void Awake();
+    protected virtual void Start();
     public void SetInteractableState(EInteractableState state);
     public void SetMessage(string _message);
+    public void SetMessage(EInteractionMessage messageType);
+    public void SetMessage(EInteractionMessage messageType, string placeholder, string replacement);
+    public void SetMessage(EInteractionFeedback feedbackType);
+    public void SetMessage(EInteractionFeedback feedbackType, string placeholder, string replacement);
+    public void SetMessage(LocalizedString localizedString);
+    public void SetMessage(LocalizedString localizedString, string placeholder, string replacement);
     public virtual void Hovered();
     public virtual void Exited();
     public virtual void StartInteract();

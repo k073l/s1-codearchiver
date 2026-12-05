@@ -5,7 +5,8 @@ namespace ScheduleOne.Storage;
 public class StorageEntityInteractable : InteractableObject
 {
     private StorageEntity StorageEntity;
-    private void Awake();
+    protected override void Awake();
+    protected override void Start();
     public override void Hovered();
     public override void StartInteract();
 }

@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.Core.Weather;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
 using ScheduleOne.Interaction;
+using ScheduleOne.Law;
 using ScheduleOne.NPCs;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Tools;
@@ -21,24 +23,32 @@ public class DialogueController : MonoBehaviour
         public delegate bool ShouldShowCheck(bool enabled);
         public delegate bool IsChoiceValid(out string invalidReason);
         public bool Enabled;
-        public string ChoiceText;
+        [SerializeField]
+        private LocalizableString _choiceText;
         public bool ShowWorldspaceDialogue;
         public Conversation Conversation;
         public UnityEvent onChoosen;
         public ShouldShowCheck shouldShowCheck;
         public IsChoiceValid isValidCheck;
         public int Priority;
+        public string ChoiceText { get; set; }
+
         public bool ShouldShow();
         public bool IsValid(out string invalidReason);
+        public bool IsLocalized();
     }
 
     [Serializable]
     public class GreetingOverride
     {
-        public string Greeting;
+        [SerializeField]
+        private LocalizableString _text;
         public bool ShouldShow;
         public bool PlayVO;
         public EVOLineType VOType;
+        public string Greeting { get; set; }
+
+        public bool IsLocalized();
     }
 
     private const float GreetingCooldown;
@@ -62,6 +72,7 @@ public class DialogueController : MonoBehaviour
     private Action<string> _onChoiceSelectedEvent;
     private float _timeOnDialogueStart;
     private float _remainingInteractionCooldown;
+    private Collider _interactableCollider;
     private Conversation _genericConversation => Singleton<DialogueManager>.Instance.GenericConversation;
 
     protected virtual void Start();

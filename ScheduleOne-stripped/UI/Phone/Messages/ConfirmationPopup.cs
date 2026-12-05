@@ -1,6 +1,7 @@
 using System;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Messaging;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -16,8 +17,8 @@ public class ConfirmationPopup : MonoBehaviour
 
     [Header("References")]
     public GameObject Container;
-    public Text TitleLabel;
-    public Text MessageLabel;
+    public TextMeshProUGUI TitleLabel;
+    public TextMeshProUGUI MessageLabel;
     public Button ConfirmButton;
     public Button CancelButton;
     [Header("Custom UI")]

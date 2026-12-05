@@ -14,5 +14,5 @@ public class ContractData : QuestData
     public QuestWindowConfig DeliveryWindow;
     public int PickupScheduleIndex;
     public GameDateTimeData AcceptTime;
-    public ContractData(string guid, EQuestState state, bool isTracked, string title, string desc, bool isTimed, GameDateTimeData expiry, QuestEntryData[] entries, string customerId, float payment, ProductList productList, string deliveryLocationGUID, QuestWindowConfig deliveryWindow, int pickupScheduleIndex, GameDateTimeData acceptTime);
+    public ContractData(string guid, EQuestState state, bool isTracked, bool isTimed, GameDateTimeData expiry, QuestEntryData[] entries, string customerId, float payment, ProductList productList, string deliveryLocationGUID, QuestWindowConfig deliveryWindow, int pickupScheduleIndex, GameDateTimeData acceptTime);
 }

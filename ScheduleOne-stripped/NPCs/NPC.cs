@@ -37,9 +37,7 @@ using ScheduleOne.NPCs.Behaviour;
 using ScheduleOne.NPCs.Framework;
 using ScheduleOne.NPCs.Relation;
 using ScheduleOne.NPCs.Responses;
-using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
-using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Tools;
 using ScheduleOne.Vehicles;
@@ -52,7 +50,7 @@ using UnityEngine.Events;
 using UnityEngine.Serialization;
 
 namespace ScheduleOne.NPCs;
-public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTargetable, IDamageable, ISightable, INetworkedEquippableUser, IEquippableUser, IWeatherEntity
+public class NPC : NetworkBehaviour, IGUIDRegisterable, ICombatTargetable, IDamageable, ISightable, INetworkedEquippableUser, IEquippableUser, IWeatherEntity
 {
     public enum ENpcFactor
     {
@@ -75,6 +73,7 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     private const float SobrietyRate;
     private const float WetRate;
     private const float DryRate;
+    private const float InteractionRangeSqr;
     [SerializeField]
     [FormerlySerializedAs("_npcData")]
     private BaseNPCDataObject _defaultNPCData;
@@ -104,6 +103,7 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     private readonly SyncList<NpcFactor> _factors;
     protected NetworkedEquipper _networkedEquipper;
     private Transform _defaultParent;
+    private bool _playerCameraWithinInteractionRange;
     private Coroutine lerpScaleRoutine;
     public SyncVar<bool> syncVar____003CIsActive_003Ek__BackingField;
     public SyncVar<bool> syncVar____003CHasUmbrella_003Ek__BackingField;
@@ -118,9 +118,11 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
         get; [CompilerGenerated]
         private set; } = true;
     public string ID { get; }
-    public string FirstName => NPCData.BasicInfo.FirstName;
-    public string LastName => NPCData.BasicInfo.LastName;
-    public string FullName { get; }
+    protected string FirstName { get; set; } = string.Empty;
+    protected string LastName { get; set; } = string.Empty;
+    public string ShortDisplayName => GetShortDisplayName();
+    public string LongDisplayName => GetLongDisplayName();
+    public string TwoLineDisplayName => GetTwoLineDisplayName();
     public Sprite MugshotSprite => NPCData.Appearance.Mugshot;
     public EGender Gender => Avatar.Appearance.Gender;
     public float Scale { get; private set; } = 1f;
@@ -147,17 +149,12 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     public NPCEnterableBuilding CurrentBuilding { get; protected set; }
     public StaticDoor LastEnteredDoor { get; set; }
     public MSGConversation MSGConversation { get; private set; }
-    public string SaveFolderName => FullName;
-    public string SaveFileName => "NPC";
-    public Loader Loader => null;
-    public bool ShouldSaveUnderFolder => true;
     public List<string> LocalExtraFiles { get; set; } = new List<string>
     {
         "Relationship",
         "MessageConversation"
     };
     public List<string> LocalExtraFolders { get; set; } = new List<string>();
-    public bool HasChanged { get; set; }
     public Vector3 CenterPoint => CenterPointTransform.position;
     public Transform CenterPointTransform => Avatar.CenterPointTransform;
     public Vector3 LookAtPoint => ((Component)Avatar.Eyes).transform.position;
@@ -183,6 +180,7 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
 
     public event Action<ScheduleOne.NPCs.Framework.NPCData> OnNPCInitialized;
     public event Action OnNPCDeinitialized;
+    public event Action<bool> OnPlayerWithinInteractionRangeChanged;
     public event Action OnConversationAssigned;
     public void RecordLastKnownPosition(bool resetTimeSinceLastSeen);
     public float GetSearchTime();
@@ -196,7 +194,6 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     public virtual void DeinitializeNPC();
     private void ApplyNPCData(ScheduleOne.NPCs.Framework.NPCData data);
     private void GetAndValidateReferences();
-    public virtual void InitializeSaveable();
     public void SetGUID(Guid guid);
     private void CreateMessageConversationWhenLocalPlayerExists();
     private void OnLocalPlayerSpawn_CreateConversationMessage();
@@ -220,6 +217,10 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     protected virtual void ApplyScale();
     protected virtual void OnDie();
     protected virtual void OnKnockedOut();
+    private void RefreshInteractionRange();
+    protected virtual string GetShortDisplayName();
+    protected virtual string GetLongDisplayName();
+    protected virtual string GetTwoLineDisplayName();
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public virtual void SendImpact(Impact impact);
     [ObserversRpc(RunLocally = true)]
@@ -231,14 +232,6 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     public virtual void EnterVehicle(NetworkConnection connection, LandVehicle veh);
     [ObserversRpc(RunLocally = true)]
     public virtual void ExitVehicle();
-    [ServerRpc(RequireOwnership = false, RunLocally = true)]
-    public void SendWorldspaceDialogueReaction(string key, float duration);
-    [ObserversRpc(RunLocally = true)]
-    private void PlayWorldspaceDialogueReaction(string key, float duration);
-    [ServerRpc(RequireOwnership = false)]
-    public void SendWorldSpaceDialogue(string text, float duration);
-    [ObserversRpc(RunLocally = true)]
-    public void ShowWorldSpaceDialogue(string text, float duration);
     [ObserversRpc(RunLocally = true)]
     [TargetRpc]
     public void EnterBuilding(NetworkConnection connection, string buildingGUID, int doorIndex);
@@ -289,7 +282,7 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     private void SetPanicked_Client();
     [ObserversRpc(RunLocally = true)]
     private void RemovePanicked();
-    public virtual string GetNameAddress();
+    public string GetDialogueLine(string key);
     public void PlayVO(EVOLineType lineType, bool network = false);
     public void PlayVO(EVOLineType lineType, float volumeMultiplier, bool network = false);
     [ServerRpc(RequireOwnership = false)]
@@ -355,18 +348,6 @@ public class NPC : NetworkBehaviour, IGUIDRegisterable, ISaveable, ICombatTarget
     private void RpcWriter___Observers_ExitVehicle_2166136261();
     public virtual void RpcLogic___ExitVehicle_2166136261();
     private void RpcReader___Observers_ExitVehicle_2166136261(PooledReader PooledReader0, Channel channel);
-    private void RpcWriter___Server_SendWorldspaceDialogueReaction_606697822(string key, float duration);
-    public void RpcLogic___SendWorldspaceDialogueReaction_606697822(string key, float duration);
-    private void RpcReader___Server_SendWorldspaceDialogueReaction_606697822(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
-    private void RpcWriter___Observers_PlayWorldspaceDialogueReaction_606697822(string key, float duration);
-    private void RpcLogic___PlayWorldspaceDialogueReaction_606697822(string key, float duration);
-    private void RpcReader___Observers_PlayWorldspaceDialogueReaction_606697822(PooledReader PooledReader0, Channel channel);
-    private void RpcWriter___Server_SendWorldSpaceDialogue_606697822(string text, float duration);
-    public void RpcLogic___SendWorldSpaceDialogue_606697822(string text, float duration);
-    private void RpcReader___Server_SendWorldSpaceDialogue_606697822(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
-    private void RpcWriter___Observers_ShowWorldSpaceDialogue_606697822(string text, float duration);
-    public void RpcLogic___ShowWorldSpaceDialogue_606697822(string text, float duration);
-    private void RpcReader___Observers_ShowWorldSpaceDialogue_606697822(PooledReader PooledReader0, Channel channel);
     private void RpcWriter___Observers_EnterBuilding_3905681115(NetworkConnection connection, string buildingGUID, int doorIndex);
     public void RpcLogic___EnterBuilding_3905681115(NetworkConnection connection, string buildingGUID, int doorIndex);
     private void RpcReader___Observers_EnterBuilding_3905681115(PooledReader PooledReader0, Channel channel);

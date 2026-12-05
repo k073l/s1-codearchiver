@@ -6,6 +6,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 namespace ScheduleOne.UI.Input;
 public class InputPromptsManager : Singleton<InputPromptsManager>
@@ -75,6 +77,7 @@ public class InputPromptsManager : Singleton<InputPromptsManager>
     private bool HasCorrectPlatformType(EPlatformType platformType);
     private string GetControlUsedScheme();
     private void OnInputChange(GameInput.InputDeviceType deviceType);
+    private void OnLocaleChanged(Locale newLocale);
     public void SubscribeToModuleLoaded(InputPromptReferenceEventHandler callback);
     public void UnsubscribeFromModuleLoaded(InputPromptReferenceEventHandler callback);
     public void SubscribeToModuleUnloaded(Action<string> callback);

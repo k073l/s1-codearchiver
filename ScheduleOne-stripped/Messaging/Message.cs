@@ -1,4 +1,5 @@
 using System;
+using ScheduleOne.NPCs;
 using ScheduleOne.Persistence.Datas;
 using UnityEngine;
 
@@ -12,12 +13,25 @@ public class Message
         Other
     }
 
-    public int messageId;
-    public string text;
-    public ESenderType sender;
-    public bool endOfGroup;
+    [SerializeField]
+    internal ResolvableText _resolvableText;
+    [SerializeField]
+    internal ESenderType _sender;
+    [SerializeField]
+    internal int _id;
+    [SerializeField]
+    internal bool _endOfGroup;
+    public ESenderType Sender => _sender;
+    public int Id => _id;
+    public bool EndOfGroup => _endOfGroup;
+
     public Message();
-    public Message(string _text, ESenderType _type, bool _endOfGroup = false, int _messageId = -1);
+    public Message(ResolvableText text, ESenderType sender);
+    public void SetEndOfGroup(bool endOfGroup);
+    [Obsolete]
+    public Message(string _text, ESenderType _type, bool endOfGroup = false);
+    public static Message CreateFromNPCDialogueKey(NPC npc, string dialogueKey);
     public Message(TextMessageData data);
+    public string GetText(ResolverContext context);
     public TextMessageData GetSaveData();
 }

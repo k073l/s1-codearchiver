@@ -1,9 +1,11 @@
 using System;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GamepadInput;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.PlayerTasks;
 using ScheduleOne.Product;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -16,17 +18,17 @@ public class ProductAppDetailPanel : MonoBehaviour
     [Header("References")]
     public GameObject NothingSelected;
     public GameObject Container;
-    public Text NameLabel;
+    public TextMeshProUGUI NameLabel;
     public InputField ValueLabel;
-    public Text SuggestedPriceLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _suggestedPriceLocalizeEvent;
     public Toggle ListedForSale;
     public Toggle FavouriteProduct;
-    public Text DescLabel;
-    public Text[] PropertyLabels;
+    public TextMeshProUGUI[] PropertyLabels;
     public RectTransform RecipesLabel;
     public ProductRecipe[] RecipeEntries;
     public Scrollbar AddictionSlider;
-    public Text AddictionLabel;
+    public TextMeshProUGUI AddictionLabel;
     [SerializeField]
     private Transform _addButton;
     [SerializeField]

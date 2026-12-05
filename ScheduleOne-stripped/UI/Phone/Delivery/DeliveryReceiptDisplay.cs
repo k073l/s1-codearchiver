@@ -2,11 +2,13 @@ using System;
 using ScheduleOne.Delivery;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.Property;
 using ScheduleOne.UI.Items;
 using ScheduleOne.UI.Shop;
 using ScheduleOne.UI.Tooltips;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -19,13 +21,13 @@ public class DeliveryReceiptDisplay : MonoBehaviour
     private ItemEntryUI ItemEntryPrefab;
     [Header("References")]
     [SerializeField]
-    private Text _DestinationLabel;
+    private TextMeshProUGUI _DestinationLabel;
     [SerializeField]
-    private Text _loadingDockLabel;
+    private SmartLocalizeStringEvent _loadingDockLocalizer;
     [SerializeField]
-    private Text _shopLabel;
+    private TextMeshProUGUI _shopLabel;
     [SerializeField]
-    private Text _shopDescriptionLabel;
+    private TextMeshProUGUI _shopDescriptionLabel;
     [SerializeField]
     private RectTransform _ItemEntryContainer;
     [SerializeField]
@@ -33,7 +35,9 @@ public class DeliveryReceiptDisplay : MonoBehaviour
     [SerializeField]
     private Tooltip _ReorderTooltip;
     [SerializeField]
-    private Text _reorderPriceLabel;
+    private TextMeshProUGUI _reorderPriceLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _excessItemsLabel;
     [Header("Settings")]
     [SerializeField]
     private int _maxItemsShown;

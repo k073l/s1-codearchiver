@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using FishNet;
 using FishNet.Object;
+using ScheduleOne.AvatarFramework;
 using ScheduleOne.Core.Weather;
 using ScheduleOne.Cutscenes;
 using ScheduleOne.Development.Experimental.OcclusionCulling;
@@ -33,6 +34,7 @@ using ScheduleOne.Variables;
 using ScheduleOne.Vehicles;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 namespace ScheduleOne;
 public class Console : Singleton<Console>
@@ -163,6 +165,15 @@ public class Console : Singleton<Console>
         public override void Execute(List<string> args);
     }
 
+    public class UnlockAchievement : ConsoleCommand
+    {
+        public override string CommandWord => "unlockachievement";
+        public override string CommandDescription => "Unlocks a specified achievement";
+        public override string ExampleUsage => "unlockachievement RV_DESTROYED";
+
+        public override void Execute(List<string> args);
+    }
+
     public class SetWeather : ConsoleCommand
     {
         public override string CommandWord => "setweather";
@@ -260,6 +271,15 @@ public class Console : Singleton<Console>
         public override string ExampleUsage => "disableinstancing";
 
         public override void Execute(List<string> args);
+    }
+
+    public class SetOpaqueSortMode : ConsoleCommand
+    {
+        public override string CommandWord => "opaquesort";
+        public override string CommandDescription => "Sets the player camera's opaque sort mode (default, nodistance or fronttoback). No argument prints the current mode";
+        public override string ExampleUsage => "opaquesort nodistance";
+
+        public unsafe override void Execute(List<string> args);
     }
 
     public class QueueCustomerGroup : ConsoleCommand
@@ -625,8 +645,17 @@ public class Console : Singleton<Console>
     public class DisableNPCs : ConsoleCommand
     {
         public override string CommandWord => "disablenpcs";
-        public override string CommandDescription => "Disables all NPCs in the scene (sets their GameObjects to inactive).";
-        public override string ExampleUsage => "disablenpcs";
+        public override string CommandDescription => "Disables all NPCs in the scene (sets their GameObjects to inactive). Optionally only those within X meters of the player camera.";
+        public override string ExampleUsage => "disablenpcs, disablenpcs within 20";
+
+        public override void Execute(List<string> args);
+    }
+
+    public class DisableAvatars : ConsoleCommand
+    {
+        public override string CommandWord => "disableavatars";
+        public override string CommandDescription => "Disables all Avatars in the scene (sets their GameObjects to inactive).";
+        public override string ExampleUsage => "disableavatars";
 
         public override void Execute(List<string> args);
     }

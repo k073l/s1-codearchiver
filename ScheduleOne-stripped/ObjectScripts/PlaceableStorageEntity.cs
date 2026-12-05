@@ -13,6 +13,7 @@ using FishNet.Serializing;
 using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.EntityFramework;
+using ScheduleOne.Interaction;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Management;
 using ScheduleOne.Persistence.Datas;

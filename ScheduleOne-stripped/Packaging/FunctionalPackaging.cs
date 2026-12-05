@@ -9,12 +9,13 @@ using ScheduleOne.Product;
 using ScheduleOne.Product.Packaging;
 using ScheduleOne.Tools;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Packaging;
 public class FunctionalPackaging : Draggable
 {
     [Header("Settings")]
-    public string SealInstruction;
+    public LocalizedString SealInstructionLocalized;
     public bool AutoEnableSealing;
     public float ProductContactTime;
     public float ProductContactMaxVelocity;
@@ -33,6 +34,7 @@ public class FunctionalPackaging : Draggable
     public bool IsSealed { get; protected set; }
     public bool IsFull { get; protected set; }
     public bool ReachedOutput { get; protected set; }
+    public string SealInstruction { get; }
 
     public virtual void Initialize(PackagingStation _station, Transform alignment, bool align = true);
     public void AlignTo(Transform alignment);

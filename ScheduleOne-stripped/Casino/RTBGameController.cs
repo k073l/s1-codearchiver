@@ -38,7 +38,7 @@ public class RTBGameController : CasinoGameController
     public Transform ActiveCardPosition;
     public Transform[] DockedCardPositions;
     public Action<EStage> onStageChange;
-    public Action<string, string[]> onQuestionReady;
+    public Action<EStage> onQuestionReady;
     public Action onQuestionDone;
     public Action onLocalPlayerCorrect;
     public Action onLocalPlayerIncorrect;
@@ -73,7 +73,6 @@ public class RTBGameController : CasinoGameController
     private void NotifyAnswer(float answerIndex);
     [ObserversRpc(RunLocally = true)]
     private void QuestionDone();
-    private void GetQuestionsAndAnswers(EStage stage, out string question, out string[] answers);
     private void ResetCards();
     [ObserversRpc(RunLocally = true)]
     private void AddPlayerToCurrentRound(NetworkObject player);

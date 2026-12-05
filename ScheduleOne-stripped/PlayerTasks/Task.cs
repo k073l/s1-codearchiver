@@ -8,7 +8,7 @@ using ScheduleOne.UI;
 using UnityEngine;
 
 namespace ScheduleOne.PlayerTasks;
-public class Task : ScheduleOne.State.State
+public abstract class Task : ScheduleOne.State.State
 {
     public enum EOutcome
     {
@@ -17,10 +17,10 @@ public class Task : ScheduleOne.State.State
         Fail
     }
 
-    public const float ClickDetectionRange;
-    public float ClickDetectionRadius;
+    private const float ClickDetectionRange;
+    private const float MultiGrabForceMultiplier;
+    protected float ClickDetectionRadius;
     protected float MultiGrabRadius;
-    public const float MultiGrabForceMultiplier;
     public bool ClickDetectionEnabled;
     public Action onTaskSuccess;
     public Action onTaskFail;
@@ -36,12 +36,14 @@ public class Task : ScheduleOne.State.State
     private bool isMultiDragging;
     private List<Clickable> forcedClickables;
     protected LayerMask clickablesLayerMask;
+    public abstract string TaskId { get; }
     public virtual string TaskName { get; protected set; }
     public string CurrentInstruction { get; protected set; } = string.Empty;
     public bool TaskActive { get; private set; }
     public EOutcome Outcome { get; protected set; }
     protected virtual string TaskPointerData => "Default";
     protected virtual string InputWord { get; }
+    protected TaskData _taskData { get; private set; }
 
     public Task();
     public virtual void CancelTask();
@@ -59,4 +61,6 @@ public class Task : ScheduleOne.State.State
     protected virtual Clickable GetClickable(out RaycastHit hit);
     protected void EnableMultiDragging(Transform projectionPlane, float radius = 0.08f);
     protected void DisableMultiDragging();
+    protected string GetInstructionText(string instructionId);
+    protected string GetInstructionTextWithArguments(string instructionId, params Tuple<string, string>[] replacements);
 }

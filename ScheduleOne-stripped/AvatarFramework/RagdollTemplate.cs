@@ -4,6 +4,7 @@ using UnityEngine;
 namespace ScheduleOne.AvatarFramework;
 public class RagdollTemplate : MonoBehaviour
 {
+    private const float MaxAngularVelocity;
     [SerializeField]
     private List<Rigidbody> _impactableRigidbodies;
     [SerializeField]

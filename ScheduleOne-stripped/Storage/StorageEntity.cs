@@ -20,7 +20,7 @@ using ScheduleOne.UI;
 using UnityEngine;
 
 namespace ScheduleOne.Storage;
-public class StorageEntity : NetworkBehaviour, IItemSlotOwner
+public class StorageEntity : NetworkBehaviour, IItemSlotOwner, INetworthSource
 {
     public enum EAccessSettings
     {
@@ -59,7 +59,7 @@ public class StorageEntity : NetworkBehaviour, IItemSlotOwner
     public override void Awake();
     protected virtual void Start();
     protected virtual void OnDestroy();
-    private void GetNetworth(MoneyManager.FloatContainer container);
+    public float GetNetworth();
     public override void OnSpawnServer(NetworkConnection connection);
     private IEnumerator UpdateWhileOpen();
     public Dictionary<StorableItemInstance, int> GetContentsDictionary();

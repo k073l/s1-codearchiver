@@ -10,7 +10,6 @@ using FishNet.Serializing;
 using FishNet.Serializing.Generated;
 using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
-using ScheduleOne.GameTime;
 using ScheduleOne.Networking;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
@@ -35,6 +34,8 @@ public class TrashManager : NetworkSingleton<TrashManager>, IBaseSaveable, ISave
     public TrashItemData[] GenerateableTrashItems;
     private List<TrashItem> _trashItems;
     private TrashLoader loader;
+    private const int OutOfBoundsChecksPerTick;
+    private int _outOfBoundsCheckIndex;
     private bool NetworkInitialize___EarlyScheduleOne_002ETrash_002ETrashManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ETrash_002ETrashManagerAssembly_002DCSharp_002Edll_Excuted;
     public string SaveFolderName => "Trash";
@@ -47,9 +48,7 @@ public class TrashManager : NetworkSingleton<TrashManager>, IBaseSaveable, ISave
     public int LoadOrder { get; }
 
     protected override void Start();
-    protected override void OnDestroy();
     public virtual void InitializeSaveable();
-    private void OnTick();
     [Server]
     private void CheckTrashOutOfBounds();
     public override void OnSpawnServer(NetworkConnection connection);

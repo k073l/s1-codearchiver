@@ -24,6 +24,6 @@ public class PoliceLight : MonoBehaviour
     public float LightBrightness;
     private Coroutine cycleRoutine;
     public void SetIsOn(bool isOn);
-    private void FixedUpdate();
+    private void Update();
     protected IEnumerator CycleCoroutine();
 }

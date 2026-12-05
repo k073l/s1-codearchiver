@@ -1,4 +1,5 @@
 using FishNet.Managing;
+using FishNet.Transporting;
 using UnityEngine;
 
 namespace ScheduleOne.Networking;
@@ -15,4 +16,6 @@ public class AutoNetworkStart : MonoBehaviour
 
     [SerializeField]
     private EAutoStartType _autoStartType;
+    [SerializeField]
+    private Transport _transport;
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ScheduleOne.Employees;
 using ScheduleOne.EntityFramework;
 using ScheduleOne.ObjectScripts;
@@ -10,6 +11,8 @@ using UnityEngine.Events;
 namespace ScheduleOne.Management;
 public class ChemistConfiguration : EntityConfiguration
 {
+    public static readonly Type[] AssignableTypes;
+    public static readonly EConfigurableType[] AssignableConfigurableTypes;
     public ObjectField Home;
     public ObjectListField Stations;
     public List<ChemistryStation> ChemStations;

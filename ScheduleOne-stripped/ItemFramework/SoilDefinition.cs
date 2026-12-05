@@ -17,4 +17,5 @@ public class SoilDefinition : StorableItemDefinition
     public Material WetSoilMat;
     public Color ParticleColor;
     public int Uses;
+    public override void ValidateDefinition();
 }

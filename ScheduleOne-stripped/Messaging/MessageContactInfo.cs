@@ -1,5 +1,4 @@
 using ScheduleOne.NPCs;
-using ScheduleOne.NPCs.Framework;
 using UnityEngine;
 
 namespace ScheduleOne.Messaging;
@@ -16,7 +15,6 @@ public struct MessageContactInfo
     public bool DisplayRelationshipInfo => _displayRelationshipInfo;
 
     public MessageContactInfo(string name, string npcId, Sprite icon, bool canConversationBeHidden, bool displayRelationshipInfo);
-    public MessageContactInfo(NPCData npcData);
     public bool IsNull();
     public bool TryGetNPC(out NPC npc);
 }

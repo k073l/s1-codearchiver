@@ -1,6 +1,7 @@
 using System;
 using ScheduleOne.Core.Equipping.Framework;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Core.Items.Framework;
 [Serializable]
@@ -16,6 +17,8 @@ public abstract class BaseItemInstance
     public virtual EItemCategory Category => _definition.Category;
     public virtual int StackLimit => _definition.StackLimit;
     public virtual EquippableData EquippableData => _definition.EquippableData;
+    public LocalizedString LocalizedStringName => _definition.LocalizedStringName;
+    public LocalizedString LocalizedStringDescription => _definition.LocalizedStringDescription;
 
     public event Action onDataChanged;
     public event Action requestClearSlot;

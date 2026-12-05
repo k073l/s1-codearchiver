@@ -11,6 +11,7 @@ public class DebugLogCollector : MonoBehaviour
     public static string Log { get; }
 
     public void Awake();
+    public void OnDestroy();
     private unsafe void HandleLog(string logString, string stackTrace, LogType logType);
     private void CreateNewLog();
 }

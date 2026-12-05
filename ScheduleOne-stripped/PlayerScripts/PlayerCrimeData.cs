@@ -24,6 +24,7 @@ using ScheduleOne.UI;
 using ScheduleOne.Vision;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.PlayerScripts;
 public class PlayerCrimeData : NetworkBehaviour
@@ -33,15 +34,6 @@ public class PlayerCrimeData : NetworkBehaviour
         public NPC Victim;
         public float TimeSince;
         public VehicleCollisionInstance(NPC victim, float timeSince);
-    }
-
-    public enum EPursuitLevel
-    {
-        None,
-        Investigating,
-        Arresting,
-        NonLethal,
-        Lethal
     }
 
     public const float SEARCH_TIME_INVESTIGATING;
@@ -54,42 +46,46 @@ public class PlayerCrimeData : NetworkBehaviour
     public const float SHOT_COOLDOWN_MAX;
     public const float VEHICLE_COLLISION_LIFETIME;
     public const float VEHICLE_COLLISION_LIMIT;
-    public PoliceOfficer NearestActivePoliceOfficer;
-    public Player Player;
-    public AudioSourceController onPursuitEscapedSound;
     [CompilerGenerated]
     [SyncVar( /*Could not decode attribute arguments.*/)]
     public EPursuitLevel _003CCurrentPursuitLevel_003Ek__BackingField;
     [CompilerGenerated]
     [SyncVar( /*Could not decode attribute arguments.*/)]
     public Vector3 _003CLastKnownPosition_003Ek__BackingField;
-    public List<PoliceOfficer> Pursuers;
-    public float TimeSincePursuitStart;
-    public float CurrentPursuitLevelDuration;
-    public float TimeSinceSighted;
     public Dictionary<Crime, int> Crimes;
-    public bool BodySearchPending;
-    public Action<EPursuitLevel, EPursuitLevel> onPursuitLevelChange;
-    protected List<VehicleCollisionInstance> Collisions;
+    [Header("Serialized")]
+    [SerializeField]
+    private Player _player;
+    [SerializeField]
+    private AudioSourceController _onPursuitEscapedSound;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _cuffingLocalized;
+    private List<VehicleCollisionInstance> _collisions;
     public SyncVar<EPursuitLevel> syncVar____003CCurrentPursuitLevel_003Ek__BackingField;
     public SyncVar<Vector3> syncVar____003CLastKnownPosition_003Ek__BackingField;
     private bool NetworkInitialize___EarlyScheduleOne_002EPlayerScripts_002EPlayerCrimeDataAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EPlayerScripts_002EPlayerCrimeDataAssembly_002DCSharp_002Edll_Excuted;
+    public PoliceOfficer NearestActivePoliceOfficer { get; private set; }
     public EPursuitLevel CurrentPursuitLevel {[CompilerGenerated]
         get; [CompilerGenerated]
-        protected set; }
+        private set; }
     public Vector3 LastKnownPosition {[CompilerGenerated]
         get; [CompilerGenerated]
         [ServerRpc(RunLocally = true)]
-        protected set; } = Vector3.zero;
-    public float CurrentArrestProgress { get; protected set; }
-    public float CurrentBodySearchProgress { get; protected set; }
+        private set; } = Vector3.zero;
+    public float CurrentArrestProgress { get; private set; }
     public int MinsSinceLastArrested { get; set; } = 9999;
+    public float TimeSincePursuitStart { get; private set; }
+    public float CurrentPursuitLevelDuration { get; private set; }
+    public float TimeSinceSighted { get; private set; } = 100000f;
+    public bool BodySearchPending { get; set; }
     public float TimeSinceLastBodySearch { get; set; } = 100000f;
     public bool EvadedArrest { get; protected set; }
     public EPursuitLevel SyncAccessor__003CCurrentPursuitLevel_003Ek__BackingField { get; set; }
     public Vector3 SyncAccessor__003CLastKnownPosition_003Ek__BackingField { get; set; }
 
+    public event Action<EPursuitLevel, EPursuitLevel> onPursuitLevelChange;
     public override void Awake();
     private void OnPlayerFreed();
     private void Start();
@@ -106,7 +102,6 @@ public class PlayerCrimeData : NetworkBehaviour
     public void RecordLastKnownPosition(bool resetTimeSinceSighted);
     public void SetArrestProgress(float progress);
     public void ResetBodysearchCooldown();
-    public void SetBodySearchProgress(float progress);
     private void OnDie();
     public void AddCrime(Crime crime, int quantity = 1);
     public void ClearCrimes();
@@ -125,11 +120,11 @@ public class PlayerCrimeData : NetworkBehaviour
     public override void NetworkInitializeIfDisabled();
     private void RpcWriter___Server_set_LastKnownPosition_4276783012(Vector3 value);
     [SpecialName]
-    protected void RpcLogic___set_LastKnownPosition_4276783012(Vector3 value);
+    private void RpcLogic___set_LastKnownPosition_4276783012(Vector3 value);
     private void RpcReader___Server_set_LastKnownPosition_4276783012(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
-    private void RpcWriter___Server_SetPursuitLevel_Server_2979171596(EPursuitLevel level);
-    private void RpcLogic___SetPursuitLevel_Server_2979171596(EPursuitLevel level);
-    private void RpcReader___Server_SetPursuitLevel_Server_2979171596(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
+    private void RpcWriter___Server_SetPursuitLevel_Server_3601671103(EPursuitLevel level);
+    private void RpcLogic___SetPursuitLevel_Server_3601671103(EPursuitLevel level);
+    private void RpcReader___Server_SetPursuitLevel_Server_3601671103(PooledReader PooledReader0, Channel channel, NetworkConnection conn);
     private void RpcWriter___Observers_RecordLastKnownPosition_1140765316(bool resetTimeSinceSighted);
     public void RpcLogic___RecordLastKnownPosition_1140765316(bool resetTimeSinceSighted);
     private void RpcReader___Observers_RecordLastKnownPosition_1140765316(PooledReader PooledReader0, Channel channel);

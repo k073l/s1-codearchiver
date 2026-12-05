@@ -16,7 +16,6 @@ namespace ScheduleOne.Product;
 public class ShroomInstance : ProductItemInstance
 {
     private static Coroutine _psychedelicEffectCoroutine;
-    public override string Name { get; }
     private ShroomDefinition _shroomDefinition => base.Definition as ShroomDefinition;
 
     public ShroomInstance(ItemDefinition definition, int quantity, EQuality quality, PackagingDefinition packaging = null);

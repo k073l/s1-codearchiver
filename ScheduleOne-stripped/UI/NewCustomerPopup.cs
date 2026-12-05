@@ -15,7 +15,6 @@ public class NewCustomerPopup : Singleton<NewCustomerPopup>
     public RectTransform Container;
     public CanvasGroup Group;
     public Animation Anim;
-    public TextMeshProUGUI Title;
     public RectTransform[] Entries;
     public AudioSourceController SoundEffect;
     private Coroutine routine;

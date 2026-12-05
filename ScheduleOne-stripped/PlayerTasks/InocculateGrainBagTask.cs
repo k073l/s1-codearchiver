@@ -1,3 +1,4 @@
+using System;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.PlayerScripts;
@@ -26,6 +27,7 @@ public class InocculateGrainBagTask : Task
     private ItemInstance _grainBagInstance;
     private ItemInstance _syringeInstance;
     private ShroomSpawnDefinition _spawnDefinition;
+    public override string TaskId => "inocculate_grain_bag";
     public override string TaskName { get; protected set; } = "Inocculate grain bag";
 
     public InocculateGrainBagTask(MushroomSpawnStation station);

@@ -8,8 +8,7 @@ public class IUsableInteractableObject : InteractableObject
 {
     [SerializeReference]
     private MonoBehaviour _iUsableMonoBehaviour;
-    private string _defaultMessage;
     private IUsable _iUsable;
-    private void Awake();
+    protected override void Awake();
     public override void Hovered();
 }

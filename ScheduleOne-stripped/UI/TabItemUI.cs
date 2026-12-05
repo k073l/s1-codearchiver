@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,7 @@ public class TabItemUI : MonoBehaviour
     [SerializeField]
     private GameObject _indicator;
     [SerializeField]
-    private Text _indicatorLabel;
+    private TextMeshProUGUI _indicatorLabel;
     [Header("Screens")]
     [SerializeField]
     private UIPanel _contentPanel;

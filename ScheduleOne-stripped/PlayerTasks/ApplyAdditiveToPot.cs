@@ -1,3 +1,4 @@
+using System;
 using ScheduleOne.Growing;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.PlayerTasks.Tasks;
@@ -7,6 +8,7 @@ namespace ScheduleOne.PlayerTasks;
 public class ApplyAdditiveToPot : GrowContainerPourTask
 {
     private AdditiveDefinition def;
+    public override string TaskId => "apply_additive";
     protected override bool UseCoverage => true;
     protected override GrowContainerCameraHandler.ECameraPosition CameraPosition => GrowContainerCameraHandler.ECameraPosition.BirdsEye;
 

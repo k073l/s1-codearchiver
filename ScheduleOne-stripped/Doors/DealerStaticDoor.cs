@@ -1,4 +1,5 @@
 using ScheduleOne.Economy;
+using ScheduleOne.Interaction;
 using UnityEngine;
 
 namespace ScheduleOne.Doors;

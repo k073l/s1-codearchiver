@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using ScheduleOne.Platform;
+using ScheduleOne.Preferences;
 using UnityEngine;
 using UnityEngine.Networking;
 

@@ -28,7 +28,8 @@ public class Recycler : NetworkBehaviour
     {
         HatchClosed,
         HatchOpen,
-        Processing
+        Processing,
+        CashReadyToCollect
     }
 
     public LayerMask DetectionMask;
@@ -40,12 +41,12 @@ public class Recycler : NetworkBehaviour
     public Animation ButtonAnim;
     public Animation HatchAnim;
     public Animation CashAnim;
-    public RectTransform OpenHatchInstruction;
-    public RectTransform InsertTrashInstruction;
-    public RectTransform PressBeginInstruction;
-    public RectTransform ProcessingScreen;
-    public TextMeshProUGUI ProcessingLabel;
-    public TextMeshProUGUI ValueLabel;
+    public GameObject OpenHatchInstruction;
+    public GameObject InsertTrashInstruction;
+    public GameObject PressBeginInstruction;
+    public GameObject ProcessingScreen;
+    public GameObject DoneScreen;
+    public TextMeshPro ValueLabel;
     public BoxCollider CheckCollider;
     public Transform Cash;
     public GameObject BankNote;

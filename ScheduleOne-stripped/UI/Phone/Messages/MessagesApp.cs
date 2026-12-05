@@ -7,8 +7,10 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.Messaging;
 using ScheduleOne.Persistence;
 using ScheduleOne.UI.Tooltips;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Phone.Messages;
@@ -18,8 +20,11 @@ public class MessagesApp : App<MessagesApp>
     public class CategoryInfo
     {
         public EConversationCategory Category;
-        public string Name;
+        [SerializeField]
+        private LocalizedString _localizedName;
+        public string TagLabel;
         public Color Color;
+        public string Name => _localizedName.GetLocalizedString();
     }
 
     public static List<MSGConversation> Conversations;
@@ -32,12 +37,12 @@ public class MessagesApp : App<MessagesApp>
     protected RectTransform conversationContainer;
     public GameObject homePage;
     public GameObject dialoguePage;
-    public Text dialoguePageNameText;
+    public TextMeshProUGUI dialoguePageNameText;
     public RectTransform relationshipContainer;
     public Scrollbar relationshipScrollbar;
     public Tooltip relationshipTooltip;
     public RectTransform debtContainer;
-    public Text debtLabel;
+    public TextMeshProUGUI debtLabel;
     public RectTransform standardsContainer;
     public Image standardsStar;
     public Tooltip standardsTooltip;
@@ -66,6 +71,7 @@ public class MessagesApp : App<MessagesApp>
     public MSGConversation currentConversation { get; private set; }
 
     protected override void Start();
+    protected override void OnDestroy();
     protected override void Update();
     private void Loaded();
     private void Clean();

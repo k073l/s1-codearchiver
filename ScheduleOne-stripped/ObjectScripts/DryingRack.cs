@@ -118,6 +118,7 @@ public class DryingRack : GridItem, IUsable, IItemSlotOwner, ITransitEntity, ICo
     public override void InitializeGridItem(ItemInstance instance, Grid grid, Vector2 originCoordinate, int rotation, string GUID);
     public override string GetManagementName();
     public override void OnSpawnServer(NetworkConnection connection);
+    protected override void SendDataToClient(NetworkConnection conn);
     public void SendConfigurationToClient(NetworkConnection conn);
     public override bool CanBeDestroyed(out string reason);
     protected override void Destroy();

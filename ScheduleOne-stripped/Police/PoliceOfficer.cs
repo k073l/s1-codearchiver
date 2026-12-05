@@ -38,6 +38,8 @@ public class PoliceOfficer : NPC
     public const float BODY_SEARCH_CHANCE_DEFAULT;
     public const float MIN_CHATTER_INTERVAL;
     public const float MAX_CHATTER_INTERVAL;
+    private const float DistanceToDeactivateSqr;
+    private const float MinDistanceToFrustrumCullSqr;
     public static Action<VisionEventReceipt> OnPoliceVisionEvent;
     public static List<PoliceOfficer> Officers;
     [CompilerGenerated]
@@ -54,7 +56,6 @@ public class PoliceOfficer : NPC
     public VehiclePatrolBehaviour VehiclePatrolBehaviour;
     public SentryBehaviour SentryBehaviour;
     public PoliceChatterVO ChatterVO;
-    public Behaviour[] DeactivationBlockingBehaviours;
     [Header("Dialogue")]
     public Conversation CheckpointDialogue;
     [Header("Tools")]
@@ -67,7 +68,6 @@ public class PoliceOfficer : NPC
     [Header("Body Search Settings")]
     [Range(1f, 10f)]
     public float BodySearchDuration;
-    private float timeSinceReadyToPool;
     private float timeSinceOutOfSight;
     private float chatterCountDown;
     private Investigation currentBodySearchInvestigation;
@@ -90,6 +90,8 @@ public class PoliceOfficer : NPC
     protected override void OnTick();
     private void UpdateVision();
     private void CheckDeactivation();
+    private bool IsVisibleToAnyPlayer(bool alsoCheckAssignedVehicle);
+    private bool CanCurrentlyDeactivate();
     [ServerRpc(RunLocally = true, RequireOwnership = false)]
     public virtual void BeginFootPursuit_Networked(string playerCode, bool includeColleagues = true);
     [ObserversRpc(RunLocally = true)]
@@ -113,7 +115,6 @@ public class PoliceOfficer : NPC
     public void Deactivate();
     protected bool ShouldNoticeGeneralCrime(Player player);
     public override bool ShouldSave();
-    public override string GetNameAddress();
     private void UpdateChatter();
     private void ProcessVisionEvent(VisionEventReceipt visionEventReceipt);
     public static PoliceOfficer GetNearestOfficer(Vector3 position, out float distanceToTarget, bool onlyConscious = true);

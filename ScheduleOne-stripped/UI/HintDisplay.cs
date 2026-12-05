@@ -13,15 +13,19 @@ using UnityEngine.InputSystem;
 namespace ScheduleOne.UI;
 public class HintDisplay : Singleton<HintDisplay>
 {
-    private class Hint
+    private class LegacyHint
     {
         public string StandardText;
         public string GamepadText;
         public float Duration;
-        public Hint(string text, float duration, string gamepadText = null);
+        public LegacyHint(string text, float duration, string gamepadText = null);
     }
 
-    public const float FadeTime;
+    private const float FadeTime;
+    private static readonly Vector2 Offset;
+    private static readonly Color32 BlueTextColor;
+    private static readonly Color32 RedTextColor;
+    private static readonly Color32 GreenTextColor;
     [Header("References")]
     public RectTransform Container;
     public TextMeshProUGUI Label;
@@ -29,28 +33,24 @@ public class HintDisplay : Singleton<HintDisplay>
     public Animation FlashAnim;
     public InputActionReference DismissAction;
     public InputPromptObj InputPromptObj;
-    [Header("Settings")]
-    public Vector2 Padding;
-    public Vector2 Offset;
-    private Coroutine autoCloseRoutine;
-    private Coroutine fadeRoutine;
-    private List<Hint> hintQueue;
-    private float timeSinceOpened;
-    private Hint _currentHint;
+    private Coroutine _autoCloseRoutine;
+    private Coroutine _fadeRoutine;
+    private List<LegacyHint> _hintQueue;
+    private float _timeSinceOpened;
+    private LegacyHint _currentHint;
     public bool IsOpen { get; protected set; }
 
     protected override void Start();
-    public void Update();
-    public void ShowHint_10s(string text, string alternateText = null);
-    public void ShowHint_20s(string text, string alternateText = null);
+    protected override void OnDestroy();
+    public void ShowHintForDuration(string text, float duration = 15f, string alternateText = null);
     public void ShowHint(string text, float autoCloseTime = 0f, string alternateText = null);
-    private void ProcessHint(string text, float autoCloseTime = 0f, string alternateText = null);
-    private void SetHint(float autoCloseTime = 0f);
-    public void Hide();
-    private void SetAlpha(float alpha);
-    public void QueueHint_10s(string message);
-    public void QueueHint_20s(string message);
+    [Obsolete]
     public void QueueHint(string message, float time);
+    public void DismissCurrentHint();
+    public void Update();
+    private void ShowOrQueueHint(string text, float autoCloseTime, string alternateText = null);
+    private void SetHint(LegacyHint hint);
+    private void SetAlpha(float alpha);
     private string ProcessText(string text);
     private string GetHintTextForCurrentDevice();
     private void HandleInputDeviceChanged(GameInput.InputDeviceType newDevice);

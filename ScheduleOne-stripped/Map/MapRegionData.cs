@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ScheduleOne.Audio;
+using ScheduleOne.Core.Localization;
 using ScheduleOne.Economy;
 using ScheduleOne.Levelling;
 using ScheduleOne.NPCs;
@@ -19,7 +20,8 @@ public class MapRegionData
     }
 
     public EMapRegion Region;
-    public string Name;
+    [SerializeField]
+    private LocalizableString _localizedName;
     public bool UnlockedByDefault;
     public FullRank RankRequirement;
     public NPC[] StartingNPCs;
@@ -27,6 +29,7 @@ public class MapRegionData
     public DeliveryLocation[] RegionDeliveryLocations;
     public RegionContainer[] AdjacentRegions;
     public PolygonalZone RegionBounds;
+    public string Name => _localizedName.Value;
     public bool IsUnlocked { get; private set; }
 
     public DeliveryLocation GetRandomUnscheduledDeliveryLocation();

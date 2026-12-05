@@ -14,6 +14,7 @@ using FishNet.Transporting;
 using ScheduleOne.Audio;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Growing;
+using ScheduleOne.Interaction;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Levelling;
 using ScheduleOne.Management;
@@ -66,6 +67,7 @@ public class Pot : GrowContainer, IConfigurable
     public NetworkObject _003CCurrentPlayerConfigurer_003Ek__BackingField;
     private float rotation;
     private bool rotationOverridden;
+    private bool _isReturningToRest;
     public SyncVar<NetworkObject> syncVar____003CCurrentPlayerConfigurer_003Ek__BackingField;
     private bool NetworkInitialize___EarlyScheduleOne_002EObjectScripts_002EPotAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EObjectScripts_002EPotAssembly_002DCSharp_002Edll_Excuted;

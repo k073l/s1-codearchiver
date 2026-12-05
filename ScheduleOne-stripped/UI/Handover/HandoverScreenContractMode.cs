@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.Product;
 using ScheduleOne.Quests;
@@ -17,6 +19,8 @@ public class HandoverScreenContractMode : HandoverScreenMode
     private TextMeshProUGUI _contractDescriptionLabel;
     [SerializeField]
     private RectTransform[] _expectationEntries;
+    [SerializeField]
+    private SmartLocalizeStringEvent _contractDescriptionLocalizer;
     private bool _requireFullChanceOfSuccess;
     public Contract CurrentContract { get; protected set; }
     public Customer CurrentCustomer { get; }
@@ -27,9 +31,10 @@ public class HandoverScreenContractMode : HandoverScreenMode
     protected override void OnClose();
     protected override void OnHandoverItemsChanged(List<ItemInstance> items);
     private void Refresh();
+    private bool CanSubmit();
     private float GetSuccessChance();
-    private bool GetError(out string errorMessage);
-    private bool GetWarning(out string warningMessage);
+    private bool GetError(out EHandoverProblem error);
+    private bool GetWarning(out EHandoverProblem warning);
     public override void Submit();
     public override void Cancel();
 }

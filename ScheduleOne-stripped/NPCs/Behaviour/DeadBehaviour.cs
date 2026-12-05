@@ -14,6 +14,7 @@ public class DeadBehaviour : Behaviour
 
     private void Start();
     private void OnDestroy();
+    public override void Enable();
     public override void Activate();
     public override void OnActiveTick();
     private void SleepStart();

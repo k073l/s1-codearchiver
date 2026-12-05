@@ -12,6 +12,8 @@ using UnityEngine.Events;
 namespace ScheduleOne.Management;
 public class PackagerConfiguration : EntityConfiguration
 {
+    public static readonly Type[] AssignableTypes;
+    public static readonly EConfigurableType[] AssignableConfigurableTypes;
     public ObjectField Home;
     public ObjectListField Stations;
     public RouteListField Routes;

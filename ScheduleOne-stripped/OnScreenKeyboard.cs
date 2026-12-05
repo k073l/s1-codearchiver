@@ -12,6 +12,7 @@ public static class OnScreenKeyboard
     private static Action s_onCancel;
     private static Callback<GamepadTextInputDismissed_t> s_onGamepadTextInputDismissed;
     public static bool IsOpen { get; private set; } = false;
+    public static bool IsOpening { get; private set; } = false;
     public static float TimeOnLastClose { get; private set; } = -1f;
 
     public static void Show(Action<string> onSubmit, Action onCancel = null, string description = "", uint charMax = 32u, string defaultText = "");

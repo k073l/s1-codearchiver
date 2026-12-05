@@ -17,6 +17,7 @@ public class MistMushroomBedTask : Task
     private Sprayable _sprayable;
     private GameObject _sprayableObj;
     private WaterContainerInstance _waterContainerInstance;
+    public override string TaskId => "mist_mushroom_bed";
     public override string TaskName { get; protected set; } = "Mist";
 
     public MistMushroomBedTask(MushroomBed mushroomBed, ItemInstance item, GameObject sprayablePrefab);

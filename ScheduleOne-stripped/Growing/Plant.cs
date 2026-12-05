@@ -53,6 +53,7 @@ public abstract class Plant : MonoBehaviour
     protected virtual void UpdateVisuals();
     public virtual void SetHarvestableActive(int index, bool active);
     private void OnFullyHarvested();
+    public void Destroy();
     public bool IsHarvestableActive(int index);
     private void GrowthDone();
     private List<int> GenerateUniqueIntegers(int min, int max, int count);

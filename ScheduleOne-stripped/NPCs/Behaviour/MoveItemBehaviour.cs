@@ -54,11 +54,11 @@ public class MoveItemBehaviour : Behaviour
     public void PlaceItem();
     private int GetAmountToGrab();
     private void StopCurrentActivity();
-    public bool IsTransitRouteValid(TransitRoute route, string itemID, out string invalidReason);
-    public bool IsTransitRouteValid(TransitRoute route, ItemInstance templateItem, out string invalidReason);
+    public bool IsTransitRouteValid(TransitRoute route, string itemID, out EMoveItemInvalidReason invalidReason);
+    public bool IsTransitRouteValid(TransitRoute route, ItemInstance templateItem, out EMoveItemInvalidReason invalidReason);
     public bool IsTransitRouteValid(TransitRoute route, string itemID);
     public bool IsDestinationValid(TransitRoute route, ItemInstance item);
-    public bool IsDestinationValid(TransitRoute route, ItemInstance item, out string invalidReason);
+    public bool IsDestinationValid(TransitRoute route, ItemInstance item, out EMoveItemInvalidReason invalidReason);
     public bool CanGetToSource(TransitRoute route);
     private Transform GetSourceAccessPoint(TransitRoute route);
     private bool IsAtSource();

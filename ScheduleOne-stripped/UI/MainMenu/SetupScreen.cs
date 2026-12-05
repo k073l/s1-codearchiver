@@ -4,6 +4,7 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.Networking;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
+using ScheduleOne.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;

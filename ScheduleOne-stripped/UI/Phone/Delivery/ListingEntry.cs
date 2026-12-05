@@ -1,6 +1,7 @@
 using ScheduleOne.GamepadInput;
 using ScheduleOne.Money;
 using ScheduleOne.UI.Shop;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -10,8 +11,8 @@ public class ListingEntry : MonoBehaviour
 {
     [Header("References")]
     public Image Icon;
-    public Text ItemNameLabel;
-    public Text ItemPriceLabel;
+    public TextMeshProUGUI ItemNameLabel;
+    public TextMeshProUGUI ItemPriceLabel;
     public InputField QuantityInput;
     public Button IncrementButton;
     public Button DecrementButton;

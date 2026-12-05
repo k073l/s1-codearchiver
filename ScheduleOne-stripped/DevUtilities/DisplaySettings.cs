@@ -13,6 +13,7 @@ public struct DisplaySettings
         ExclusiveFullscreen
     }
 
+    public string LocaleID;
     public int ResolutionIndex;
     public EDisplayMode DisplayMode;
     public bool VSync;
@@ -22,6 +23,7 @@ public struct DisplaySettings
     public int ActiveDisplayIndex;
     public Settings.EUnitType UnitType;
     public bool PauseOnFocusLost;
+    public float ResolutionScale;
     public static List<Resolution> GetResolutions();
     private static uint GetDenominatorSafe(RefreshRate refreshRate);
 }

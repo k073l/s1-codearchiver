@@ -5,7 +5,7 @@ using ScheduleOne.EntityFramework;
 using ScheduleOne.Management;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Management;
@@ -17,11 +17,18 @@ public class RouteEntryUI : MonoBehaviour
     public Image DestinationIcon;
     public TextMeshProUGUI DestinationLabel;
     public Image FilterIcon;
-    public UnityEvent onDeleteClicked;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _selectSourceLocalized;
+    [SerializeField]
+    private LocalizedString _selectDestinationLocalized;
+    [SerializeField]
+    private LocalizedString _destinationAndSourceCantBeSameLocalized;
     private bool settingSource;
     private bool settingDestination;
     public AdvancedTransitRoute AssignedRoute { get; private set; }
 
+    public event Action OnDeleteClicked;
     public void AssignRoute(AdvancedTransitRoute route);
     public void ClearRoute();
     public void RefreshUI();

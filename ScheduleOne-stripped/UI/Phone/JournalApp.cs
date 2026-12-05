@@ -2,16 +2,16 @@ using System;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
 using ScheduleOne.Quests;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Phone;
 public class JournalApp : App<JournalApp>
 {
     [Header("References")]
     public RectTransform EntryContainer;
-    public Text NoTasksLabel;
-    public Text NoDetailsLabel;
+    public TextMeshProUGUI NoTasksLabel;
+    public TextMeshProUGUI NoDetailsLabel;
     public RectTransform DetailsPanelContainer;
     [Header("Entry prefabs")]
     public GameObject GenericEntry;

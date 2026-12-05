@@ -8,4 +8,6 @@ public class SporeSyringeDefinition : StorableItemDefinition
 {
     [field: SerializeField]
     public ShroomSpawnDefinition SpawnDefinition { get; private set; }
+
+    public override void ValidateDefinition();
 }

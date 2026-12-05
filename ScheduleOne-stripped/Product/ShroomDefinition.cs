@@ -21,10 +21,11 @@ public class ShroomDefinition : ProductDefinition
     public ShroomAppearanceSettings AppearanceSettings { get; private set; }
 
     public override void ValidateDefinition();
-    public void Initialize(List<Effect> properties, List<EDrugType> drugTypes, ShroomAppearanceSettings _appearance);
+    public void Initialize(string name, string id, List<Effect> properties, List<EDrugType> drugTypes, ShroomAppearanceSettings _appearance);
     public override ItemInstance GetDefaultInstance(int quantity = 1);
     public override ProductData GetSaveData();
     public override void GenerateAppearanceSettings();
     private void GenerateMaterials();
+    public override void DestroyRuntimeAssets();
     public static ShroomAppearanceSettings GetAppearanceSettings(List<Effect> properties);
 }

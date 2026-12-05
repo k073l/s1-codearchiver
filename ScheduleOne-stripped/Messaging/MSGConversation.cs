@@ -6,12 +6,13 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.Economy;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Money;
+using ScheduleOne.NPCs;
 using ScheduleOne.NPCs.Relation;
 using ScheduleOne.Persistence.Datas;
-using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.UI;
 using ScheduleOne.UI.Phone;
 using ScheduleOne.UI.Phone.Messages;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -33,7 +34,7 @@ public class MSGConversation
     protected RectTransform bubbleContainer;
     protected RectTransform scrollRectContainer;
     protected ScrollRect scrollRect;
-    protected Text entryPreviewText;
+    protected TextMeshProUGUI entryPreviewText;
     protected RectTransform unreadDot;
     protected Slider slider;
     protected Image sliderFill;
@@ -46,6 +47,7 @@ public class MSGConversation
     public Action onLoaded;
     public Action onResponsesShown;
     public Action onConversationOpened;
+    private ResolverContext _resolverContext;
     public List<Response> currentResponses;
     private List<RectTransform> responseRects;
     public string ContactName => _sender.Name;
@@ -56,17 +58,12 @@ public class MSGConversation
     public bool IsOpen { get; protected set; }
     public int MessageHistoryCount => _messageHistory.Count;
     public bool EntryVisible { get; protected set; } = true;
+    public ResolverContext ResolverContext => _resolverContext;
+    private string _unknownContactName => NetworkSingleton<MessagingManager>.Instance.UnknownContactLocalized;
     public UISelectable UISelectable => uiSelectable;
     public bool AreResponsesActive => currentResponses.Count > 0;
-    public string SaveFolderName => "MessageConversation";
-    public string SaveFileName => "MessageConversation";
-    public Loader Loader => null;
-    public bool ShouldSaveUnderFolder => false;
-    public List<string> LocalExtraFiles { get; set; } = new List<string>();
-    public List<string> LocalExtraFolders { get; set; } = new List<string>();
-    public bool HasChanged { get; set; }
 
-    public MSGConversation(MessageContactInfo contact, string conversationId);
+    public MSGConversation(MessageContactInfo contact, NPC npc, string conversationId);
     public void SetCategories(List<EConversationCategory> cat);
     public void MoveToTop();
     public bool ShouldReplicate();
@@ -83,7 +80,8 @@ public class MSGConversation
     protected virtual void RenderMessage(Message m);
     public void SetEntryVisibility(bool v);
     public void SetRead(bool r);
-    public void SendMessage(Message message, bool notify = true, bool network = true);
+    public void SendDelayedMessage(Message message, float delay = 0.5f);
+    public void SendMessage(Message message, float delay = 0f, bool notify = true, bool network = true);
     public void SendMessageChain(MessageChain messages, float initialDelay = 0f, bool notify = true, bool network = true);
     public MSGConversationData GetSaveData();
     public void Load(MSGConversationData data);
@@ -94,9 +92,9 @@ public class MSGConversation
     protected void CreateResponseUI(Response r);
     protected void ClearResponseUI();
     public void SetResponseContainerVisible(bool visible);
-    public void ResponseChosen(Response r, bool network);
+    public void ResponseChosen(Response response, bool network);
     public void ClearResponses(bool network = false);
-    public SendableMessage CreateSendableMessage(string text);
+    public SendableMessage CreateSendableMessage(ResolvableText text);
     public void SendPlayerMessage(int sendableIndex, int sentIndex, bool network);
     public void SendPlayerMessage(SendableMessage message, int sentIndex, bool network);
     public void RenderPlayerMessage(SendableMessage sendable);

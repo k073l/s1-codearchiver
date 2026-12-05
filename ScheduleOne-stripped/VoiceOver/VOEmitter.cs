@@ -9,7 +9,6 @@ public class VOEmitter : MonoBehaviour
     public const float PitchVariation;
     protected float _runtimePitchMultiplier;
     protected AudioSourceController _audioSourceController;
-    protected VODatabase _defaultVODatabase;
     protected VODatabase _currentDatabase;
     protected VODatabase _defaultDatabase;
     protected float _defaultPitch;

@@ -14,12 +14,13 @@ using UnityEngine.Events;
 namespace ScheduleOne.Dialogue;
 public class DialogueHandler : MonoBehaviour
 {
-    public const float TimePerChar;
+    public const float WorldspaceDialogueDurationPerCharacter;
     public const float WorldspaceDialogueMinDuration;
     public const float WorldspaceDialogueMaxDuration;
     [Header("References")]
     public Transform LookPosition;
-    public WorldspaceDialogueRenderer WorldspaceRend;
+    [SerializeField]
+    private WorldspaceDialogueRenderer WorldspaceRend;
     [HideInInspector]
     public List<DialogueChoiceData> CurrentChoices;
     [Header("Events")]
@@ -32,13 +33,12 @@ public class DialogueHandler : MonoBehaviour
     protected List<NodeLinkData> tempLinks;
     protected bool skipNextDialogueBehaviourEnd;
     protected List<DialogueChoiceData> finalChoices;
-    private DialogueModule _genericModule;
+    private RuntimeDialogueCollection _runtimeDialogueCollection;
+    private List<string> _requiredDialogueKeys;
     private bool passChecked;
     public static Conversation ActiveDialogue { get; private set; }
     public static DialogueNodeData ActiveDialogueNode { get; private set; }
     public bool IsDialogueInProgress { get; private set; }
-    public DialogueDatabase Database { get; protected set; }
-    public List<DialogueModule> RuntimeModules { get; private set; } = new List<DialogueModule>();
     public NPC NPC { get; protected set; }
     protected DialogueCanvas canvas => Singleton<DialogueCanvas>.Instance;
 
@@ -46,11 +46,16 @@ public class DialogueHandler : MonoBehaviour
     protected virtual void Awake();
     public void Initialize(NPCData npcData);
     public void Deinitialize();
+    public string GetDialogueLine(string key);
+    public string GetDialogueLine(string key, out int variantIndex);
+    public string GetDialogueLine(string key, int variantIndex, bool fallbackToOtherVariant = true);
+    public bool DoesDialogueKeyExist(string key);
+    public bool TryGetDialogueLine(string key, out string line);
+    public void AddRequiredDialogueKey(params string[] keys);
+    private void RecheckRequiredDialogueKeys();
     public void StartDialogue(Conversation container);
     public void StartDialogue(Conversation dialogueContainer, bool enableDialogueBehaviour = true, string entryNodeLabel = "ENTRY");
     public void StartDialogue(string dialogueContainerName, bool enableDialogueBehaviour = true, string entryNodeLabel = "ENTRY");
-    public void OverrideShownDialogue(string _overrideText);
-    public void StopOverride();
     public virtual void EndDialogue();
     public void SkipNextDialogueBehaviourEnd();
     protected virtual DialogueNodeData FinalizeDialogueNode(DialogueNodeData data);
@@ -66,14 +71,14 @@ public class DialogueHandler : MonoBehaviour
     protected virtual void ChoiceCallback(string choiceLabel);
     protected virtual void DialogueCallback(string dialogueLabel);
     protected virtual void ModifyChoiceList(string dialogueLabel, ref List<DialogueChoiceData> existingChoices);
-    protected void CreateTempLink(string baseNodeGUID, string baseOptionGUID, string targetNodeGUID);
+    protected void CreateRuntimeLink(string baseNodeLabel, DialogueChoiceData choice, string targetNodeLabel);
+    protected void CreateRuntimeLink(string baseNodeLabel, string choiceGUID, string targetNodeLabel);
     private NodeLinkData GetLink(string baseChoiceOrOptionGUID);
     public virtual void Hovered();
     public virtual void Interacted();
-    public virtual void PlayReaction_Local(string key);
-    public virtual void PlayReaction_Networked(string key);
-    public virtual void PlayReaction(string key, float duration, bool network);
-    public virtual void HideWorldspaceDialogue();
-    public virtual void ShowWorldspaceDialogue(string text, float duration);
-    public virtual void ShowWorldspaceDialogue_5s(string text);
+    public void ShowWorldspaceDialogue(string dialogueKey);
+    public void ShowWorldspaceDialogue(string dialogueKey, float duration);
+    public void HideWorldspaceDialogue();
+    public void ShowRawWorldspaceText(string rawText, float duration);
+    private void ShowWorldspaceDialogueInternal(string rawText, float duration);
 }

@@ -4,6 +4,7 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Property;
 using ScheduleOne.UI.Phone.Delivery;
+using ScheduleOne.UI.Shop;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,12 +13,15 @@ namespace ScheduleOne.Delivery;
 public class DeliveryInstance
 {
     public string DeliveryID;
-    public string StoreName;
+    public string ShopCode;
     public string DestinationCode;
     public int LoadingDockIndex;
     public StringIntPair[] Items;
     public EDeliveryStatus Status;
     public int TimeUntilArrival;
+    [Obsolete]
+    [SerializeField]
+    private string StoreName;
     [NonSerialized]
     [CodegenExclude]
     public UnityEvent onDeliveryCompleted;
@@ -30,8 +34,9 @@ public class DeliveryInstance
     [CodegenExclude]
     public LoadingDock LoadingDock => Destination.LoadingDocks[LoadingDockIndex];
 
-    public DeliveryInstance(string deliveryID, string storeName, string destinationCode, int loadingDockIndex, StringIntPair[] items, EDeliveryStatus status, int timeUntilArrival);
+    public DeliveryInstance(string deliveryID, string shopCode, string destinationCode, int loadingDockIndex, StringIntPair[] items, EDeliveryStatus status, int timeUntilArrival);
     public DeliveryInstance();
+    public void ConvertLegacyName();
     public int GetTimeStatus();
     public void SetStatus(EDeliveryStatus status);
     public void AddItemsToDeliveryVehicle();

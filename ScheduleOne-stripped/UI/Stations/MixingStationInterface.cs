@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Effects;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.ObjectScripts;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.PlayerTasks.Tasks;
@@ -15,6 +16,14 @@ using UnityEngine.UI;
 namespace ScheduleOne.UI.Stations;
 public class MixingStationInterface : StationInterface<MixingStationInterface>
 {
+    private enum EMixingStationString
+    {
+        InsertItems,
+        MixingInProgress,
+        CollectOutput,
+        UnknownOutput
+    }
+
     [Header("Prefabs")]
     public StationRecipeEntry RecipeEntryPrefab;
     [Header("References")]
@@ -33,6 +42,9 @@ public class MixingStationInterface : StationInterface<MixingStationInterface>
     public Button BeginButton;
     public RectTransform ProductHint;
     public RectTransform MixerHint;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EMixingStationString> _localizedStrings;
     public MixingStation Station { get; protected set; }
 
     protected override void Awake();

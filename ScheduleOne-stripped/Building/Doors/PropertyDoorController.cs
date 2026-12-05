@@ -1,4 +1,6 @@
 using ScheduleOne.Doors;
+using ScheduleOne.Interaction;
+using ScheduleOne.Law;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Police;
 using ScheduleOne.Property;

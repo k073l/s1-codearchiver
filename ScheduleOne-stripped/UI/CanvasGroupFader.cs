@@ -13,6 +13,7 @@ public class CanvasGroupFader : MonoBehaviour
     private CanvasGroup _canvasGroup;
     private Coroutine _fadeRoutine;
     private void Awake();
+    private void OnDestroy();
     public void FadeTo(float targetAlpha);
     public void FadeTo(float targetAlpha, float duration);
 }

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,7 +29,7 @@ public class MessageBubble : MonoBehaviour
     [SerializeField]
     protected Image bubble;
     [SerializeField]
-    protected Text content;
+    protected TextMeshProUGUI content;
     [SerializeField]
     protected Image triangle_Left;
     [SerializeField]

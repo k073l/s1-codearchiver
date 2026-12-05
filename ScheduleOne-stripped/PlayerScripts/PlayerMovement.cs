@@ -92,7 +92,7 @@ public class PlayerMovement : PlayerSingleton<PlayerMovement>
     public bool IsJumping { get; private set; }
     public float TimeAirborne { get; private set; }
     public float TimeGrounded { get; private set; }
-    public bool IsGrounded { get; private set; } = true;
+    public bool IsGrounded => Player.IsGrounded;
     public bool IsCrouched { get; private set; }
     public float StandingScale { get; private set; } = 1f;
     public bool IsRagdolled { get; private set; }
@@ -113,7 +113,6 @@ public class PlayerMovement : PlayerSingleton<PlayerMovement>
     private void Move();
     private void ClampMovement();
     private float GetSurfaceAngle();
-    private bool GetIsGrounded();
     public void Teleport(Vector3 position, Quaternion rotation, bool alignFeetToPosition = false);
     public unsafe void Teleport(Vector3 position, bool alignFeetToPosition = false);
     public void SetResidualVelocity(Vector3 dir, float force, float time);

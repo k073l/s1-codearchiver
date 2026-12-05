@@ -10,6 +10,7 @@ using FishNet.Object.Delegating;
 using FishNet.Object.Synchronizing;
 using FishNet.Object.Synchronizing.Internal;
 using FishNet.Serializing;
+using FishNet.Serializing.Generated;
 using FishNet.Transporting;
 using ScheduleOne.Core.Avatar;
 using ScheduleOne.DevUtilities;
@@ -29,7 +30,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScheduleOne.Employees;
-public class Employee : NPC
+public abstract class Employee : NPC
 {
     public class NoWorkReason
     {
@@ -119,14 +120,14 @@ public class Employee : NPC
     public void SetIsPaid();
     public override bool ShouldSave();
     public override NPCData GetNPCData();
-    public virtual EmployeeHome GetHome();
+    public abstract EmployeeHome GetHome();
     public bool IsPayAvailable();
     public void RemoveDailyWage();
     public virtual bool GetWorkIssue(out Conversation notWorkingReason);
     public virtual void SetIdle(bool idle);
     protected void LeavePropertyAndDespawn();
     [ObserversRpc(RunLocally = true)]
-    public void SubmitNoWorkReason(string reason, string fix, int priority = 0);
+    public void SubmitNoWorkReason(EWorkIssue issue, EWorkIssueFix fix, int priority = 0);
     private bool ShouldShowNoWorkDialogue(bool enabled);
     private void OnNotWorkingDialogue();
     private bool ShouldShowFireDialogue(bool enabled);
@@ -155,9 +156,9 @@ public class Employee : NPC
     private void RpcWriter___Observers_ReceiveFire_2166136261();
     private void RpcLogic___ReceiveFire_2166136261();
     private void RpcReader___Observers_ReceiveFire_2166136261(PooledReader PooledReader0, Channel channel);
-    private void RpcWriter___Observers_SubmitNoWorkReason_15643032(string reason, string fix, int priority = 0);
-    public void RpcLogic___SubmitNoWorkReason_15643032(string reason, string fix, int priority = 0);
-    private void RpcReader___Observers_SubmitNoWorkReason_15643032(PooledReader PooledReader0, Channel channel);
+    private void RpcWriter___Observers_SubmitNoWorkReason_3103808279(EWorkIssue issue, EWorkIssueFix fix, int priority = 0);
+    public void RpcLogic___SubmitNoWorkReason_3103808279(EWorkIssue issue, EWorkIssueFix fix, int priority = 0);
+    private void RpcReader___Observers_SubmitNoWorkReason_3103808279(PooledReader PooledReader0, Channel channel);
     public override bool ReadSyncVar___ScheduleOne_002EEmployees_002EEmployee(PooledReader PooledReader0, uint UInt321, bool Boolean2);
     protected override void Awake_UserLogic_ScheduleOne_002EEmployees_002EEmployee_Assembly_002DCSharp_002Edll();
 }

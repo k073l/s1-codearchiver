@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.ObjectScripts;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.PlayerTasks;
@@ -10,11 +11,23 @@ using ScheduleOne.UI.Items;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI.Stations;
 public class PackagingStationCanvas : StationInterface<PackagingStationCanvas>
 {
+    public enum EPackagingStationString
+    {
+        Pack,
+        Unpack,
+        InsertProductAndPackagingIntoSlots,
+        ThisPackagingTypeRequiresXProduct,
+        OutputSlotIsFull,
+        InsertPackagedProductIntoOutput,
+        UnpackagedItemsWontFit
+    }
+
     public bool ShowHintOnOpen;
     public bool ShowShiftClickHint;
     public PackagingStation.EMode CurrentMode;
@@ -27,6 +40,13 @@ public class PackagingStationCanvas : StationInterface<PackagingStationCanvas>
     public Button BeginButton;
     public Animation ModeAnimation;
     public TextMeshProUGUI ButtonLabel;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EPackagingStationString> _localizedStrings;
+    [SerializeField]
+    private LocalizedString _quickMoveHint;
+    [SerializeField]
+    private LocalizedString _taskInteractionHint;
     public PackagingStation Station { get; protected set; }
 
     protected override void Awake();

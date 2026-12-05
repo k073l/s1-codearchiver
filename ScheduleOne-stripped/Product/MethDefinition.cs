@@ -17,9 +17,11 @@ public class MethDefinition : ProductDefinition
     public MethAppearanceSettings AppearanceSettings { get; private set; }
 
     public override ItemInstance GetDefaultInstance(int quantity = 1);
-    public void Initialize(List<Effect> properties, List<EDrugType> drugTypes, MethAppearanceSettings _appearance);
+    public override void ValidateDefinition();
+    public void Initialize(string name, string id, List<Effect> properties, List<EDrugType> drugTypes, MethAppearanceSettings _appearance);
     public override ProductData GetSaveData();
     public override void GenerateAppearanceSettings();
     private void ApplyAppearanceSettings();
+    public override void DestroyRuntimeAssets();
     public static MethAppearanceSettings GetAppearanceSettings(List<Effect> properties);
 }

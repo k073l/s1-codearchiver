@@ -97,6 +97,8 @@ public class VisionCone : NetworkBehaviour
     protected float effectiveRange => 25f * RangeMultiplier;
 
     public override void Awake();
+    protected virtual void OnDestroy();
+    private void PlayerSpawned(Player plr);
     private void OnEnable();
     private void OnDisable();
     protected virtual void VisionUpdate();

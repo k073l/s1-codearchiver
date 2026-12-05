@@ -10,6 +10,5 @@ public class EmployeeLoader : NPCLoader
 {
     public override string NPCType => typeof(EmployeeData).Name;
 
-    public override void Load(DynamicSaveData saveData);
     protected virtual Employee CreateAndLoadEmployee(DynamicSaveData saveData);
 }

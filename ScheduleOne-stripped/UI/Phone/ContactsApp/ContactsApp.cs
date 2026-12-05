@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using ScheduleOne.Cartel;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Map;
 using ScheduleOne.NPCs;
 using ScheduleOne.UI.Relations;
 using ScheduleOne.Variables;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -26,6 +28,7 @@ public class ContactsApp : App<ContactsApp>
 
     public EMapRegion SelectedRegion;
     private Dictionary<EMapRegion, RegionUI> RegionDict;
+    private static readonly Color32 EmphasisGreenColor;
     [Header("References")]
     public PinchableScrollRect ScrollRect;
     public RectTransform CirclesContainer;
@@ -39,16 +42,22 @@ public class ContactsApp : App<ContactsApp>
     public RectTransform RegionSelectionIndicator;
     public RectTransform InfluenceContainer;
     public Slider InfluenceSlider;
-    public Text InfluenceCountLabel;
+    public TextMeshProUGUI InfluenceCountLabel;
     public RectTransform UnlockRegionSliderNotch;
-    public Text InfluenceText;
+    [SerializeField]
+    private SmartLocalizeStringEvent _cartelRegionInfluence;
     public RectTransform LowerContainer;
     public RectTransform HorizontalScrollbarRectTransform;
     public RectTransform RegionLockedContainer;
     public RectTransform RegionLocked_Rank;
+    [SerializeField]
+    private SmartLocalizeStringEvent _regionUnlockRankHint;
     public RectTransform RegionLocked_CartelInfluence;
-    public Text RegionLocked_CartelInfluence_Text;
     public RectTransform RegionLocked_Unavailable;
+    [SerializeField]
+    private SmartLocalizeStringEvent _regionUnlockInfluenceHint;
+    [SerializeField]
+    private SmartLocalizeStringEvent _regionUnavailableDueToTruce;
     [Header("Prefabs")]
     public GameObject ConnectionPrefab;
     [Header("Custom UI")]

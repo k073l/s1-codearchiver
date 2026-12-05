@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.ObjectScripts;
 using ScheduleOne.PlayerTasks;
 using ScheduleOne.StationFramework;
@@ -12,6 +13,13 @@ using UnityEngine.UI;
 namespace ScheduleOne.UI.Stations;
 public class ChemistryStationInterface : StationInterface<ChemistryStationInterface>
 {
+    private enum EChemistryStationString
+    {
+        InsertIngredientsAndSelectRecipe,
+        OutputSlotDoesNotHaveEnoughSpace,
+        CookingInProgress
+    }
+
     public List<StationRecipe> Recipes;
     [Header("Prefabs")]
     public StationRecipeEntry RecipeEntryPrefab;
@@ -26,6 +34,9 @@ public class ChemistryStationInterface : StationInterface<ChemistryStationInterf
     public RectTransform RecipeContainer;
     public RectTransform CookingInProgressContainer;
     public StationRecipeEntry InProgressRecipeEntry;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<EChemistryStationString> _localizedStrings;
     private List<StationRecipeEntry> recipeEntries;
     private StationRecipeEntry selectedRecipe;
     public ChemistryStation ChemistryStation { get; protected set; }

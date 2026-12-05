@@ -9,6 +9,7 @@ using FishNet.Object.Synchronizing.Internal;
 using FishNet.Serializing;
 using FishNet.Transporting;
 using ScheduleOne.EntityFramework;
+using ScheduleOne.Interaction;
 using ScheduleOne.Management;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Storage;

@@ -18,7 +18,6 @@ using ScheduleOne.GameTime;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Levelling;
 using ScheduleOne.Messaging;
-using ScheduleOne.Money;
 using ScheduleOne.NPCs;
 using ScheduleOne.NPCs.Framework;
 using ScheduleOne.NPCs.Relation;
@@ -52,7 +51,6 @@ public class Supplier : NPC
     public const int MeetupCooldown;
     public const int DeaddropWaitPerItem;
     public const int DeaddropMaxWait;
-    public const int DeaddropItemLimit;
     public const float MeetingEndDistance;
     public const float DeliveryRelationshipRequirement;
     public static Color32 SupplierLabelColor;
@@ -126,6 +124,7 @@ public class Supplier : NPC
     public override void Load(ScheduleOne.Persistence.Datas.NPCData data, string containerPath);
     public override void Load(DynamicSaveData dynamicData, ScheduleOne.Persistence.Datas.NPCData npcData);
     private void MeetupOrderCompleted(float spend);
+    public string GetUnlockHint();
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();
     public override void NetworkInitializeIfDisabled();

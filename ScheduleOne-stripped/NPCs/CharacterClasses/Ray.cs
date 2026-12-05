@@ -3,9 +3,9 @@ using FishNet;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Dialogue;
 using ScheduleOne.Levelling;
+using ScheduleOne.Messaging;
 using ScheduleOne.Persistence;
 using ScheduleOne.Property;
-using ScheduleOne.UI.Phone.Messages;
 using ScheduleOne.Variables;
 using UnityEngine;
 using UnityEngine.Events;
@@ -13,6 +13,7 @@ using UnityEngine.Events;
 namespace ScheduleOne.NPCs.CharacterClasses;
 public class Ray : NPC
 {
+    private const string ManorAvailableDialogueKey;
     public Conversation GreetingDialogue;
     public string GreetedVariable;
     public string IntroductionMessage;

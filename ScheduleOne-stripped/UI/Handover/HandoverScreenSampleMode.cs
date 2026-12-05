@@ -16,8 +16,8 @@ public class HandoverScreenSampleMode : HandoverScreenMode
     protected override void OnHandoverItemsChanged(List<ItemInstance> items);
     private void Refresh();
     private float GetSuccessChance();
-    private bool GetError(out string errorMessage);
-    private bool GetWarning(out string warningMessage);
+    private bool GetError(out EHandoverProblem error);
+    private bool GetWarning(out EHandoverProblem warning);
     public override void Submit();
     public override void Cancel();
 }

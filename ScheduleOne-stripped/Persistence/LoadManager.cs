@@ -3,13 +3,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using FishNet;
 using FishNet.Authenticating;
 using FishNet.Component.Scenes;
-using FishNet.Managing;
 using FishNet.Transporting;
 using FishNet.Transporting.Multipass;
 using FishNet.Transporting.Tugboat;
+using FishNet.Transporting.UTP;
 using FishNet.Transporting.Yak;
 using FishySteamworks;
 using Pathfinding;
@@ -29,6 +30,10 @@ using ScheduleOne.Tools;
 using ScheduleOne.UI;
 using ScheduleOne.UI.MainMenu;
 using ScheduleOne.UI.Phone;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
+using Unity.Services.Relay;
+using Unity.Services.Relay.Models;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -36,17 +41,6 @@ using UnityEngine.SceneManagement;
 namespace ScheduleOne.Persistence;
 public class LoadManager : PersistentSingleton<LoadManager>
 {
-    public enum ELoadStatus
-    {
-        None,
-        LoadingScene,
-        Initializing,
-        LoadingData,
-        SpawningPlayer,
-        WaitingForHost,
-        WaitingForAuth
-    }
-
     private enum EAuthOutcome
     {
         Waiting,
@@ -58,6 +52,7 @@ public class LoadManager : PersistentSingleton<LoadManager>
     public const bool DEBUG;
     public const float LOAD_ERROR_TIMEOUT;
     public const float NETWORK_TIMEOUT;
+    private const string RelayConnectionType;
     public static List<string> LoadHistory;
     public static SaveInfo[] SaveGames;
     public static SaveInfo LastPlayedGame;
@@ -72,7 +67,8 @@ public class LoadManager : PersistentSingleton<LoadManager>
     public UnityEvent onPreLoad;
     public UnityEvent onLoadComplete;
     public UnityEvent onSaveInfoLoaded;
-    private static List<IStaggeredReplicator> staggeredReplicators;
+    private bool _queuedPopup;
+    private MainMenuPopup.EMainMenuPopupType _queuedPopupType;
     public string DefaultTutorialSaveFolder => Path.Combine(Application.streamingAssetsPath, "DefaultTutorialSave");
     public bool IsInGameScene { get; }
     public bool IsGameLoaded { get; protected set; }
@@ -84,9 +80,10 @@ public class LoadManager : PersistentSingleton<LoadManager>
     public SaveInfo ActiveSaveInfo { get; private set; }
     public SaveInfo StoredSaveInfo { get; private set; }
 
+    public event Action<string> OnJoinCodeGenerated;
     public static event Action onLoadConfigurations;
-    protected override void Awake();
     protected override void Start();
+    private void OnUserSaveFolderInitialized();
     private void Bananas();
     private void InitializeItemLoaders();
     private void InitializeObjectLoaders();
@@ -98,16 +95,19 @@ public class LoadManager : PersistentSingleton<LoadManager>
     public BuildableItemLoader GetObjectLoader(string objectType);
     public LegacyNPCLoader GetLegacyNPCLoader(string npcType);
     public NPCLoader GetNPCLoader(string npcType);
-    public string GetLoadStatusText();
-    public void StartGame(SaveInfo info, bool allowLoadStacking = false, bool allowSaveBackup = true);
+    public void StartGame(SaveInfo info, bool useTugboat = false);
+    private async Task<string> SetupUnityRelay(string connectionType);
     public void LoadTutorialAsClient();
-    public void LoadAsClient(string steamId64);
+    private void InvokeOnLoadComplete();
+    public void StartWaitForHostToLoad();
+    public void JoinGame(string joinCode);
+    private async Task<JoinAllocation> GetRelayAsClient(string joinCode, string connectionType);
     private void StartLoadErrorAutosubmit();
-    public void SetWaitingForHostLoad();
-    public void LoadLastSave();
     private static void CleanUp();
-    public void ExitToMenu(SaveInfo autoLoadSave = null, MainMenuPopup.Data mainMenuPopup = null, bool preventLeaveLobby = false);
+    public void QueueMainMenuPopup(MainMenuPopup.EMainMenuPopupType type);
+    public void ExitToMenuAndLoadSave(SaveInfo saveInfo, bool stayInLobby = false);
+    public void ExitToMenu(bool stayInLobby = false);
+    private void ExitToMenu(SaveInfo autoLoadSave = null, bool stayInLobby = false);
     public static bool TryLoadSaveInfo(string saveFolderPath, int saveSlotIndex, out SaveInfo saveInfo, bool requireGameFile = false);
     public void RefreshSaveInfo();
-    public void AddStaggeredReplicator(IStaggeredReplicator replicator);
 }

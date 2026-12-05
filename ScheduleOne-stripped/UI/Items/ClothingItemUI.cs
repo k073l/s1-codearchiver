@@ -12,6 +12,7 @@ public class ClothingItemUI : ItemUI
     private ClothingConfiguration _clothingConfiguration;
     public override void Setup(ItemInstance item);
     public override void Destroy();
+    private void OnDestroy();
     private void OnClothingConfigChanged(BaseConfiguration config);
     public override void UpdateUI();
 }

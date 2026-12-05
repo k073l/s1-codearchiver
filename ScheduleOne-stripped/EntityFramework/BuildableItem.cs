@@ -13,18 +13,20 @@ using FishNet.Serializing;
 using FishNet.Transporting;
 using ScheduleOne.Building;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Interaction;
 using ScheduleOne.ItemFramework;
-using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.PlayerScripts;
+using ScheduleOne.Product;
 using ScheduleOne.Property;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.EntityFramework;
 [RequireComponent(typeof(PredictedSpawn))]
-public abstract class BuildableItem : NetworkBehaviour, IGUIDRegisterable, ISaveable
+public abstract class BuildableItem : NetworkBehaviour, IGUIDRegisterable
 {
     public enum EOutlineColor
     {
@@ -80,10 +82,13 @@ public abstract class BuildableItem : NetworkBehaviour, IGUIDRegisterable, ISave
     protected virtual ScheduleOne.Property.Property GetProperty(Transform searchTransform = null);
     public virtual string GetManagementName();
     public virtual string GetDefaultManagementName();
-    public virtual void InitializeSaveable();
+    public virtual LocalizedString GetDefaultManagementLocalizedString();
     public override void OnSpawnServer(NetworkConnection connection);
     public override void OnStartClient();
     protected abstract void SendInitializationToClient(NetworkConnection conn);
+    [Server]
+    protected virtual void SendDataToClient(NetworkConnection conn);
+    private bool HasClientReceivedPrerequisiteData(NetworkConnection conn);
     protected abstract void SendInitializationToServer();
     protected void InitializeBuildableItem(ItemInstance instance, string GUID, string parentPropertyCode);
     public bool CanBePickedUp(out string reason);
@@ -104,8 +109,6 @@ public abstract class BuildableItem : NetworkBehaviour, IGUIDRegisterable, ISave
     public virtual void SetCulled(bool culled);
     public virtual DynamicSaveData GetSaveData();
     public virtual BuildableItemData GetBaseData();
-    public string GetSaveString();
-    public virtual List<string> WriteData(string parentFolderPath);
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();
     public override void NetworkInitializeIfDisabled();

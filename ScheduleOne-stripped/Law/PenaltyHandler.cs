@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using ScheduleOne.Core.Items.Framework;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Money;
 using UnityEngine;
@@ -21,5 +22,5 @@ public static class PenaltyHandler
     public const float THEFT_FINE;
     public const float BRANDISHING_FINE;
     public const float DISCHARGE_FIREARM_FINE;
-    public static List<string> ProcessCrimeList(Dictionary<Crime, int> crimes);
+    public static PenaltyResult ProcessCrimes(Dictionary<Crime, int> crimes);
 }

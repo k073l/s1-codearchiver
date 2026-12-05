@@ -112,7 +112,7 @@ public abstract class GrowContainer : GridItem, IUsable, ITransitEntity
     public NetworkObject PlayerUserObject {[CompilerGenerated]
         get; [CompilerGenerated]
         set; }
-    public string Name => base.ItemInstance.Name;
+    public string Name => GetManagementName();
     public List<ItemSlot> InputSlots { get; set; } = new List<ItemSlot>();
     public List<ItemSlot> OutputSlots { get; set; } = new List<ItemSlot>();
     public Transform LinkOrigin => _uiPoint;
@@ -148,7 +148,8 @@ public abstract class GrowContainer : GridItem, IUsable, ITransitEntity
     [ObserversRpc]
     [TargetRpc]
     private void SetSoilData_Client(NetworkConnection conn, string soilID, float amount, int uses);
-    protected virtual void RefreshSoilVisuals();
+    protected virtual void RefreshSoilTransform();
+    protected virtual void RefreshSoilMaterial();
     protected virtual void ClearSoil();
     public bool IsSoilAllowed(SoilDefinition soil);
     protected virtual Material GetSoilMaterial();

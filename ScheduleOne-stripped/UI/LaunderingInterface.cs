@@ -43,6 +43,8 @@ public class LaunderingInterface : MonoBehaviour
     [SerializeField]
     protected TextMeshProUGUI insufficientCashLabel;
     [SerializeField]
+    protected TextMeshProUGUI _atCapacityLabel;
+    [SerializeField]
     protected RectTransform entryContainer;
     [SerializeField]
     protected RectTransform noEntries;
@@ -54,6 +56,8 @@ public class LaunderingInterface : MonoBehaviour
     protected MonoState mainState;
     [SerializeField]
     protected MonoState amountSelectorState;
+    [SerializeField]
+    private TextMeshProUGUI _propertyLabel;
     [Header("Prefabs")]
     [SerializeField]
     protected GameObject timelineNotchPrefab;

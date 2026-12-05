@@ -14,6 +14,7 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
 using ScheduleOne.Interaction;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Law;
 using ScheduleOne.Money;
 using ScheduleOne.Networking;
 using ScheduleOne.NPCs.Framework;
@@ -32,6 +33,8 @@ public class NPCInventory : NetworkBehaviour, IItemSlotOwner
     [Header("References")]
     [SerializeField]
     private InteractableObject _interactable;
+    [SerializeField]
+    private Collider _pickpocketCollider;
     [Header("Testing")]
     [SerializeField]
     private ItemDefinition[] DebugItems;

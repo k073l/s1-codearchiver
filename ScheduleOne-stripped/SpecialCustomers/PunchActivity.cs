@@ -27,7 +27,7 @@ public class PunchActivity : SpecialCustomerActivity
 
     public override void Evaluate();
     protected override void OnRun(List<SpecialCustomer> npcs);
-    private void OnBehaviourEnd(string npc, string activity);
+    private void OnBehaviourEnd(string npcId, string activity);
     public override bool CanStart();
     public override bool IsValidParticipant(SpecialCustomer specialCustomer);
     private bool HasAnyNPCInSight(SpecialCustomer specialCustomer);

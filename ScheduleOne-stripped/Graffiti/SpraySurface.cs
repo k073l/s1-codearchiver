@@ -49,6 +49,7 @@ public class SpraySurface : NetworkBehaviour
 
     public override void Awake();
     protected override void OnValidate();
+    private void OnDestroy();
     private void ResizeProjector();
     public bool CanBeEdited(bool checkEditor);
     public bool CanUndo();

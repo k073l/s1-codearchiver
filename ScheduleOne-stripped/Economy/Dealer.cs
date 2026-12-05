@@ -32,6 +32,7 @@ using ScheduleOne.Product;
 using ScheduleOne.Product.Packaging;
 using ScheduleOne.Quests;
 using ScheduleOne.UI;
+using ScheduleOne.UI.Phone.Messages;
 using ScheduleOne.VoiceOver;
 using UnityEngine;
 using UnityEngine.Events;
@@ -140,6 +141,8 @@ public class Dealer : NPC, IItemSlotOwner
     public virtual void CompletedDeal();
     [ServerRpc(RequireOwnership = false)]
     public void SubmitPayment(float payment);
+    public string GetUnlockHint();
+    [Button]
     public void TryRobDealer();
     public List<Tuple<ProductDefinition, EQuality, int>> GetOrderableProducts(EQuality minQuality);
     public int GetOrderableProductQuantity(string productID, EQuality minQuality, EQuality maxQuality);

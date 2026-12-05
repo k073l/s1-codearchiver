@@ -1,5 +1,6 @@
 using System;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.ObjectScripts;
 using ScheduleOne.PlayerTasks;
 using ScheduleOne.StationFramework;
@@ -11,6 +12,18 @@ using UnityEngine.UI;
 namespace ScheduleOne.UI.Stations;
 public class LabOvenCanvas : StationInterface<LabOvenCanvas>
 {
+    private enum ELabOvenString
+    {
+        Begin,
+        Collect,
+        CookingInProgress,
+        ReadyToCollectProduct,
+        NotEnoughSpaceInOutputSlot,
+        ReadyToBeginCooking,
+        IngredientIsNotCookable,
+        PlaceCookableItemInIngredientSlot
+    }
+
     [Header("References")]
     public ItemSlotUI IngredientSlotUI;
     public ItemSlotUI OutputSlotUI;
@@ -22,6 +35,9 @@ public class LabOvenCanvas : StationInterface<LabOvenCanvas>
     public Image IngredientIcon;
     public Image ProgressImg;
     public Image ProductIcon;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<ELabOvenString> _localizedStrings;
     public LabOven Oven { get; protected set; }
 
     protected override void Awake();

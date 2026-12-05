@@ -12,6 +12,7 @@ using FishNet.Object.Synchronizing.Internal;
 using FishNet.Serializing;
 using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Persistence;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.State;
@@ -19,6 +20,7 @@ using ScheduleOne.UI;
 using ScheduleOne.UI.SleepMessage;
 using ScheduleOne.Variables;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.GameTime;
 public class SleepController : NetworkSingleton<SleepController>
@@ -36,6 +38,16 @@ public class SleepController : NetworkSingleton<SleepController>
     [Header("References")]
     [SerializeField]
     private MonoStateMachine _sleepingState;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _waitingForHostLocalized;
+    [SerializeField]
+    private LocalizedString _cantSleepBeforeTimeLocalized;
+    [Header("Testing (Editor Only)")]
+    [SerializeField]
+    private bool _autoSleepAtEndOfDay;
+    [SerializeField]
+    private bool _skipSleepEvents;
     [CompilerGenerated]
     [SyncVar( /*Could not decode attribute arguments.*/)]
     [HideInInspector]
@@ -48,6 +60,7 @@ public class SleepController : NetworkSingleton<SleepController>
     public MonoStateMachine SleepingState => _sleepingState;
     public EPhase CurrentPhase { get; private set; }
     public bool IsSleepInProgress => CurrentPhase != EPhase.None;
+    public string CantSleepBeforeTimeLocalizedString => _cantSleepBeforeTimeLocalized.GetLocalizedString();
     private bool IsHostReadyToProceed {[CompilerGenerated]
         get; [CompilerGenerated]
         set; }

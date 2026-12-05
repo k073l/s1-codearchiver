@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using FishNet.Connection;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Interaction;
@@ -12,6 +13,7 @@ public class Draggable : MonoBehaviour, IGUIDRegisterable
 {
     public const float DraggableInteractionRange;
     public const float PositionDeltaToDropDraggable;
+    private const float DelayBeforeInterpolationOff;
     [Header("Settings")]
     [Range(0.5f, 2f)]
     public float HoldDistanceMultiplier;
@@ -19,6 +21,10 @@ public class Draggable : MonoBehaviour, IGUIDRegisterable
     public float DragForceMultiplier;
     [Range(0.1f, 2f)]
     public float ThrowForceMultiplier;
+    [SerializeField]
+    protected RigidbodyInterpolation _defaultInterpolation;
+    [SerializeField]
+    protected RigidbodyInterpolation _draggingInterpolation;
     [Header("References")]
     protected Rigidbody _rigidbody;
     protected InteractableObject _interactable;
@@ -28,6 +34,7 @@ public class Draggable : MonoBehaviour, IGUIDRegisterable
     private Player _currentDragger;
     private float _timeOnLastDragStop;
     private CollisionDetectionMode _defaultCollisionDetectionMode;
+    private Coroutine _interpolationCoroutine;
     public bool IsBeingDragged => (Object)(object)CurrentDragger != (Object)null;
     public Player CurrentDragger { get; protected set; }
     public Guid GUID { get; protected set; }
@@ -51,4 +58,5 @@ public class Draggable : MonoBehaviour, IGUIDRegisterable
     public void SetTransformData(Vector3 position, Quaternion rotation);
     public void SetVelocity(Vector3 velocity);
     public void SetRigidbody(Rigidbody rb);
+    private void SetInterpolationEnabled(RigidbodyInterpolation interpolation, float delay = 0f);
 }

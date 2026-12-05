@@ -18,6 +18,7 @@ public class FinalizeLabOven : Task
     private LabOvenHammer hammer;
     private int impactCount;
     private float timeSinceLastImpact;
+    public override string TaskId => "finalize_lab_oven";
     public LabOven Oven { get; private set; }
 
     public FinalizeLabOven(LabOven oven);

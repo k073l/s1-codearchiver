@@ -9,6 +9,7 @@ public class ProximityCircle : MonoBehaviour
     private bool enabledThisFrame;
     private Material materialInstance;
     private void Awake();
+    private void OnDestroy();
     private void LateUpdate();
     public void SetRadius(float rad);
     public void SetAlpha(float alpha);

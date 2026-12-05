@@ -62,9 +62,11 @@ public class VehicleAgent : MonoBehaviour
     private const float KinematicModeSpeedMultiplier;
     private static readonly string[] KinematicModeObstacleLayers;
     private const float WheelSweepSphereCastRadius;
+    private const int CastHitBufferSize;
     private const float MaxReverseDuration;
     private const float DestinationDistanceSlowThreshold;
     private const float DestinationArrivalThreshold;
+    private static readonly string[] WheelSweepCollisionLayers;
     public bool DEBUG_MODE;
     public DriveFlags Flags;
     [Header("Seekers")]
@@ -143,6 +145,7 @@ public class VehicleAgent : MonoBehaviour
     protected SpeedZone currentSpeedZone;
     private LayerMask _groundMask;
     private LayerMask _kinematicModeObstacleLayerMask;
+    private LayerMask _wheelSweepCollisionMask;
     protected LandVehicle vehicle;
     protected float wheelbase;
     protected float wheeltrack;
@@ -153,7 +156,11 @@ public class VehicleAgent : MonoBehaviour
     private float wheelBottomOffset;
     protected float targetSpeed;
     protected float targetSteerAngle_Normalized;
-    protected float lateralOffset;
+    private static readonly RaycastHit[] _castHitBuffer;
+    private bool _frontSweepCached;
+    private float _frontSweepCachedDistance;
+    private float _frontSweepHitDist_FL;
+    private float _frontSweepHitDist_FR;
     protected PathSmoothingUtility.SmoothedPath path;
     private float timeOnLastNavigationCall;
     private float sweepTestFailedTime;
@@ -166,7 +173,6 @@ public class VehicleAgent : MonoBehaviour
     public Vector3 TargetLocation { get; protected set; } = Vector3.zero;
     protected float sampleStepSize => Mathf.Lerp(sampleStepSizeMin, sampleStepSizeMax, Mathf.Clamp01(vehicle.Speed_Kmh / vehicle.TopSpeed));
     protected float turnSpeedReductionRange => Mathf.Lerp(turnSpeedReductionMinRange, turnSpeedReductionMaxRange, Mathf.Clamp(vehicle.Speed_Kmh / vehicle.TopSpeed, 0f, 1f));
-    private LayerMask _wheelSweepCollisionMask => sensor_FM.checkMask;
     protected float maxSteerAngle => vehicle.ActualMaxSteeringAngle;
     private Vector3 frontOfVehiclePosition => ((Component)this).transform.position + ((Component)this).transform.forward * vehicleLength / 2f;
     public bool NavigationCalculationInProgress => navigationCalculationRoutine != null;
@@ -180,12 +186,11 @@ public class VehicleAgent : MonoBehaviour
     protected void LateUpdate();
     protected void UpdateKinematic(float deltaTime);
     private Vector3 GetAxleGroundHit(bool front);
-    private void UpdateSweep();
+    private void UpdateSweep(float tick);
     private void UpdateSpeedReduction();
     private void UpdatePursuitMode();
     private void UpdateStuckDetection();
     private void CheckDistanceFromPath();
-    private void UpdateOvertaking();
     protected virtual void RefreshSpeedZone();
     protected virtual void UpdateSpeed();
     protected void UpdateSteering();
@@ -194,13 +199,14 @@ public class VehicleAgent : MonoBehaviour
     private void EndDriving();
     public void StopNavigating();
     public void RecalculateNavigation();
-    public bool GetWheelSweepCollision(ESweepType sweep, float steerAngle, bool reverse, out float hitDistance, out RaycastHit hit);
+    private float GetObstacleDetectionRange();
+    private void GetFrontSweepDistances(float requiredDistance, out float hitDist_FL, out float hitDist_FR);
+    public bool GetWheelSweepCollision(ESweepType sweep, float steerAngle, bool reverse, out float hitDistance, out RaycastHit hit, float maxDistance = float.MaxValue);
     public void StartReverse();
     public IEnumerator Reverse();
     private void StopReversing();
     public bool IsOnVehicleGraph();
     private float GetDistanceFromVehicleGraph();
-    private Vector3 GetPathLateralDirection();
     private bool GetForwardObstacle(float range, LayerMask layers, out Vector3 hitPoint, out float hitDistance);
     public bool GetIsStuck();
 }

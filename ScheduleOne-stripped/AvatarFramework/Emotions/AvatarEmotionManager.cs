@@ -14,6 +14,8 @@ public class AvatarEmotionManager : MonoBehaviour
     public const float MAX_UPDATE_DISTANCE_SQR;
     [Header("Settings")]
     public List<AvatarEmotionPreset> EmotionPresetList;
+    [SerializeField]
+    private string DefaultEmotion;
     [Header("References")]
     public Avatar Avatar;
     public EyeController EyeController;

@@ -7,7 +7,6 @@ namespace ScheduleOne.UI.Management;
 public class MushroomBedConfigPanel : ConfigPanel
 {
     [Header("References")]
-    public ItemFieldUI SpawnUI;
     public ItemFieldUI Additive1UI;
     public ItemFieldUI Additive2UI;
     public ItemFieldUI Additive3UI;

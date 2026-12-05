@@ -15,7 +15,7 @@ public class HandoverScreenCustomerInfoPanel : MonoBehaviour
     public RectTransform AddictionContainer;
     public Scrollbar AdditionScrollbar;
     public Image StandardsStar;
-    public TextMeshProUGUI StandardsLabel;
+    public TextMeshProUGUI ExpectedQuality;
     public TextMeshProUGUI FavouriteDrugLabel;
     public TextMeshProUGUI EffectsLabel;
     public void Open(Customer customer);

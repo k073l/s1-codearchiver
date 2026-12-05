@@ -3,12 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using ScheduleOne.Audio;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.State;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace ScheduleOne.UI;
@@ -29,29 +32,33 @@ public class ATMInterface : MonoBehaviour
     [SerializeField]
     protected RectTransform menuScreen;
     [SerializeField]
-    protected Text menu_TitleText;
+    protected SmartLocalizeStringEvent _titleLabel;
     [SerializeField]
     protected Button menu_DepositButton;
     [SerializeField]
     protected Button menu_WithdrawButton;
     [Header("Top bar")]
     [SerializeField]
-    protected Text depositLimitText;
+    protected TextMeshProUGUI depositLimitText;
     [SerializeField]
-    protected Text onlineBalanceText;
+    protected TextMeshProUGUI onlineBalanceText;
     [SerializeField]
-    protected Text cleanCashText;
+    protected TextMeshProUGUI cleanCashText;
     [SerializeField]
     protected RectTransform depositLimitContainer;
     [Header("Amount screen")]
     [SerializeField]
     protected RectTransform amountSelectorScreen;
     [SerializeField]
-    protected Text amountSelectorTitle;
+    protected TextMeshProUGUI _depositTitle;
+    [SerializeField]
+    protected TextMeshProUGUI _withdrawTitle;
     [SerializeField]
     protected List<Button> amountButtons;
     [SerializeField]
-    protected Text amountLabelText;
+    private SmartLocalizeStringEvent _maxButtonLocalizeEvent;
+    [SerializeField]
+    protected TextMeshProUGUI amountLabelText;
     [SerializeField]
     protected RectTransform amountBackground;
     [SerializeField]
@@ -59,7 +66,7 @@ public class ATMInterface : MonoBehaviour
     [SerializeField]
     protected Button confirmAmountButton;
     [SerializeField]
-    protected Text confirmButtonText;
+    protected TextMeshProUGUI confirmButtonText;
     [Header("Processing screen")]
     [SerializeField]
     protected RectTransform processingScreen;
@@ -69,7 +76,9 @@ public class ATMInterface : MonoBehaviour
     [SerializeField]
     protected RectTransform successScreen;
     [SerializeField]
-    protected Text successScreenSubtitle;
+    protected SmartLocalizeStringEvent _depositConfirmationLabel;
+    [SerializeField]
+    protected SmartLocalizeStringEvent _withdrawConfirmationLabel;
     [SerializeField]
     protected Button doneButton;
     [Header("Custom UI")]
@@ -81,6 +90,11 @@ public class ATMInterface : MonoBehaviour
     protected UIContentPanel AmountSelectorPanel;
     [SerializeField]
     protected UIContentPanel SuccessPanel;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _depositButtonLocalized;
+    [SerializeField]
+    private LocalizedString _withdrawButtonLocalized;
     private RectTransform activeScreen;
     public static int[] amounts;
     private bool depositing;

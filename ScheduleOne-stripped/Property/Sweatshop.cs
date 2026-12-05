@@ -16,6 +16,7 @@ public class Sweatshop : Property
     private bool NetworkInitialize__LateScheduleOne_002EProperty_002ESweatshopAssembly_002DCSharp_002Edll_Excuted;
     protected override void Start();
     public override void OnStartServer();
+    public override bool CanBePurchased();
     private void UpdateVariables();
     private void BuildableItemRemoved(BuildableItem item);
     private void BuildableItemAdded(BuildableItem item);

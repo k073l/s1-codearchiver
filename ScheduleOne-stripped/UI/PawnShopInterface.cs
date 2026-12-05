@@ -7,13 +7,14 @@ using ScheduleOne.Core.Items.Framework;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Law;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
-using ScheduleOne.NPCs;
+using ScheduleOne.NPCs.CharacterClasses;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.State;
 using ScheduleOne.UI.Items;
 using ScheduleOne.Variables;
-using ScheduleOne.VoiceOver;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -22,6 +23,17 @@ using UnityEngine.UI;
 namespace ScheduleOne.UI;
 public class PawnShopInterface : Singleton<PawnShopInterface>
 {
+    public enum EPawnShopOwnerLine
+    {
+        Think,
+        Refuse,
+        Offer,
+        Counter,
+        FinalizeDeal,
+        Angered,
+        Accept
+    }
+
     public enum EState
     {
         WaitingForOffer,
@@ -55,14 +67,13 @@ public class PawnShopInterface : Singleton<PawnShopInterface>
     private float InitialShopOffer;
     private float LastShopOffer;
     private float LastRefusedAmount;
-    public NPC PawnShopNPC;
+    public Mick PawnShopNPC;
     public AnimationCurve RandomCurve;
     [Header("References")]
     public Canvas Canvas;
     public RectTransform Container;
     public ItemSlotUI[] Slots;
     public TextMeshProUGUI[] ValueRangeLabels;
-    public TextMeshProUGUI TotalValueLabel;
     public Button StartButton;
     public Animation Step1Animation;
     public CanvasGroup Step1CanvasGroup;
@@ -71,18 +82,12 @@ public class PawnShopInterface : Singleton<PawnShopInterface>
     public AnimationClip FadeInAnim;
     public AnimationClip FadeOutAnim;
     public Slider AngerSlider;
-    public TextMeshProUGUI AcceptCounterButtonLabel;
+    public GameObject AcceptButtonLabel;
+    public GameObject CounterButtonLabel;
     public MonoState State;
     public AmountSelector AmountSelector;
-    [Header("Settings")]
-    public string[] OfferLines;
-    public string[] ThinkLines;
-    public string[] AcceptLines;
-    public string[] CounterLines;
-    public string[] RefusalLines;
-    public string[] DealFinalizedLines;
-    public string[] AngeredLines;
-    public string[] CrashOutLines;
+    [SerializeField]
+    private SmartLocalizeStringEvent _potentialValueLocalizer;
     private ItemSlot[] PawnSlots;
     private Coroutine routine;
     public bool IsOpen { get; private set; }

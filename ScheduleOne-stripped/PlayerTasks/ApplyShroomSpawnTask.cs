@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using FishNet.Object;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Gamepad;
 using ScheduleOne.Growing;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Management;
 using ScheduleOne.ObjectScripts;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.UI.Input;
@@ -33,6 +35,8 @@ public class ApplyShroomSpawnTask : Task
     private Texture2D _maskingTexture;
     private List<SpawnChunk> _mixedChunks;
     private bool _mixMouseUp;
+    public override string TaskId => "apply_shroom_spawn";
+
     public ApplyShroomSpawnTask(MushroomBed mushroomBed, ShroomSpawnDefinition spawnDefinition);
     public override void StopTask();
     public override void Success();

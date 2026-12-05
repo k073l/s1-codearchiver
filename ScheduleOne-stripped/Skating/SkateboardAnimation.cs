@@ -63,7 +63,6 @@ public class SkateboardAnimation : MonoBehaviour
     private void Awake();
     private void Update();
     private void LateUpdate();
-    private void FixedUpdate();
     private void UpdateIKBlend();
     private void UpdateBodyAlignment();
     private void UpdateArmLift();

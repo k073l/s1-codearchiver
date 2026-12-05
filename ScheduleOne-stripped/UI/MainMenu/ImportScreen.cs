@@ -1,5 +1,6 @@
 using System.IO;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.Persistence;
 using TMPro;
@@ -17,6 +18,8 @@ public class ImportScreen : MenuScreen
     public TextMeshProUGUI NetworthLabel;
     public TextMeshProUGUI VersionLabel;
     public TextMeshProUGUI WarningLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _overwriteWarning;
     private int slotToOverwrite;
     private SaveInfo saveInfo;
     public void Initialize(int _slotToOverwrite, MenuScreen previousScreen);

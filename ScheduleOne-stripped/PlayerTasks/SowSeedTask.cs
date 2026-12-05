@@ -21,6 +21,7 @@ public class SowSeedTask : Task
     private bool successfullyPlanted;
     private float weedSeedStationaryTime;
     private bool capRemoved;
+    public override string TaskId => "sow_seed";
     public override string TaskName { get; protected set; } = "Sow seed";
 
     public SowSeedTask(Pot _pot, SeedDefinition def);

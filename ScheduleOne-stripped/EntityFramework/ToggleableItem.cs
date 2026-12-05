@@ -5,6 +5,7 @@ using FishNet.Object;
 using FishNet.Object.Delegating;
 using FishNet.Serializing;
 using FishNet.Transporting;
+using ScheduleOne.Interaction;
 using ScheduleOne.Persistence.Datas;
 using UnityEngine;
 using UnityEngine.Events;
@@ -22,6 +23,9 @@ public class ToggleableItem : GridItem
 
     [Header("Settings")]
     public EStartupAction StartupAction;
+    [Header("References")]
+    [SerializeField]
+    private InteractableObject _interactable;
     public UnityEvent onTurnedOn;
     public UnityEvent onTurnedOff;
     public UnityEvent onTurnOnOrOff;
@@ -39,6 +43,7 @@ public class ToggleableItem : GridItem
     [ObserversRpc(RunLocally = true)]
     [TargetRpc]
     private void SetIsOn(NetworkConnection conn, bool on);
+    private void UpdateInteractable();
     public override BuildableItemData GetBaseData();
     public override void NetworkInitialize___Early();
     public override void NetworkInitialize__Late();

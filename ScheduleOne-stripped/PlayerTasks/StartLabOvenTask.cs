@@ -22,6 +22,7 @@ public class StartLabOvenTask : Task
     private StationItem stationItem;
     private PourableModule pourableModule;
     private bool pourAnimDone;
+    public override string TaskId => "use_lab_oven";
     public LabOven Oven { get; private set; }
     public EStep CurrentStep { get; protected set; }
 
@@ -36,5 +37,5 @@ public class StartLabOvenTask : Task
     private void CheckStep_CloseDoor();
     private void CheckStep_PressButton();
     private IEnumerator PlayPourAnimation();
-    public static string GetStepInstruction(EStep step);
+    public string GetStepInstruction(EStep step);
 }

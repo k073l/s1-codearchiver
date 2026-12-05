@@ -11,18 +11,16 @@ using FishNet.Serializing.Generated;
 using FishNet.Transporting;
 using ScheduleOne.Core;
 using ScheduleOne.DevUtilities;
-using ScheduleOne.Dialogue;
 using ScheduleOne.Economy;
 using ScheduleOne.GameTime;
 using ScheduleOne.ItemFramework;
 using ScheduleOne.Levelling;
-using ScheduleOne.Money;
+using ScheduleOne.Messaging;
 using ScheduleOne.NPCs;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Product;
 using ScheduleOne.Quests;
 using ScheduleOne.Storage;
-using ScheduleOne.UI.Phone.Messages;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -32,6 +30,9 @@ public class CartelDealManager : NetworkBehaviour
     public const int DEAL_DUE_TIME_DAYS;
     public const float PAYMENT_MULTIPLIER;
     public const int DEAL_COOLDOWN_HOURS;
+    private const string DealRequestDialogueKey;
+    private const string DealOverdueDialogueKey;
+    private const string DealExpiredDialogueKey;
     [Header("References")]
     public NPC RequestingNPC;
     public Quest_DealForCartel DealQuest;

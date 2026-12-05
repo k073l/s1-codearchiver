@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using ScheduleOne.Money;
 using ScheduleOne.PlayerScripts;
 using TMPro;
@@ -12,6 +13,15 @@ using UnityEngine.UI;
 namespace ScheduleOne.UI.Shop;
 public class Cart : MonoBehaviour
 {
+    public enum ECartMessage
+    {
+        InsufficientCash,
+        InsufficientOnlineBalance,
+        OrderWontFitInInventory,
+        VehicleOverflow,
+        InventoryOverflow
+    }
+
     [Header("References")]
     public ShopInterface Shop;
     public RectTransform CartEntryContainer;
@@ -19,10 +29,11 @@ public class Cart : MonoBehaviour
     public TextMeshProUGUI WarningText;
     public RectTransform CartContainer;
     public Image CartArea;
-    public TextMeshProUGUI TotalText;
     public Toggle LoadVehicleToggle;
     [SerializeField]
     private Button buyButton;
+    [SerializeField]
+    private SmartLocalizeStringEvent _totalCostLabel;
     [Header("Prefabs")]
     public CartEntry EntryPrefab;
     public Dictionary<ShopListing, int> cartDictionary;
@@ -32,6 +43,9 @@ public class Cart : MonoBehaviour
     private UIContentPanel cartPanel;
     [SerializeField]
     private UITrigger buyTrigger;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<ECartMessage> _cartMessages;
     private Action _onRemoveListing;
     protected virtual void Update();
     public void SetItemQuantity(ShopListing listing, int quantity);

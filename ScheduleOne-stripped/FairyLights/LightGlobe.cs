@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ScheduleOne.Misc;
 using UnityEngine;
 
 namespace ScheduleOne.FairyLights;
@@ -7,6 +8,8 @@ public class LightGlobe : MonoBehaviour
     [Header("Components")]
     [SerializeField]
     private List<MeshRenderer> _globeRenderers;
+    [SerializeField]
+    private ToggleableLight _toggleableLight;
     [SerializeField]
     private Light _globeLight;
     private MaterialPropertyBlock[] _mpbs;

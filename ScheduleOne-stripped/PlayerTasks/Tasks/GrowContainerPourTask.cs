@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScheduleOne.PlayerTasks.Tasks;
-public class GrowContainerPourTask : Task
+public abstract class GrowContainerPourTask : Task
 {
     protected GrowContainer growContainer;
     protected ItemInstance item;

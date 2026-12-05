@@ -15,6 +15,8 @@ public class CasinoGameBetPanel : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI _betTitleLabel;
     [SerializeField]
+    private TextMeshProUGUI _waitingForPlayersLabel;
+    [SerializeField]
     private Slider _betSlider;
     [SerializeField]
     private TextMeshProUGUI _betAmount;
@@ -22,6 +24,8 @@ public class CasinoGameBetPanel : MonoBehaviour
     private Button _readyButton;
     [SerializeField]
     private TextMeshProUGUI _readyLabel;
+    [SerializeField]
+    private TextMeshProUGUI _cancelLabel;
     [SerializeField]
     private UIPanel _panel;
     private CasinoGameController _gameController;

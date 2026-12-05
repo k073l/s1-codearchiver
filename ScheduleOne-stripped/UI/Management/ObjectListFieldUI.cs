@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ScheduleOne.DevUtilities;
@@ -12,16 +13,20 @@ namespace ScheduleOne.UI.Management;
 public class ObjectListFieldUI : MonoBehaviour
 {
     [Header("References")]
-    public string FieldText;
-    public string InstructionText;
-    public string ExtendedInstructionText;
     public TextMeshProUGUI FieldLabel;
+    public TextMeshProUGUI AssignCountLabel;
     public GameObject NoneSelected;
     public GameObject MultipleSelected;
     public RectTransform[] Entries;
     public Button Button;
     public GameObject EditIcon;
     public GameObject NoMultiEdit;
+    [Obsolete]
+    [SerializeField]
+    private string InstructionText;
+    [Obsolete]
+    [SerializeField]
+    private string ExtendedInstructionText;
     public List<ObjectListField> Fields { get; protected set; } = new List<ObjectListField>();
 
     public void Bind(List<ObjectListField> field);

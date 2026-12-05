@@ -8,6 +8,7 @@ using ScheduleOne.State;
 using ScheduleOne.Tools;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.UI.Management;
 public class TransitEntitySelector : MonoBehaviour
@@ -19,6 +20,9 @@ public class TransitEntitySelector : MonoBehaviour
     public LayerMask DetectionMask;
     public Color HoverOutlineColor;
     public Color SelectOutlineColor;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _invalidObjectTypeLocalized;
     private int maxSelectedObjects;
     private List<ITransitEntity> selectedObjects;
     private List<Type> typeRequirements;
@@ -34,7 +38,7 @@ public class TransitEntitySelector : MonoBehaviour
 
     private void Awake();
     private void Start();
-    public virtual void Open(string _selectionTitle, string instruction, int _maxSelectedObjects, List<ITransitEntity> _selectedObjects, List<Type> _typeRequirements, ObjectFilter _objectFilter, Action<List<ITransitEntity>> _callback, List<Transform> transitLineSources = null, bool selectingDestination = true);
+    public virtual void Open(string _selectionTitle, int _maxSelectedObjects, List<ITransitEntity> _selectedObjects, List<Type> _typeRequirements, ObjectFilter _objectFilter, Action<List<ITransitEntity>> _callback, List<Transform> transitLineSources = null, bool selectingDestination = true);
     private void UpdateTransitLines();
     private void CloseAndSubmit();
     private void CloseAndCancel();

@@ -21,6 +21,7 @@ using ScheduleOne.PlayerScripts;
 using ScheduleOne.VoiceOver;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Map;
 public class SewerManager : NetworkSingleton<SewerManager>, IBaseSaveable, ISaveable
@@ -41,6 +42,9 @@ public class SewerManager : NetworkSingleton<SewerManager>, IBaseSaveable, ISave
     public SewerGoblin SewerGoblinNPC;
     public KeyPossessor[] SewerKeyPossessors;
     public SewerMushrooms SewerMushrooms;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _sewerKeyPossessorDismissDialogue;
     private SewerLoader loader;
     private bool NetworkInitialize___EarlyScheduleOne_002EMap_002ESewerManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EMap_002ESewerManagerAssembly_002DCSharp_002Edll_Excuted;

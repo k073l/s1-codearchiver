@@ -2,6 +2,7 @@ using System;
 using FishNet.Serializing.Helping;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
+using ScheduleOne.Localization;
 using ScheduleOne.Map;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
@@ -11,6 +12,7 @@ using ScheduleOne.UI.Phone;
 using ScheduleOne.Variables;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 
 namespace ScheduleOne.Quests;
@@ -18,8 +20,7 @@ namespace ScheduleOne.Quests;
 public class QuestEntry : MonoBehaviour
 {
     [Header("Naming")]
-    [SerializeField]
-    protected string EntryTitle;
+    public SmartLocalizedString _localizedTitle;
     [SerializeField]
     protected EQuestState state;
     [Header("Settings")]
@@ -33,18 +34,17 @@ public class QuestEntry : MonoBehaviour
     public bool AutoUpdatePoILocation;
     public POI PoI;
     public UnityEvent onStart;
+    public UnityEvent onInitialStart;
     public UnityEvent onEnd;
     public UnityEvent onComplete;
     public UnityEvent onInitialComplete;
     private CompassManager.Element compassElement;
     private QuestEntryHUDUI entryUI;
     private RectTransform PoIIcon;
-    [CodegenExclude]
-    [field: NonSerialized]
+    [Obsolete]
+    private string EntryTitle;
     public Quest ParentQuest { get; private set; }
-
-    [CodegenExclude]
-    public string Title => EntryTitle;
+    public string DisplayTitle => _localizedTitle.Output;
 
     [CodegenExclude]
     public EQuestState State => state;
@@ -70,7 +70,7 @@ public class QuestEntry : MonoBehaviour
     public QuestEntryData GetSaveData();
     private void UpdateName();
     private void EvaluateConditions();
-    public void SetEntryTitle(string newTitle);
+    public void SetTitleReplacement(string key, string value);
     protected virtual void CreateEntryUI();
     public virtual void UpdateEntryUI();
 }

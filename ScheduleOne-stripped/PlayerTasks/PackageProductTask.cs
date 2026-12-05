@@ -16,6 +16,7 @@ public class PackageProductTask : Task
     protected PackagingStation station;
     protected FunctionalPackaging Packaging;
     protected List<FunctionalProduct> Products;
+    public override string TaskId => "package_product";
     public override string TaskName { get; protected set; } = "Package product";
 
     public PackageProductTask(PackagingStation _station);

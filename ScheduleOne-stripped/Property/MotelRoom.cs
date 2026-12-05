@@ -19,6 +19,7 @@ public class MotelRoom : Property
     public override void OnStartServer();
     private void UpdateVariables();
     public override bool CanDeliverToProperty();
+    public override bool CanBePurchased();
     private void BuildableItemRemoved(BuildableItem item);
     private void BuildableItemAdded(BuildableItem item);
     public override void NetworkInitialize___Early();

@@ -24,10 +24,11 @@ public class UseMixingStationTask : Task
     private List<IngredientPiece> ingredientPieces;
     private ItemInstance[] removedIngredients;
     private Beaker Jug;
+    public override string TaskId => "use_mixing_station";
     public MixingStation Station { get; private set; }
     public EStep CurrentStep { get; private set; }
 
-    public static string GetStepDescription(EStep step);
+    public string GetStepDescription(EStep step);
     public UseMixingStationTask(MixingStation station);
     private Beaker CreateJug();
     public override void Update();

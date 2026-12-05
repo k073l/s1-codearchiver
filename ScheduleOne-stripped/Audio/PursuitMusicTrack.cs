@@ -1,5 +1,6 @@
 using System;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Law;
 using ScheduleOne.Persistence;
 using ScheduleOne.PlayerScripts;
 using UnityEngine;
@@ -13,11 +14,11 @@ public class PursuitMusicTrack : MusicTrack
     private const float MusicChangeRate_Down;
     private const float MusicChangeRate_Up;
     [SerializeField]
-    private PlayerCrimeData.EPursuitLevel _pursuitLevelToActivate;
+    private EPursuitLevel _pursuitLevelToActivate;
     protected virtual void Start();
     private void OnLoadComplete();
     private void RegisterEvent();
     protected override void Update();
-    private void PursuitLevelChange(PlayerCrimeData.EPursuitLevel oldLevel, PlayerCrimeData.EPursuitLevel newLevel);
+    private void PursuitLevelChange(EPursuitLevel oldLevel, EPursuitLevel newLevel);
     private float GetNewVolume();
 }

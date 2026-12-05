@@ -6,5 +6,5 @@ namespace ScheduleOne.Persistence.Datas;
 public class DeaddropQuestData : QuestData
 {
     public string DeaddropGUID;
-    public DeaddropQuestData(string guid, EQuestState state, bool isTracked, string title, string desc, bool isTimed, GameDateTimeData expiry, QuestEntryData[] entries, string deaddropGUID);
+    public DeaddropQuestData(string guid, EQuestState state, bool isTracked, bool isTimed, GameDateTimeData expiry, QuestEntryData[] entries, string deaddropGUID);
 }

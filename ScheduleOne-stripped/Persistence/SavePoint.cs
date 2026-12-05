@@ -1,5 +1,6 @@
 using FishNet;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.GameTime;
 using ScheduleOne.Interaction;
 using UnityEngine;
 using UnityEngine.Events;
@@ -12,6 +13,7 @@ public class SavePoint : MonoBehaviour
     public UnityEvent onSaveStart;
     public UnityEvent onSaveComplete;
     public void Awake();
+    public void OnDestroy();
     public void Hovered();
     private bool CanSave(out string reason);
     public void Interacted();

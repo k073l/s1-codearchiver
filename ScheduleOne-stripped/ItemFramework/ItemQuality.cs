@@ -1,4 +1,5 @@
 using System;
+using ScheduleOne.DevUtilities;
 using UnityEngine;
 
 namespace ScheduleOne.ItemFramework;
@@ -16,4 +17,5 @@ public static class ItemQuality
     public static EQuality GetQuality(float qualityScalar);
     public static EQuality ShiftQuality(EQuality baseQuality, int shiftAmount);
     public static Color GetColor(EQuality quality);
+    public static string GetName(this EQuality quality);
 }

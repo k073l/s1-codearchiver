@@ -30,9 +30,7 @@ using ScheduleOne.NPCs;
 using ScheduleOne.NPCs.Behaviour;
 using ScheduleOne.NPCs.Relation;
 using ScheduleOne.NPCs.Responses;
-using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
-using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Product;
 using ScheduleOne.Quests;
@@ -46,7 +44,7 @@ using UnityEngine.Events;
 
 namespace ScheduleOne.Economy;
 [DisallowMultipleComponent]
-public class Customer : NetworkBehaviour, ISaveable
+public class Customer : NetworkBehaviour
 {
     [Serializable]
     public class ScheduleGroupPair
@@ -97,8 +95,6 @@ public class Customer : NetworkBehaviour, ISaveable
     public const float APPROACH_MIN_COOLDOWN;
     public const float APPROACH_MAX_COOLDOWN;
     public const int DEAL_COOLDOWN;
-    public static string[] PlayerAcceptMessages;
-    public static string[] PlayerRejectMessages;
     public const int DEAL_ATTENDANCE_TOLERANCE;
     public const int MIN_TRAVEL_TIME;
     public const int MAX_TRAVEL_TIME;
@@ -161,15 +157,7 @@ public class Customer : NetworkBehaviour, ISaveable
     public NPC NPC { get; protected set; }
     public Dealer AssignedDealer { get; protected set; }
     public CustomerData CustomerData => customerData;
-    private DialogueDatabase dialogueDatabase => NPC.DialogueHandler.Database;
     public NPCPoI potentialCustomerPoI { get; private set; }
-    public string SaveFolderName => "CustomerData";
-    public string SaveFileName => "CustomerData";
-    public Loader Loader => null;
-    public bool ShouldSaveUnderFolder => false;
-    public List<string> LocalExtraFiles { get; set; } = new List<string>();
-    public List<string> LocalExtraFolders { get; set; } = new List<string>();
-    public bool HasChanged { get; set; }
     public float SyncAccessor__003CCurrentAddiction_003Ek__BackingField { get; set; }
     public bool SyncAccessor__003CHasBeenRecommended_003Ek__BackingField { get; set; }
 
@@ -181,7 +169,6 @@ public class Customer : NetworkBehaviour, ISaveable
     private void OnDestroy();
     private void SetUpDialogue();
     private void SetupPoI();
-    public virtual void InitializeSaveable();
     protected virtual void OnMinPass();
     protected virtual void OnTick();
     private void OfferContractToDealer(ContractInfo info, Dealer dealer);
@@ -204,7 +191,7 @@ public class Customer : NetworkBehaviour, ISaveable
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public virtual void ExpireOffer();
     public virtual void AssignContract(Contract contract);
-    protected virtual void NotifyPlayerOfContract(ContractInfo contract, MessageChain offerMessage, bool canAccept, bool canReject, bool canCounterOffer = true);
+    protected virtual void NotifyPlayerOfContract(ContractInfo contract, ResolvableText requestText, bool canAccept, bool canReject, bool canCounterOffer = true);
     [ObserversRpc(RunLocally = true)]
     private void SetUpResponseCallbacks();
     protected virtual void AcceptContractClicked();
@@ -243,7 +230,6 @@ public class Customer : NetworkBehaviour, ISaveable
     public void ContractWellReceived(string npcToRecommend);
     private void RecommendDealer(Dealer dealer);
     private void RecommendSupplier(Supplier supplier);
-    private void RecommendCustomer(Customer friend);
     public virtual void CurrentContractEnded(EQuestState outcome);
     public virtual float EvaluateDelivery(Contract contract, List<ItemInstance> providedItems, out float highestAddiction, out EDrugType mainTypeType, out int matchedProductCount, out float qualityDifference);
     public void CalculateTopWeeklyPurchases(out List<StringIntPair> mostPurchasedProducts, out float totalSpent);
@@ -251,6 +237,7 @@ public class Customer : NetworkBehaviour, ISaveable
     public void ChangeAddiction(float change);
     private void ConsumeProduct(ItemInstance item);
     protected virtual bool ShowOfferDealOption(bool enabled);
+    protected string GetOptionUnavailableString(ECustomerOptionUnavailableReason reason);
     protected virtual bool OfferDealValid(out string invalidReason);
     protected virtual void InstantDealOffered();
     public float GetOfferSuccessChance(List<ItemInstance> items, float askingPrice);
@@ -264,9 +251,7 @@ public class Customer : NetworkBehaviour, ISaveable
     [ObserversRpc(RunLocally = true)]
     private void RejectProductRequestOffer_Local();
     public void AssignDealer(Dealer dealer);
-    public virtual string GetSaveString();
     public ScheduleOne.Persistence.Datas.CustomerData GetCustomerData();
-    public virtual List<string> WriteData(string parentFolderPath);
     [TargetRpc]
     private void ReceiveCustomerData(NetworkConnection conn, ScheduleOne.Persistence.Datas.CustomerData data);
     public virtual void Load(ScheduleOne.Persistence.Datas.CustomerData data);

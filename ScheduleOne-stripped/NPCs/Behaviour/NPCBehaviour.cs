@@ -46,6 +46,7 @@ public class NPCBehaviour : NetworkBehaviour
     private Coroutine summonRoutine;
     [SerializeField]
     private List<Behaviour> enabledBehaviours;
+    private Behaviour _highestPriorityEnabledBehaviour;
     private bool _isServer;
     private bool NetworkInitialize___EarlyScheduleOne_002ENPCs_002EBehaviour_002ENPCBehaviourAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002EBehaviour_002ENPCBehaviourAssembly_002DCSharp_002Edll_Excuted;
@@ -70,12 +71,13 @@ public class NPCBehaviour : NetworkBehaviour
     public Behaviour GetBehaviour(string BehaviourName);
     public T GetBehaviour<T>()
         where T : Behaviour;
-    public virtual void Update();
-    public virtual void LateUpdate();
+    private void Update();
+    public void UpdateBehaviours();
+    private void LateUpdate();
     protected virtual void OnTick();
     protected virtual void OnUncappedMinutePass();
     public void SortBehaviourStack();
-    private Behaviour GetEnabledBehaviour();
+    private void RefreshHighestPriorityEnabledBehaviour();
     private void AddEnabledBehaviour(Behaviour b);
     private void RemoveEnabledBehaviour(Behaviour b);
     [ServerRpc(RequireOwnership = false, RunLocally = true)]

@@ -13,7 +13,6 @@ using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
 using UnityEngine;
-using UnityEngine.CrashReportHandler;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 

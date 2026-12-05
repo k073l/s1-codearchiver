@@ -24,6 +24,7 @@ using ScheduleOne.Vehicles;
 using ScheduleOne.VoiceOver;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 
 namespace ScheduleOne.NPCs;
@@ -74,6 +75,9 @@ public class NPCMovement : NetworkBehaviour
     public static List<Vector3> cachedClosestPointKeys;
     public const float CLOSEST_REACHABLE_POINT_CACHE_MAX_SQR_OFFSET;
     private const float SlipperyModeMultiplier;
+    private const float RagdollRecoveryVelocityThresholdSqr;
+    private const float RagdollRecoveryDelay;
+    private const float RagdollRecoveryCheckInterval;
     [SerializeField]
     private bool DEBUG;
     [Header("Obstacle Avoidance Settings")]
@@ -92,6 +96,8 @@ public class NPCMovement : NetworkBehaviour
     private SmoothedVelocityCalculator _velocityCalculator;
     [SerializeField]
     private Draggable _ragdollDraggable;
+    [SerializeField]
+    private PhysicsEvents _physicsEvents;
     private NPC _npc;
     private bool _hasDestination;
     private NavMeshPath _currentPath;
@@ -104,7 +110,6 @@ public class NPCMovement : NetworkBehaviour
     private Coroutine _faceDirectionRoutine;
     private Ladder _currentLadder;
     private Coroutine _ladderClimbRoutine;
-    private float ragdollStaticTime;
     private NPCPathCache _pathCache;
     private bool _cacheNextPath;
     private float _timeOnLastHitByCar;
@@ -115,6 +120,7 @@ public class NPCMovement : NetworkBehaviour
     private int desiredVelocityHistoryLength;
     private float velocityHistorySpacing;
     private float timeSinceLastVelocityHistoryRecord;
+    private bool _isServerCached;
     private bool NetworkInitialize___EarlyScheduleOne_002ENPCs_002ENPCMovementAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002ENPCMovementAssembly_002DCSharp_002Edll_Excuted;
     public bool IsMoving { get; }
@@ -136,6 +142,7 @@ public class NPCMovement : NetworkBehaviour
     private bool _isClimbingUpwards => CurrentLadderSpeed > 0.1f;
 
     public override void Awake();
+    private void Start();
     private void OnDestroy();
     public override void OnStartClient();
     public override void OnStartServer();
@@ -169,18 +176,17 @@ public class NPCMovement : NetworkBehaviour
     private void RecordVelocity();
     private void UpdateSlippery();
     private void UpdateCache();
+    private void UpdateAvatarCollidersEnabledState();
     public void ActivateRagdoll_Server();
     [ServerRpc(RunLocally = true, RequireOwnership = false)]
     public void ActivateRagdoll_Server(Vector3 forcePoint, Vector3 forceDir, float forceMagnitude);
     [ObserversRpc(RunLocally = true)]
     public void ActivateRagdoll(Vector3 forcePoint, Vector3 forceDir, float forceMagnitude);
+    private bool CanRecoverFromRagdoll();
     [ObserversRpc(RunLocally = true)]
     public void ApplyRagdollForce(Vector3 forcePoint, Vector3 forceDir, float forceMagnitude);
     [ObserversRpc(RunLocally = true)]
     public void DeactivateRagdoll();
-    private void UpdateRagdoll();
-    private void UpdateRagdollStaticCounter();
-    private bool CanRecoverFromRagdoll();
     public void SetDestination(Transform target);
     public void SetDestination(Vector3 pos);
     public void SetDestination(ITransitEntity entity);

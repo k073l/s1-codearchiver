@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
@@ -23,6 +24,7 @@ public class UseBrickPress : Task
     protected ProductItemInstance product;
     protected List<FunctionalProduct> products;
     protected Draggable container;
+    public override string TaskId => "use_brick_press";
     public override string TaskName { get; protected set; } = "Use brick press";
 
     public UseBrickPress(BrickPress _press, ProductItemInstance _product);

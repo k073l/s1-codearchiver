@@ -14,6 +14,8 @@ using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.UI;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Tables;
 
 namespace ScheduleOne.Levelling;
 public class LevelManager : NetworkSingleton<LevelManager>, IBaseSaveable, ISaveable
@@ -22,9 +24,10 @@ public class LevelManager : NetworkSingleton<LevelManager>, IBaseSaveable, ISave
     public const int XP_PER_TIER_MIN;
     public const int XP_PER_TIER_MAX;
     private int rankCount;
-    public Action<FullRank, FullRank> onRankUp;
-    public Action<FullRank, FullRank> onRankChanged;
     public Dictionary<FullRank, List<Unlockable>> Unlockables;
+    [SerializeField]
+    private LocalizedStringTable _rankTable;
+    private Dictionary<ERank, LocalizedString> _localizedRankNames;
     private RankLoader loader;
     private bool NetworkInitialize___EarlyScheduleOne_002ELevelling_002ELevelManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ELevelling_002ELevelManagerAssembly_002DCSharp_002Edll_Excuted;
@@ -42,6 +45,8 @@ public class LevelManager : NetworkSingleton<LevelManager>, IBaseSaveable, ISave
     public bool HasChanged { get; set; }
     public int LoadOrder { get; }
 
+    public event Action<FullRank, FullRank> onRankUp;
+    public event Action<FullRank, FullRank> onRankChanged;
     public override void Awake();
     protected override void Start();
     public override void OnSpawnServer(NetworkConnection connection);
@@ -65,6 +70,7 @@ public class LevelManager : NetworkSingleton<LevelManager>, IBaseSaveable, ISave
     public int GetTotalXPForRank(FullRank fullrank);
     public FullRank GetFullRank(int totalXp);
     public int GetXPForTier(ERank rank);
+    public string GetLocalizedRankName(ERank rank);
     public static float GetOrderLimitMultiplier(FullRank rank);
     private static float GetRankOrderLimitMultiplier(ERank rank);
     public override void NetworkInitialize___Early();

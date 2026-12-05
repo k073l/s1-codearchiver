@@ -10,10 +10,12 @@ using FishNet.Serializing.Generated;
 using FishNet.Transporting;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GameTime;
+using ScheduleOne.Localization;
 using ScheduleOne.Map;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
+using ScheduleOne.Tools;
 using UnityEngine;
 
 namespace ScheduleOne.Cartel;
@@ -24,6 +26,9 @@ public class Cartel : NetworkSingleton<Cartel>, IBaseSaveable, ISaveable
     public CartelInfluence Influence;
     public GoonPool GoonPool;
     public CartelDealManager DealManager;
+    [Header("Localization")]
+    [SerializeField]
+    private EnumLocalizedStringReferencer<ECartelStatus> _statusNames;
     public Action<ECartelStatus, ECartelStatus> OnStatusChange;
     private CartelLoader loader;
     private bool NetworkInitialize___EarlyScheduleOne_002ECartel_002ECartelAssembly_002DCSharp_002Edll_Excuted;
@@ -45,6 +50,7 @@ public class Cartel : NetworkSingleton<Cartel>, IBaseSaveable, ISaveable
     public virtual void InitializeSaveable();
     public virtual string GetSaveString();
     public void Load(CartelData data);
+    public string GetLocalizedStatusName(ECartelStatus status);
     [ServerRpc(RequireOwnership = false)]
     public void SetStatus_Server(ECartelStatus status, bool resetStatusChangedTimer);
     [ObserversRpc(RunLocally = true)]

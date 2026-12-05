@@ -5,8 +5,7 @@ namespace ScheduleOne.Persistence.Datas;
 [Serializable]
 public class QuestEntryData : SaveData
 {
-    public string Name;
     public EQuestState State;
-    public QuestEntryData(string name, EQuestState state);
+    public QuestEntryData(EQuestState state);
     public QuestEntryData();
 }

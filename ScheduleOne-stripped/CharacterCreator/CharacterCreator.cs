@@ -7,9 +7,11 @@ using ScheduleOne.Clothing;
 using ScheduleOne.Core;
 using ScheduleOne.Core.Avatar;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.State;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.CharacterCreator;
 public class CharacterCreator : Singleton<CharacterCreator>
@@ -41,9 +43,12 @@ public class CharacterCreator : Singleton<CharacterCreator>
     private ScheduleOne.AvatarFramework.Avatar _avatar;
     [SerializeField]
     private MonoState _state;
+    [SerializeField]
+    private LocalizedString _noneLocalized;
     private CharacterCreatorState _currentState;
     private float _rigTargetY;
     public bool IsOpen { get; protected set; }
+    public string NoneLocalizedString => _noneLocalized.GetLocalizedString();
 
     public event Action<CharacterCreatorState> OnOpen;
     public event Action OnClose;

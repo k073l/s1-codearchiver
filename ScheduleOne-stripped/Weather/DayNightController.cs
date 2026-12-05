@@ -15,6 +15,8 @@ public class DayNightController : MonoBehaviour
     private MeshRenderer _skyRenderer;
     [Header("Lights")]
     [SerializeField]
+    private Transform _skyLightPivot;
+    [SerializeField]
     private Light _sunLight;
     [SerializeField]
     private Light _moonLight;
@@ -41,11 +43,18 @@ public class DayNightController : MonoBehaviour
     private float _timeInHours;
     private float _timePercentage;
     private bool _isDay;
-    private Quaternion _currentSunRotation;
-    private Quaternion _currentMoonRotation;
+    private Quaternion _currentSunLightRotation;
+    private Quaternion _currentMoonLightRotation;
+    private Quaternion _targetSunDiskRotation;
+    private Quaternion _targetMoonDiskRotation;
+    private Quaternion _currentSunDiskRotation;
+    private Quaternion _currentMoonDiskRotation;
     private const float SUN_SHADOW_STRENGTH;
     private const float MOON_SHADOW_STRENGTH;
     public const float MAX_LIGHT_INTENSITY;
+    private static readonly int TimeOfDayId;
+    private static readonly int SunDirectionId;
+    private static readonly int MoonDirectionId;
     private bool _overrideTimeOfDay;
     private int _timeOfDayOverride;
     public bool TimeOfDayOverridden { get; }
@@ -57,6 +66,7 @@ public class DayNightController : MonoBehaviour
     private void SetLights(bool isDay);
     private void UpdateRotation();
     private void SnapRotation();
+    private void UpdateShaderDirections();
     private void SetRotation();
     private bool IsDay(float timeInTwentyFourHour);
     public SkyState EvaluateSky(SkySettings activeSettings, SkySettings neighbourSettings, float blend, SkySettings overrideSkySettings = null, float overrideBlend = 0f);

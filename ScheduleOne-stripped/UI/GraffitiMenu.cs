@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Graffiti;
+using ScheduleOne.ItemFramework;
+using ScheduleOne.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -29,6 +31,10 @@ public class GraffitiMenu : Singleton<GraffitiMenu>
     public UIScreen Screen;
     public UIPanel ColorPanel;
     public UIPanel WeightPanel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _finalizeWarningLocalizer;
+    [SerializeField]
+    private ItemDefinition _sprayPaintItem;
     [Header("Prefabs")]
     public GameObject ColorButtonPrefab;
     public Action<ESprayColor> onColorSelected;
@@ -40,6 +46,7 @@ public class GraffitiMenu : Singleton<GraffitiMenu>
     private List<Button> colorButtons;
     private SpraySurface activeSurface;
     protected override void Awake();
+    protected override void Start();
     public void Open();
     public void Close();
     public void ShowConfirmPanel();

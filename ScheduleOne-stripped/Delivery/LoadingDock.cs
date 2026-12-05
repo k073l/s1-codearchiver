@@ -10,6 +10,7 @@ using ScheduleOne.Map;
 using ScheduleOne.Property;
 using ScheduleOne.Vehicles;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Delivery;
 public class LoadingDock : MonoBehaviour, IGUIDRegisterable, ITransitEntity
@@ -22,12 +23,15 @@ public class LoadingDock : MonoBehaviour, IGUIDRegisterable, ITransitEntity
     public Transform uiPoint;
     public Transform[] accessPoints;
     public GameObject[] OutlineRenderers;
-    private Outlinable OutlineEffect;
+    [Header("Localization")]
+    [SerializeField]
+    private LocalizedString _loadingDockLocalized;
+    private Outlinable _outlineEffect;
     public LandVehicle DynamicOccupant { get; private set; }
     public LandVehicle StaticOccupant { get; private set; }
     public bool IsInUse { get; }
     public Guid GUID { get; protected set; }
-    public string Name => "Loading Dock " + (ArrayExt.IndexOf<LoadingDock>(ParentProperty.LoadingDocks, this) + 1);
+    public string Name => Singleton<ManagementUtilities>.Instance.GetLoadingDockWithIndexLocalized(ArrayExt.IndexOf<LoadingDock>(ParentProperty.LoadingDocks, this) + 1);
     public List<ItemSlot> InputSlots { get; set; } = new List<ItemSlot>();
     public List<ItemSlot> OutputSlots { get; set; } = new List<ItemSlot>();
     public Transform LinkOrigin => uiPoint;

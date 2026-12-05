@@ -44,6 +44,7 @@ public class ShaderFlicker : MonoBehaviour
     private Coroutine _flickeringCo;
     private bool _isActive;
     private void Start();
+    private void OnDestroy();
     public void StartFlickering();
     public void StopFlickering();
     private IEnumerator DoFlickerPatternRoutine();

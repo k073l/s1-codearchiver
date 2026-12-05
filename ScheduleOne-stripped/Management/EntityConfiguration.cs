@@ -3,6 +3,7 @@ using FishNet.Connection;
 using ScheduleOne.Persistence.Datas;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Management;
 public class EntityConfiguration
@@ -16,7 +17,7 @@ public class EntityConfiguration
     public StringField Name { get; private set; }
 
     public virtual bool AllowRename();
-    public EntityConfiguration(ConfigurationReplicator replicator, IConfigurable configurable, string defaultName);
+    public EntityConfiguration(ConfigurationReplicator replicator, IConfigurable configurable, string defaultName, LocalizedString localizedDefaultName = null);
     protected void InvokeChanged();
     public void ReplicateField(ConfigField field, NetworkConnection conn = null);
     public void ReplicateAllFields(NetworkConnection conn = null, bool replicateDefaults = true);

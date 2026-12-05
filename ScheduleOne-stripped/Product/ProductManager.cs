@@ -23,10 +23,13 @@ using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.StationFramework;
-using ScheduleOne.UI;
 using ScheduleOne.Variables;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
+using UnityEngine.Serialization;
 
 namespace ScheduleOne.Product;
 public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, ISaveable
@@ -35,16 +38,23 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     public const int MAX_PRICE;
     public const int CONTRACT_RECEIPT_MAX_COUNT;
     public const int STAGGERED_REPLICATIONS_PER_SECOND;
-    public Action<ProductDefinition> onProductDiscovered;
+    private const string RandomNamePhrase1Prefix;
+    private const string RandomNamePhrase2Prefix;
     public static List<ProductDefinition> DiscoveredProducts;
     public static List<ProductDefinition> ListedProducts;
     public static List<ProductDefinition> FavouritedProducts;
     public List<ProductDefinition> AllProducts;
     public List<ProductDefinition> DefaultKnownProducts;
     public List<PropertyItemDefinition> ValidMixIngredients;
-    public List<ContractReceipt> ContractReceipts;
-    public AnimationCurve SampleSuccessCurve;
-    public ProductDefinition[] ListForSaleOnStart;
+    [Header("Settings")]
+    [SerializeField]
+    private DrugTypeInfo[] _drugTypeInfos;
+    [FormerlySerializedAs("SampleSuccessCurve")]
+    [SerializeField]
+    private AnimationCurve _sampleSuccessCurve;
+    [Header("References")]
+    [SerializeField]
+    private Effect[] _allEffects;
     [Header("Default Products")]
     public WeedDefinition DefaultWeed;
     public CocaineDefinition DefaultCocaine;
@@ -55,23 +65,20 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     public MixerMap MethMixMap;
     public MixerMap CokeMixMap;
     public MixerMap ShroomMixMap;
-    private List<ProductDefinition> createdProducts;
-    public Action<NewMixOperation> onMixCompleted;
-    public Action<ProductDefinition> onNewProductCreated;
-    public Action<ProductDefinition> onProductListed;
-    public Action<ProductDefinition> onProductDelisted;
-    public Action<ProductDefinition> onProductFavourited;
-    public Action<ProductDefinition> onProductUnfavourited;
-    public Action<ContractReceipt> onContractReceiptRecorded;
-    public UnityEvent onFirstSampleRejection;
-    public UnityEvent onSecondUniqueProductCreated;
-    public List<string> ProductNames;
-    private List<StationRecipe> mixRecipes;
-    public Action<StationRecipe> onMixRecipeAdded;
-    private Dictionary<ProductDefinition, float> ProductPrices;
-    private ProductDefinition highestValueProduct;
-    private List<NetworkConnection> productDataSentTo;
-    public Action<NetworkConnection> onProductDataSentToConnection;
+    [Header("Random Mix Names")]
+    [SerializeField]
+    private LocalizedStringTable _defaultRandomMixNamesTable;
+    [SerializeField]
+    private List<Locale> _reverseRandomMixNameLocales;
+    private List<ProductDefinition> _createdProducts;
+    private NewMixOperation _currentMixOperation;
+    private List<StationRecipe> _mixRecipes;
+    private Dictionary<ProductDefinition, float> _productPrices;
+    private ProductDefinition _highestValueProduct;
+    private List<NetworkConnection> _productDataSentTo;
+    private List<string> _productNames;
+    private List<LocalizedString> _randomMixNamesPart1;
+    private List<LocalizedString> _randomMixNamesPart2;
     private ProductManagerLoader loader;
     private bool NetworkInitialize___EarlyScheduleOne_002EProduct_002EProductManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EProduct_002EProductManagerAssembly_002DCSharp_002Edll_Excuted;
@@ -79,8 +86,9 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     public static bool CocaineDiscovered => DiscoveredProducts.Any(default);
     public static bool ShroomsDiscovered => DiscoveredProducts.Any(default);
     public static bool IsAcceptingOrders { get; private set; } = true;
-    public NewMixOperation CurrentMixOperation { get; private set; }
-    public bool IsMixingInProgress => CurrentMixOperation != null;
+    public List<ContractReceipt> ContractReceipts { get; set; } = new List<ContractReceipt>();
+    public AnimationCurve SampleSuccessCurve => _sampleSuccessCurve;
+    public bool IsMixingInProgress => _currentMixOperation != null;
     public bool IsMixComplete { get; private set; }
     public float TimeSinceProductListingChanged { get; private set; }
     public string SaveFolderName => "Products";
@@ -92,13 +100,23 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     public bool HasChanged { get; set; } = true;
     public int LoadOrder { get; }
 
-    public bool HasSentProductDataToConnection(NetworkConnection conn);
+    public event Action<ProductDefinition> onProductDiscovered;
+    public event Action<ProductDefinition> onProductListed;
+    public event Action<ProductDefinition> onProductDelisted;
+    public event Action<ProductDefinition> onProductFavourited;
+    public event Action<ProductDefinition> onProductUnfavourited;
+    public event Action<ContractReceipt> onContractReceiptRecorded;
+    public event Action<NetworkConnection> onProductDataSentToConnection;
     public override void Awake();
+    private void PopulateRandomMixNames();
     protected override void Start();
     public override void OnStartServer();
     public override void OnStartClient();
     private void Update();
     private void Clean();
+    public bool HasSentProductDataToConnection(NetworkConnection conn);
+    public DrugTypeInfo GetDrugTypeInfo(EDrugType type);
+    protected override void OnDestroy();
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public void SetMethDiscovered();
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
@@ -112,7 +130,6 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     public virtual void InitializeSaveable();
     public MixerMap GetMixerMap(EDrugType type);
     public override void OnSpawnServer(NetworkConnection connection);
-    private void OnMinPass();
     private void OnNewDay();
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public void SetProductListed(string productID, bool listed);
@@ -130,6 +147,7 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     [TargetRpc]
     public void SetProductDiscovered(NetworkConnection conn, string productID, bool autoList);
     public void SetIsAcceptingOrder(bool accepting);
+    private List<Effect> GetEffectsFromIDs(List<string> ids);
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public void CreateWeed_Server(string name, string id, EDrugType type, List<string> properties, WeedAppearanceSettings appearance);
     [TargetRpc]
@@ -165,6 +183,7 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     [ObserversRpc(RunLocally = true)]
     [TargetRpc]
     public void SetPrice(NetworkConnection conn, string productID, float value);
+    public string GenerateUniqueName(Effect[] properties = null, EDrugType drugType = EDrugType.Marijuana);
     [ServerRpc(RequireOwnership = false, RunLocally = true)]
     public void SendMixOperation(NewMixOperation operation, bool complete);
     [ObserversRpc(RunLocally = true)]
@@ -172,6 +191,7 @@ public class ProductManager : NetworkSingleton<ProductManager>, IBaseSaveable, I
     public string FinishAndNameMix(string productID, string ingredientID, string mixName);
     public static string CreateProductIdFromName(string name);
     public static bool IsValidProductName(string mixName);
+    public bool IsProductNameTaken(string mixName);
     [ObserversRpc(RunLocally = true)]
     private void FinishAndNameMix(string productID, string ingredientID, string mixName, string mixID);
     [ServerRpc(RequireOwnership = false)]

@@ -23,7 +23,9 @@ public class PlatformConditionalActive : MonoBehaviour
         IsLinux,
         IsConsole,
         IsKeyboardMouse,
-        IsGamepad
+        IsGamepad,
+        IsUWP,
+        SteamInitialized
     }
 
     [SerializeField]

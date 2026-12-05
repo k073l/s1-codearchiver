@@ -16,9 +16,6 @@ public class Equippable_SprayBottle : Equippable_Viewmodel
     [SerializeField]
     private GameObject _sprayablePrefab;
     private WaterContainerInstance _waterContainerInstance;
-    [SerializeField]
-    private string InteractionLabel { get; set; } = "Spray";
-
     protected override void Update();
     protected virtual bool CanSpray(GrowContainer growContainer, out string reason);
     protected void StartSprayTask(MushroomBed growContainer);

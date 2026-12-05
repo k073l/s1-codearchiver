@@ -1,4 +1,5 @@
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Interaction;
 using ScheduleOne.Map;
 using ScheduleOne.PlayerScripts;
 using UnityEngine;

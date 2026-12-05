@@ -18,7 +18,7 @@ public class ProductList
     }
 
     public List<Entry> entries;
-    public string GetCommaSeperatedString();
+    public string GetCommaSeperatedString(bool withQuantityColor = false);
     public string GetLineSeperatedString();
     public string GetQualityString();
     public int GetTotalQuantity();

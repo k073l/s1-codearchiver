@@ -1,3 +1,4 @@
+using System;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Growing;
 using ScheduleOne.Interaction;
@@ -14,6 +15,8 @@ public class PourSoilTask : GrowContainerPourTask
     private PourableSoil _pourableSoil;
     private Collider _hoveredTopCollider;
     private GrowContainer _growContainer;
+    public override string TaskId => "pour_soil";
+
     public PourSoilTask(GrowContainer growContainer, ItemInstance itemInstance, Pourable pourablePrefab);
     protected override void OnInitialPour();
     public override void Update();

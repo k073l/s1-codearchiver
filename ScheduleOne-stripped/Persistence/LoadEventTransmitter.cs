@@ -7,5 +7,6 @@ public class LoadEventTransmitter : MonoBehaviour
 {
     public UnityEvent onLoadComplete;
     private void Start();
+    private void OnDestroy();
     private void OnLoadComplete();
 }

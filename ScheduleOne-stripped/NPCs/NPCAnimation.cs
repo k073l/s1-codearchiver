@@ -1,5 +1,4 @@
 using System;
-using ScheduleOne.AvatarFramework.Animation;
 using UnityEngine;
 
 namespace ScheduleOne.NPCs;

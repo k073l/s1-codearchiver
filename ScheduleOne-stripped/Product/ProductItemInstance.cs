@@ -26,7 +26,7 @@ public class ProductItemInstance : QualityItemInstance
 
     [CodegenExclude]
     public int Amount { get; }
-    public override string Name => base.Name + (((Object)(object)packaging != (Object)null) ? (" (" + packaging.Quantity + ")") : " (Unpackaged)");
+    public override string Name => base.Name + (((Object)(object)packaging != (Object)null) ? (" (" + packaging.Quantity + ")") : string.Empty);
 
     [CodegenExclude]
     public override Equippable Equippable => GetEquippable();

@@ -49,5 +49,6 @@ public class PlayerManager : Singleton<PlayerManager>, IBaseSaveable, ISaveable
     public static Player GetClosestPlayer(Vector3 point, out float distance, List<Player> exclude = null);
     public static Player GetClosestPlayer(Vector3 point, out float distance, Player exclude);
     public static Player GetClosestPlayerSqr(Vector3 point, out float sqrDistance, List<Player> exclude = null);
+    public static Player GetClosestPlayerCamera(Vector3 point, out float distance, List<Player> exclude = null);
     public static bool AreAllPlayersReadyToSleep();
 }

@@ -1,14 +1,21 @@
+using ScheduleOne.Localization;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 
 namespace ScheduleOne.Interaction;
 public class InteractableToggleable : MonoBehaviour
 {
-    public string ActivateMessage;
-    public string DeactivateMessage;
-    public float CoolDown;
+    [Header("Settings")]
+    [SerializeField]
+    private LocalizedString _activateMessage;
+    [SerializeField]
+    private LocalizedString _deactivateMessage;
+    [SerializeField]
+    private float CoolDown;
     [Header("References")]
-    public InteractableObject IntObj;
+    [SerializeField]
+    private InteractableObject IntObj;
     public UnityEvent onToggle;
     public UnityEvent onActivate;
     public UnityEvent onDeactivate;

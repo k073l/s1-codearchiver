@@ -13,8 +13,6 @@ public class Stan : NPC
     public ShopInterface ShopInterface;
     public Conversation GreetingDialogue;
     public string GreetedVariable;
-    [Header("Settings")]
-    public string[] OrderCompletedLines;
     private bool NetworkInitialize___EarlyScheduleOne_002ENPCs_002EStanAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ENPCs_002EStanAssembly_002DCSharp_002Edll_Excuted;
     protected override void Start();

@@ -6,6 +6,7 @@ using ScheduleOne.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -15,9 +16,12 @@ public class CharacterCreatorInterface : MonoBehaviour
     [Serializable]
     public class Window
     {
-        public string Name;
+        [SerializeField]
+        private LocalizedString _localizedName;
         public RectTransform Container;
         public UIPanel Panel;
+        public string Name => _localizedName.GetLocalizedString();
+
         public void Open();
         public void Close();
     }

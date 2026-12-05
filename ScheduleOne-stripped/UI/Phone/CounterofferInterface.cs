@@ -3,9 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using ScheduleOne.DevUtilities;
 using ScheduleOne.GamepadInput;
+using ScheduleOne.Localization;
 using ScheduleOne.Messaging;
 using ScheduleOne.Money;
 using ScheduleOne.Product;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -22,11 +24,11 @@ public class CounterofferInterface : MonoBehaviour
     public GameObject ProductEntryPrefab;
     [Header("References")]
     public GameObject Container;
-    public Text TitleLabel;
     public Button ConfirmButton;
     public Image ProductIcon;
-    public Text ProductLabel;
-    public Text FairPriceLabel;
+    public TextMeshProUGUI ProductLabel;
+    [SerializeField]
+    private SmartLocalizeStringEvent _fairPriceLocalizer;
     public CounterOfferProductSelector ProductSelector;
     public InputField ProductAmountInput;
     public AmountSelector PriceSelector;

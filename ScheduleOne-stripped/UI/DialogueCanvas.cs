@@ -14,37 +14,43 @@ using UnityEngine.UI;
 namespace ScheduleOne.UI;
 public class DialogueCanvas : Singleton<DialogueCanvas>
 {
+    private const int ChoiceCount;
     private const float TimePerChar;
+    public static readonly Color32 RedTextColor;
+    [Header("Prefabs")]
+    [SerializeField]
+    private DialogueChoiceButton _choicePrefab;
     [Header("References")]
     [SerializeField]
-    protected Canvas canvas;
+    private Canvas _canvas;
     [SerializeField]
-    protected RectTransform Container;
+    private RectTransform _container;
     [SerializeField]
-    protected TextMeshProUGUI dialogueText;
+    private RectTransform _choiceContainer;
     [SerializeField]
-    protected List<DialogueChoiceEntry> dialogueChoices;
+    private TextMeshProUGUI _dialogueText;
     [SerializeField]
-    protected DialogueChoiceEntry continueChoice;
+    private DialogueChoiceButton _continueChoice;
     [SerializeField]
-    protected MonoState state;
+    private MonoState state;
     [SerializeField]
-    protected InputActionReference[] continueActions;
-    [Header("Custom UI")]
+    private InputActionReference[] continueActions;
     [SerializeField]
-    protected UIScreen uiScreen;
+    private UIScreen uiScreen;
     [SerializeField]
-    protected UIPanel uiPanel;
-    private DialogueHandler currentHandler;
-    private DialogueNodeData currentNode;
-    private Coroutine dialogueRoutine;
+    private UIPanel uiPanel;
+    private List<DialogueChoiceButton> _dialogueChoices;
+    private DialogueHandler _currentHandler;
+    private DialogueNodeData _currentNode;
+    private Coroutine _dialogueRoutine;
     private bool _continuePressed;
-    private bool hasChoiceBeenSelected;
+    private bool _hasChoiceBeenSelected;
     private Coroutine choiceSelectionResidualCoroutine;
-    public bool IsOpen => (Object)(object)currentHandler != (Object)null;
+    public bool IsOpen => (Object)(object)_currentHandler != (Object)null;
     public bool SkipNextRollout { get; set; }
 
     protected override void Awake();
+    private void SetupChoices();
     protected override void OnDestroy();
     public void DisplayDialogueNode(DialogueHandler diag, DialogueNodeData node, string dialogueText, List<DialogueChoiceData> choices);
     private void Update();
@@ -52,7 +58,7 @@ public class DialogueCanvas : Singleton<DialogueCanvas>
     private void Exit(ExitAction action);
     protected IEnumerator RolloutDialogue(string text, List<DialogueChoiceData> choices);
     private IEnumerator SelectPanel(UISelectable selectable);
-    private IEnumerator ChoiceSelectionResidual(DialogueChoiceEntry choice, float fadeTime);
+    private IEnumerator ChoiceSelectionResidual(DialogueChoiceButton choice, float fadeTime);
     private void StartDialogue(DialogueHandler handler);
     private void OnStateDeactivated();
     private void OnClose();

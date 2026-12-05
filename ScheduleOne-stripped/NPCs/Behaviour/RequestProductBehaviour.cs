@@ -12,6 +12,7 @@ using ScheduleOne.Dialogue;
 using ScheduleOne.Economy;
 using ScheduleOne.GameTime;
 using ScheduleOne.ItemFramework;
+using ScheduleOne.Law;
 using ScheduleOne.NPCs.Framework;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Product;

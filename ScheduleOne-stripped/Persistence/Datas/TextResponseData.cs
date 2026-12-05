@@ -1,11 +1,14 @@
 using System;
+using ScheduleOne.Messaging;
 
 namespace ScheduleOne.Persistence.Datas;
 [Serializable]
 public class TextResponseData
 {
-    public string Text;
+    public ResolvableText ResolvableText;
     public string Label;
-    public TextResponseData(string text, string label);
+    [Obsolete]
+    public string Text;
+    public TextResponseData(ResolvableText text, string label);
     public TextResponseData();
 }

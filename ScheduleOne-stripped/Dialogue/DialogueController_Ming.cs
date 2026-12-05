@@ -12,10 +12,12 @@ public class DialogueController_Ming : DialogueController
     public ScheduleOne.Property.Property Property;
     public float Price;
     public Conversation BuyDialogue;
-    public string BuyText;
-    public string RemindText;
     public Conversation RemindLocationDialogue;
     public QuestEntry[] PurchaseRoomQuests;
+    [SerializeField]
+    private EPlayerDialogueLine _obtainRoomDialogueChoice;
+    [SerializeField]
+    private EPlayerDialogueLine _remindLocationDialogueChoice;
     public UnityEvent onPurchase;
     protected override void Start();
     private bool CanBuyRoom(bool enabled);

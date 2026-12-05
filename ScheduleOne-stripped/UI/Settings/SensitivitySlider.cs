@@ -1,4 +1,5 @@
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Gamepad;
 using UnityEngine;
 
 namespace ScheduleOne.UI.Settings;
@@ -10,11 +11,11 @@ public class SensitivitySlider : SettingsSlider
         Gamepad
     }
 
-    private const float Multiplier;
     [SerializeField]
     private ESensitivityType _sensitivityType;
-    private float _sensitivity { get; set; }
+    private float _rawSensitivity { get; set; }
 
     protected virtual void Start();
     protected override void OnValueChanged(float value);
+    private float GetSliderValue();
 }

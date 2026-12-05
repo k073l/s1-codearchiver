@@ -15,7 +15,7 @@ public class SaveImportButton : MonoBehaviour
     public ImportScreen ImportScreen;
     public MenuScreen ParentScreen;
     public int SaveSlotIndex;
-    public static string TempImportPath => Path.Combine(Singleton<SaveManager>.Instance.IndividualSavesContainerPath, "TempImport");
+    public static string TempImportPath => Path.Combine(Singleton<SaveManager>.Instance.UserSavePath, "TempImport");
 
     private void Awake();
     private void Clicked();

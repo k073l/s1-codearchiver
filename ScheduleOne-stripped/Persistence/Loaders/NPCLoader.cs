@@ -12,4 +12,5 @@ public class NPCLoader : DynamicLoader
 
     public NPCLoader();
     public override void Load(DynamicSaveData saveData);
+    protected void LoadAdditionalData(NPC npc, DynamicSaveData saveData);
 }

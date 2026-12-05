@@ -9,6 +9,12 @@ using UnityEngine;
 namespace ScheduleOne.Avatar;
 public class AvatarAppearance : MonoBehaviour
 {
+    private const float DefaultSkinSmoothness;
+    private const float MaxSkinSmoothness;
+    [Header("Settings")]
+    [Tooltip("AvatarObjects will be placed on this LayerMask by default.")]
+    [SerializeField]
+    private string _defaultAvatarObjectLayerName;
     [Header("References")]
     [SerializeField]
     private ScheduleOne.AvatarFramework.Avatar _avatar;
@@ -32,6 +38,7 @@ public class AvatarAppearance : MonoBehaviour
     private Color _appliedEmissionColor;
     private float _appliedWeight;
     private float _appliedGender;
+    private int _avatarObjectLayerMaskValue;
     public EGender Gender { get; }
     public ESkinTone PrimarySkinTone { get; }
     public NakedAppearance AppliedNakedAppearance => _appliedNakedAppearance;

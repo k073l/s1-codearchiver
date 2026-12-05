@@ -6,6 +6,7 @@ using FishNet.Object;
 using FishNet.Object.Delegating;
 using FishNet.Serializing;
 using FishNet.Transporting;
+using ScheduleOne.Law;
 using ScheduleOne.Lighting;
 using ScheduleOne.PlayerScripts;
 using ScheduleOne.Police;

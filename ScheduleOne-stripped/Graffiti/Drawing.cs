@@ -41,10 +41,12 @@ public class Drawing
 
     public List<SprayStroke> GetStrokes();
     public Drawing(int width, int height, bool initPixels);
+    public void Destroy();
     private void EnsureHistoryTextureArrayInitialized();
     public void DeleteDrawingHistory();
     public Drawing GetCopy();
     public void DrawPaintedPixel(PixelData data, bool applyTexture);
+    private void DrawPaintedPixels(List<PixelData> pixels, bool applyTexture);
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Color LerpUnclampedFast(Color a, Color b, float t);
     private void ApplyTexture();
