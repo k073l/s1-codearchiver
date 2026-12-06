@@ -100,6 +100,7 @@ public class ShopInterface : MonoBehaviour
     private List<ListingUI> listingUI;
     private ListingUI selectedListing;
     private bool amountSelectorMouseUp;
+    private bool _listingUICreated;
     public bool IsOpen { get; protected set; }
     public string ShopName { get; set; }
     public string ShopCode => _code;

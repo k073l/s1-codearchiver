@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using ScheduleOne.DevUtilities;
+using ScheduleOne.Localization;
 using ScheduleOne.State;
 using ScheduleOne.UI.Input;
 using ScheduleOne.UI.Phone;

@@ -14,14 +14,13 @@ public class AvatarLookController : MonoBehaviour
     private const float CullRangeSqr;
     private const float LookAtPlayerRange;
     private const float EyeContractRange;
-    private const float AimIKWeight;
+    private const float AimIKClampWeight;
     private const float BodyRotationSpeed;
     private const float CameraCheckHeight;
     public bool DEBUG;
     [Header("References")]
     public AimIK Aim;
     public Transform HeadBone;
-    public Transform LookForwardTarget;
     public Transform LookOrigin;
     public EyeController Eyes;
     [Header("Settings")]
@@ -47,7 +46,9 @@ public class AvatarLookController : MonoBehaviour
     private int overrideLookPriority;
     private bool overrideRotateBody;
     private bool blockLookOverrides;
-    private float defaultIKWeight;
+    private float _defaultIKWeight;
+    private float _currentIKWeight;
+    private float _currentIKWeightStrength;
     private Player nearestPlayer;
     private float nearestPlayerDist;
     private float localPlayerSqrDist;
@@ -88,4 +89,5 @@ public class AvatarLookController : MonoBehaviour
     private bool CanLookAt(Vector3 position);
     public void OverrideIKWeight(float weight);
     public void ResetIKWeight();
+    private void UpdateIKWeightStrength(bool hasTarget);
 }

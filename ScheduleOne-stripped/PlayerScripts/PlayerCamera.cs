@@ -93,6 +93,7 @@ public class PlayerCamera : PlayerSingleton<PlayerCamera>
     public bool FreeCamEnabled { get; private set; }
     public bool ViewingAvatar { get; private set; }
     public ECameraMode CameraMode { get; protected set; }
+    public bool IsInFirstPersonView { get; }
     public bool MethVisuals { get; set; }
     public bool CocaineVisuals { get; set; }
     public float FovJitter { get; private set; }

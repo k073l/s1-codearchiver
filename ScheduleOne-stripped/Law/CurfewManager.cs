@@ -51,6 +51,7 @@ public class CurfewManager : NetworkSingleton<CurfewManager>
     private LocalizedString _curfewSoonText;
     [SerializeField]
     private LocalizedString _curfewActiveText;
+    private Coroutine _staggeredVMSSetCoroutine;
     private bool NetworkInitialize___EarlyScheduleOne_002ELaw_002ECurfewManagerAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002ELaw_002ECurfewManagerAssembly_002DCSharp_002Edll_Excuted;
     public bool IsEnabled { get; protected set; }
@@ -59,6 +60,7 @@ public class CurfewManager : NetworkSingleton<CurfewManager>
 
     public override void Awake();
     protected override void Start();
+    protected override void OnDestroy();
     public override void OnSpawnServer(NetworkConnection connection);
     [ObserversRpc]
     [TargetRpc]

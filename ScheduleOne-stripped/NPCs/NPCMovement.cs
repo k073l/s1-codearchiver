@@ -78,6 +78,7 @@ public class NPCMovement : NetworkBehaviour
     private const float RagdollRecoveryVelocityThresholdSqr;
     private const float RagdollRecoveryDelay;
     private const float RagdollRecoveryCheckInterval;
+    private const float AutoRepathCooldown;
     [SerializeField]
     private bool DEBUG;
     [Header("Obstacle Avoidance Settings")]
@@ -100,6 +101,7 @@ public class NPCMovement : NetworkBehaviour
     private PhysicsEvents _physicsEvents;
     private NPC _npc;
     private bool _hasDestination;
+    private float _timeOnLastDestinationSet;
     private NavMeshPath _currentPath;
     private Vector3[] _currentPathCorners;
     private Action<WalkResult> _moveResultCallback;

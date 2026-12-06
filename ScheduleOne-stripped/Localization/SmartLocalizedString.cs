@@ -30,4 +30,7 @@ public class SmartLocalizedString
     public void SetSource(LocalizedString source);
     private void UpdateOutput();
     private string ApplyReplacements(string input);
+    public static string ApplyNPCNameReplacement(string input);
+    public static string ApplyItemNameReplacement(string input);
+    public static string ApplyItemQuantityReplacement(string input);
 }

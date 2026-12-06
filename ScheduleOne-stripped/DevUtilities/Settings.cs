@@ -115,6 +115,7 @@ public class Settings : PersistentSingleton<Settings>
     public void RestoreDefaultGamepadBindings();
     public void WriteDisplaySettings(DisplaySettings settings);
     public DisplaySettings ReadDisplaySettings();
+    private int GetDefaultResolutionIndex();
     public void WriteGraphicsSettings(GraphicsSettings settings);
     public GraphicsSettings ReadGraphicsSettings();
     public void WriteAudioSettings(AudioSettings settings);
