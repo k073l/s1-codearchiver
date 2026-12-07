@@ -48,6 +48,7 @@ public class UIScreenManager : PersistentSingleton<UIScreenManager>
     private void LateUpdate();
     private void BackToCloseCurrentScreen();
     public bool IsActiveScreenRegisteredForBack();
+    public static bool ApplyInputModeToEventSystem(EventSystem eventSystem, GameInput.InputDeviceType type);
     private void HandleInputDeviceChanged(GameInput.InputDeviceType type);
     private void CheckInputDeviceMode();
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode);

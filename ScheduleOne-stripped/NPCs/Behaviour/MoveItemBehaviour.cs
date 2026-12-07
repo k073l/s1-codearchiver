@@ -8,6 +8,7 @@ using ScheduleOne.ItemFramework;
 using ScheduleOne.Management;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
+using ScheduleOne.Storage;
 using UnityEngine;
 
 namespace ScheduleOne.NPCs.Behaviour;

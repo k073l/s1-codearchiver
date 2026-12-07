@@ -25,6 +25,7 @@ using ScheduleOne.ItemFramework;
 using ScheduleOne.Map;
 using ScheduleOne.Money;
 using ScheduleOne.NPCs;
+using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
 using ScheduleOne.PlayerScripts;
@@ -70,13 +71,11 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, IWeatherEntity, 
     [SerializeField]
     protected GameObject vehicleModel;
     [SerializeField]
-    protected WheelCollider[] driveWheels;
+    protected Wheel[] _driveWheels;
     [SerializeField]
-    protected WheelCollider[] steerWheels;
+    protected Wheel[] _steerWheels;
     [SerializeField]
-    protected WheelCollider[] handbrakeWheels;
-    [HideInInspector]
-    public List<Wheel> wheels;
+    protected Wheel[] _handbrakeWheels;
     [SerializeField]
     protected InteractableObject intObj;
     [SerializeField]
@@ -170,7 +169,7 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, IWeatherEntity, 
     public ParkData CurrentParkData;
     public Action onVehicleStart;
     public Action onVehicleStop;
-    public Action onHandbrakeApplied;
+    public Action<bool> OnHandbrakeChange;
     public Action<Collision> onCollision;
     public SyncVar<float> syncVar____003CCurrentSteerAngle_003Ek__BackingField;
     public SyncVar<bool> syncVar____003CBrakesApplied_003Ek__BackingField;
@@ -187,6 +186,7 @@ public class LandVehicle : NetworkBehaviour, IGUIDRegisterable, IWeatherEntity, 
     public MonoState State => _state;
     public Transform Transform { get; private set; }
     public Vector3 Velocity { get; }
+    public List<Wheel> Wheels { get; private set; } = new List<Wheel>();
     public Vector3 BoundingBoxDimensions => new Vector3(boundingBox.size.x * ((Component)boundingBox).transform.localScale.x, boundingBox.size.y * ((Component)boundingBox).transform.localScale.y, boundingBox.size.z * ((Component)boundingBox).transform.localScale.z);
     public Transform driverEntryPoint => exitPoints[0];
     public float ActualMaxSteeringAngle { get; }

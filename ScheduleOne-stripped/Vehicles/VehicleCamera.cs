@@ -31,6 +31,10 @@ public class VehicleCamera : MonoBehaviour
     private Transform cameraDolly;
     private float x;
     private float y;
+    private Vector3 lastFollowTargetPosition;
+    private Quaternion lastFollowTargetRotation;
+    private Vector3 lastDollyTargetPosition;
+    private bool followedThisFrame;
     private float mouseIdleCooldown;
     private float mouseIdleTimer;
     private Transform cam => ((Component)PlayerSingleton<PlayerCamera>.Instance).transform;
@@ -43,6 +47,7 @@ public class VehicleCamera : MonoBehaviour
     private void CheckForClick();
     private void CheckForMouseMovement();
     protected virtual void LateUpdate();
+    private void FollowTarget(Vector3 targetPosition, Quaternion targetRotation);
     private void HandleNonSecondaryClickCameraMovement();
     private void HandleSecondaryClickCameraMovement();
     private void ForceCameraReturn();

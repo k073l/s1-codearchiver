@@ -34,7 +34,7 @@ public class VehicleSound : MonoBehaviour
     protected virtual void Awake();
     private void OnDestroy();
     private void EngineStart();
-    private void HandbrakeApplied();
+    private void HandbrakeApplied(bool handbrake);
     private void StartUpdateVolume();
     private void UpdateIdle(bool engineRunning);
     private void UpdateEngineLoop(bool engineRunning, float normalizedspeed);

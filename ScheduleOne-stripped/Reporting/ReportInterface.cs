@@ -62,6 +62,7 @@ public class ReportInterface : MonoBehaviour
     private void Update();
     private void UpdateInProgressDisplay();
     private void UpdateRequirements();
+    private void SubmitButtonClicked();
     private void Submit();
     private void ResetAllInputs();
     private void TypeDropdownChanged(int newValue);

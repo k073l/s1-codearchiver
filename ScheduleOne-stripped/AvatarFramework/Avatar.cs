@@ -63,6 +63,7 @@ public class Avatar : MonoBehaviour, IThirdPersonReferencesProvider, IAvatar
     [SerializeField]
     protected GameObject[] _renderersToOutline;
     protected Outlinable _outlineEffect;
+    private bool _shouldBeVisible;
     private Ragdoll _activeRagdoll;
     private Vector3 _savedHipPosition;
     private float _visibilityRangeSqr;

@@ -35,8 +35,6 @@ public class Wheel : MonoBehaviour
     [Header("Drift Audio")]
     public bool DriftAudioEnabled;
     public AudioSourceController DriftAudioSource;
-    private float defaultForwardStiffness;
-    private float defaultSidewaysStiffness;
     private LandVehicle vehicle;
     private Vector3 lastFixedUpdatePosition;
     private WheelHit wheelData;
@@ -56,9 +54,13 @@ public class Wheel : MonoBehaviour
     private void CheckDrifting();
     private void UpdateDriftEffects();
     private void UpdateDriftAudio();
+    private void OnHandbrakeChange(bool handbrake);
     private void ApplyFriction();
     public virtual void SetPhysicsEnabled(bool enabled);
     public bool IsWheelGrounded();
+    public void SetMotorTorque(float torque);
+    public void SetBrakeTorque(float torque);
+    public void SetSteerAngle(float angle);
     public void OnWeatherChange(WeatherConditions newConditions);
     [Button]
     private void ApplyDefaultWheelModelPosition();

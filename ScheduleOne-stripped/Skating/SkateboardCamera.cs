@@ -38,6 +38,11 @@ public class SkateboardCamera : NetworkBehaviour
     private Transform cameraDolly;
     private float x;
     private float y;
+    private Vector3 lastFollowTargetPosition;
+    private Quaternion lastFollowTargetRotation;
+    private Vector3 lastDollyTargetPosition;
+    private bool followedThisFrame;
+    private bool followStateInitialized;
     private float mouseIdleCooldown;
     private float mouseIdleTimer;
     private bool NetworkInitialize___EarlyScheduleOne_002ESkating_002ESkateboardCameraAssembly_002DCSharp_002Edll_Excuted;
@@ -54,6 +59,7 @@ public class SkateboardCamera : NetworkBehaviour
     private void CheckForMouseMovement();
     private void LateUpdate();
     private void UpdateCamera();
+    private void FollowTarget(Vector3 targetPosition, Quaternion targetRotation);
     private void HandleNonSecondaryClickCameraMovement();
     private void HandleSecondaryClickCameraMovement();
     private void UpdateFOV();
