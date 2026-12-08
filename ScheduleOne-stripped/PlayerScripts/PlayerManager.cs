@@ -11,6 +11,7 @@ using ScheduleOne.DevUtilities;
 using ScheduleOne.Persistence;
 using ScheduleOne.Persistence.Datas;
 using ScheduleOne.Persistence.Loaders;
+using ScheduleOne.Property;
 using Unity.AI.Navigation;
 using UnityEngine;
 
@@ -51,4 +52,5 @@ public class PlayerManager : Singleton<PlayerManager>, IBaseSaveable, ISaveable
     public static Player GetClosestPlayerSqr(Vector3 point, out float sqrDistance, List<Player> exclude = null);
     public static Player GetClosestPlayerCamera(Vector3 point, out float distance, List<Player> exclude = null);
     public static bool AreAllPlayersReadyToSleep();
+    public static bool TryGetPropertyRespawnPoint(out Transform respawnPoint);
 }

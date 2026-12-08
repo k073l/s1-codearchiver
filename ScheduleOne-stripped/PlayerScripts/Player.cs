@@ -203,7 +203,6 @@ public class Player : NetworkBehaviour, ISaveable, ICombatTargetable, IDamageabl
     public bool IsUnconscious { get; protected set; }
     public float Scale { get; private set; } = 1f;
     public ScheduleOne.Property.Property CurrentProperty { get; protected set; }
-    public ScheduleOne.Property.Property LastVisitedProperty { get; protected set; }
     public Business CurrentBusiness { get; }
     public EMapRegion CurrentRegion { get; protected set; }
     private bool _hasCompletedIntro { get; set; }

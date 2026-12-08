@@ -7,7 +7,6 @@ using ScheduleOne.Map;
 using ScheduleOne.Networking;
 using ScheduleOne.Persistence;
 using ScheduleOne.PlayerScripts;
-using ScheduleOne.Property;
 using ScheduleOne.State;
 using UnityEngine;
 using UnityEngine.Events;
