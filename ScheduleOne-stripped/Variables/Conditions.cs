@@ -35,6 +35,7 @@ public class Conditions
     public QuestCondition[] QuestConditionList;
     public QuestStateCondition[] QuestStateConditionList;
     public QuestEntryStateCondition[] QuestEntryStateConditionList;
+    private static int Count<T>(T[] list);
     public bool Evaluate();
     public bool Validate();
 }
