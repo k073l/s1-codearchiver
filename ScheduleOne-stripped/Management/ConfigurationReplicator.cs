@@ -23,8 +23,14 @@ namespace ScheduleOne.Management;
 public class ConfigurationReplicator : NetworkBehaviour
 {
     public EntityConfiguration Configuration;
+    private bool _loadingDone;
+    private List<Action> _pendingActions;
     private bool NetworkInitialize___EarlyScheduleOne_002EManagement_002EConfigurationReplicatorAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EManagement_002EConfigurationReplicatorAssembly_002DCSharp_002Edll_Excuted;
+    private void Start();
+    private void OnDestroy();
+    private void OnLoadingDone();
+    private void WhenLoadingDone(Action action);
     public void ReplicateField(ConfigField field, NetworkConnection conn = null);
     [ServerRpc(RequireOwnership = false)]
     private void SendItemField(int fieldIndex, string value);

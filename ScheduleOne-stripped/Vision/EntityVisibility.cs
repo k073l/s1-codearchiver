@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using FishNet;
 using FishNet.Connection;
 using FishNet.Managing;
@@ -17,14 +18,6 @@ using UnityEngine;
 namespace ScheduleOne.Vision;
 public class EntityVisibility : NetworkBehaviour
 {
-    private struct ColliderOwners
-    {
-        public LandVehicle Vehicle;
-        public NPC Npc;
-        public EntityVisibility Visibility;
-        public VisionObscurer Obscurer;
-    }
-
     public const float MAX_VISIBLITY;
     public List<VisibilityAttribute> ActiveAttributes;
     [Header("Settings")]
@@ -35,12 +28,7 @@ public class EntityVisibility : NetworkBehaviour
     private VisibilityAttribute environmentalVisibility;
     private Dictionary<string, Coroutine> removalRoutinesDict;
     private Dictionary<string, float> maxPointsChangesByUniquenessCode;
-    private const int MaxExposureHits;
-    private const int ColliderCacheLimit;
-    private static readonly RaycastHit[] s_exposureHits;
-    private static readonly List<VisionObscurer> s_obscurers;
-    private static readonly Dictionary<Collider, ColliderOwners> s_colliderOwners;
-    private readonly List<Vector3> _visibilityPointBuffer;
+    private List<RaycastHit> hits;
     private bool NetworkInitialize___EarlyScheduleOne_002EVision_002EEntityVisibilityAssembly_002DCSharp_002Edll_Excuted;
     private bool NetworkInitialize__LateScheduleOne_002EVision_002EEntityVisibilityAssembly_002DCSharp_002Edll_Excuted;
     public virtual float CurrentVisibility => CalculateVisibility();
@@ -53,7 +41,6 @@ public class EntityVisibility : NetworkBehaviour
     private float CalculateVisibility();
     public VisibilityAttribute GetAttribute(string name);
     private void UpdateEnvironmentalVisibilityAttribute();
-    private static ColliderOwners GetColliderOwners(Collider collider);
     public float CalculateExposureToPoint(Vector3 point, float checkRange = 50f, NPC checkingNPC = null);
     protected virtual List<Vector3> GetVisibilityPoints();
     [ServerRpc(RunLocally = true)]
